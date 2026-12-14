@@ -30,7 +30,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, nonatomic, strong) AWFMapLayer layerType;
 @property (nonatomic, strong) AWFMapLayer selectedLayerType;
 
-@property (nullable, nonatomic, unsafe_unretained) id<AWFMapLayerOptionsViewControllerDelegate> delegate;
+@property (nullable, nonatomic, weak) id<AWFMapLayerOptionsViewControllerDelegate> delegate;
 
 - (instancetype)initWithLayerType:(AWFMapLayer)layerType NS_DESIGNATED_INITIALIZER;
 - (instancetype)initWithNibName:(nullable NSString *)nibNameOrNil bundle:(nullable NSBundle *)nibBundleOrNil NS_UNAVAILABLE;

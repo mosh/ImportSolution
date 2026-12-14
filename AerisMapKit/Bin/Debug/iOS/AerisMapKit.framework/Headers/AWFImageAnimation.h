@@ -75,6 +75,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) BOOL isFutureAnimation;
 
 /**
+ A Boolean value that determines whether the image animation should always remain visible regardless of its past/future state. Default value is `NO`.
+ */
+@property (nonatomic, assign) BOOL shouldAlwaysShow;
+
+/**
  A Boolean value indicating whether the animation should crossfade between frames. Default is `NO`.
  */
 @property (nonatomic, assign) BOOL crossfade;
@@ -82,7 +87,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  The object that acts as the data source of the receiving animation.
  */
-@property (nonatomic, unsafe_unretained) id<AWFImageAnimationDelegate> delegate;
+@property (nonatomic, weak) id<AWFImageAnimationDelegate> delegate;
 
 /**
  Returns the image in the series that is closest to the specified date and time.

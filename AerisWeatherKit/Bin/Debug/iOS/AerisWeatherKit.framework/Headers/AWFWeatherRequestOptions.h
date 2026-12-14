@@ -92,6 +92,11 @@ typedef NSDictionary<AWFWeatherParamKey, NSObject *> *AWFApiParameters;
 @property (nonatomic, assign) NSUInteger skip;
 
 /**
+ Sets the language code to use for the API information for endpoints that support this option.
+ */
+@property (nonatomic, copy, nullable) NSString *lang;
+
+/**
  The search radius, in miles, to use when performing a closest request from a single location. If `radiusKM` is defined, this value is
  ignored in the request. This corresponds to the `AWFWeatherParamKeyRadius`, or `radius`, parameter when accessing the API directly.
  */

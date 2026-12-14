@@ -6,10 +6,12 @@
 //  Copyright © 2016 AerisWeather. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
 #import <AerisCore/AWFResponseSerializer.h>
 
 NS_ASSUME_NONNULL_BEGIN
+
+FOUNDATION_EXPORT NSString * const AWFRequestCompleted;
 
 typedef NSString *AWFRequestMethod NS_TYPED_ENUM;
 FOUNDATION_EXPORT AWFRequestMethod const AWFRequestMethodGet;
@@ -59,6 +61,15 @@ typedef void (^AWFRequestProgress)(double fractionCompleted, int64_t bytesReciev
 - (void)responseAsString:(nullable dispatch_queue_t)queue encoding:(NSStringEncoding)encoding completionHandler:(void (^)(AWFResponse *response))completionHandler;
 - (void)responseAsJSON:(nullable dispatch_queue_t)queue options:(NSJSONReadingOptions)options completionHandler:(void (^)(AWFResponse *response))completionHandler;
 - (void)responseAsImage:(nullable dispatch_queue_t)queue completionHandler:(void (^)(AWFResponse *response))completionHandler;
+
+//-----------------------------------------------------------------------------
+// @name Response Serializers
+//-----------------------------------------------------------------------------
+
++ (AWFResponseSerializer<NSData *> *)dataResponseSerializer;
++ (AWFResponseSerializer<NSString *> *)stringResponseSerializerWithEncoding:(NSStringEncoding)encoding;
++ (AWFResponseSerializer<NSObject *> *)JSONResponseSerializerWithOptions:(NSJSONReadingOptions)options;
++ (AWFResponseSerializer<UIImage *> *)imageResponseSerializer;
 
 @end
 

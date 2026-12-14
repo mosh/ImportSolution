@@ -6,7 +6,7 @@
 //  Copyright (c) 2015 AerisWeather, LLC. All rights reserved.
 //
 
-#import "AWFApiEndpoint.h"
+#import <AerisCore/AWFApiEndpoint.h>
 
 @interface AWFApiEndpoint ()
 

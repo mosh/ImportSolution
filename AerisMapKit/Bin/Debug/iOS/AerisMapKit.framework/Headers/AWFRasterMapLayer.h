@@ -15,6 +15,16 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+/**
+ Event triggered when a property on the map layer is about to change.
+ */
+FOUNDATION_EXPORT NSString * const AWFRasterMapLayerWillChange;
+
+/**
+ Event triggered when a property on the map layer has changed.
+ */
+FOUNDATION_EXPORT NSString * const AWFRasterMapLayerDidChange;
+
 @class AWFRasterMapLayerFilter;
 
 /**
@@ -26,6 +36,11 @@ NS_ASSUME_NONNULL_BEGIN
  The raster layer type to use for the layer.
  */
 @property (nonatomic, readonly) AWFMapLayer layerType;
+
+/**
+ The layer code to use for the layer. If `layerType` is set, this value will automatically be set to the coded string.
+ */
+@property (nonatomic, readonly) NSString *layerKey;
 
 /**
  The blend mode to apply to the layer.
@@ -170,9 +185,9 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  Returns whether or not the future raster layer requires a forecast model.
 
- @param layer The future raster layer.
+ @param layerKey The future raster layer key.
  */
-+ (BOOL)futureLayerRequiresModel:(AWFMapLayer)layer;
++ (BOOL)futureLayerRequiresModel:(NSString *)layerKey;
 
 ///**
 // Returns the future raster layer type for the specified layer type and forecast model.

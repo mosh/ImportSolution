@@ -38,6 +38,11 @@
 @property (nonatomic, strong, nullable) NSDate *timestamp;
 
 /**
+ GMT date when the event data was last updated.
+ */
+@property (nonatomic, strong, nullable) NSDate *updatedAt;
+
+/**
  Magnitude of the earthquake.
  */
 @property (nonatomic, assign) CGFloat magnitude;

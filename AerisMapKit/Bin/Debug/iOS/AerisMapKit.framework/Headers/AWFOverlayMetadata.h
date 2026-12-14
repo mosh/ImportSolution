@@ -24,9 +24,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) AWFMapLayer layerType;
 
 /**
- The array of available timestamp strings returned from the data source.
+ The array of available timestamps returned from the data source.
  */
-@property (nonatomic, readonly, nullable) NSArray<NSString *> *times;
+@property (nonatomic, readonly, nullable) NSArray<NSNumber *> *times;
 
 /**
  The array of available dates returned from the data source.

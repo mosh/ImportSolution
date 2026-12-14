@@ -7,6 +7,7 @@
 //
 
 #import <AerisMapKit/AWFPolygonStyle.h>
+#import <AerisMapKit/AWFGroupedStyle.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -20,7 +21,7 @@ FOUNDATION_EXPORT AWFTropicalBreakpointPolygonType const AWFTropicalBreakpointPo
  An `AWFTropicalBreakpointPolygonStyle` object provides the style specifications to be used for tropical breakpoint polylines representation on a map.
  */
 
-@interface AWFTropicalBreakpointPolygonStyle : AWFPolygonStyle
+@interface AWFTropicalBreakpointPolygonStyle : AWFPolygonStyle <AWFGroupedStyle>
 
 @end
 

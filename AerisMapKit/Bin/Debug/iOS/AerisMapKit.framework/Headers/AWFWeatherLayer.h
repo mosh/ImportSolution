@@ -69,7 +69,7 @@ extern AWFLayerGroup const AWFLayerGroupMask;
 /**
  Returns a dictionary that maps each {@link AWFLayerType} to its display name.
  */
-+ (NSDictionary *)names;
++ (NSDictionary<NSString *, NSString *> *)names;
 
 /**
  Returns the layer name for the specified layer type.
@@ -107,7 +107,12 @@ extern AWFLayerGroup const AWFLayerGroupMask;
  
  @return The dictionary of supported layer types.
  */
-+ (NSDictionary *)layersByGroup;
++ (NSDictionary<NSString *, NSDictionary *> *)layersByGroup;
+
+/**
+ Returns whether the specified string is a valid layer code.
+ */
++ (BOOL)isValidLayer:(NSString *)code;
 
 /**
  Returns whether the specified layer type is a raster layer.
@@ -189,6 +194,11 @@ extern AWFLayerGroup const AWFLayerGroupMask;
  Returns the future layer type associated with the specified layer type. If the specified layer type does not support future data, `nil` will be returned.
  */
 + (nullable AWFMapLayer)futureLayerForLayer:(AWFMapLayer)layerType;
+
+/**
+ Covnerts a string to the associated map layer type value.
+ */
++ (nullable AWFMapLayer)convertToLayerType:(NSString *)code;
 
 - (instancetype)init NS_UNAVAILABLE;
 

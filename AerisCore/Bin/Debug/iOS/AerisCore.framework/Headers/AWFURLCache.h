@@ -13,6 +13,8 @@
 @property (readonly, strong, nonatomic) NSURLCache *cache;
 
 + (instancetype)sharedCache;
++ (NSString *)defaultCachePath;
++ (NSURL *)defaultCacheDirectory;
 
 - (instancetype)initWithMemoryCapacity:(NSUInteger)memoryCapacity diskCapacity:(NSUInteger)diskCapacity;
 

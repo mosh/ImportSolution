@@ -37,7 +37,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  The map strategy that is managing the layer.
  */
-@property (nonatomic, strong, nullable) id<AWFMapStrategy> strategy;
+@property (nonatomic, weak, nullable) id<AWFMapStrategy> strategy;
 
 /**
  The coordinate bounds currently covered by the layer.
@@ -47,7 +47,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  The receiver's delegate.
  */
-@property (nonatomic, unsafe_unretained, nullable) id<AWFMapContentDelegate> delegate;
+@property (nonatomic, weak, nullable) id<AWFMapContentDelegate> delegate;
 
 /**
  Initializes and returns the layer object and associates it with the specified layer type.

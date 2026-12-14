@@ -16,6 +16,7 @@
 @property (nonatomic, readonly) CFAbsoluteTime serializationCompletionTime;
 @property (nonatomic, readonly) NSTimeInterval latency;
 @property (nonatomic, readonly) NSTimeInterval requestDuration;
+@property (nonatomic, readonly) NSTimeInterval downloadDuration;
 @property (nonatomic, readonly) NSTimeInterval serializationDuration;
 @property (nonatomic, readonly) NSTimeInterval totalDuration;
 

@@ -6,7 +6,7 @@
 //  Copyright (c) 2015 AerisWeather, LLC. All rights reserved.
 //
 
-#import "AWFPropertyDescriptor.h"
+#import <AerisCore/AWFPropertyDescriptor.h>
 
 @interface AWFPropertyDescriptor (Validators)
 

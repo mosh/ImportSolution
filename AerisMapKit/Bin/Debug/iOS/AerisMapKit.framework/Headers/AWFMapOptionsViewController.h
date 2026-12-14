@@ -20,7 +20,7 @@ typedef NS_ENUM(NSUInteger, AWFMapOption) {
 	AWFMapOptionForecastModel = 0,
 	AWFMapOptionTimelineStart,
 	AWFMapOptionTimelineEnd,
-	AWFMapOptionLegend
+	AWFMapOptionUnits
 };
 
 /**
@@ -45,15 +45,15 @@ typedef NS_ENUM(NSUInteger, AWFMapOption) {
 /**
  The weather map instance associated with the map options.
  */
-@property (nonatomic, strong, nullable) AWFWeatherMap *weatherMap;
+@property (nonatomic, weak, nullable) AWFWeatherMap *weatherMap;
 
 /**
  Determines whether the legend should display metric label values.
  */
-@property (nonatomic, assign) BOOL useMetricLegend;
+@property (nonatomic, assign, getter=isMetric) BOOL metric;
 
 
-@property (unsafe_unretained, nonatomic, nullable) id<AWFMapOptionsViewControllerDelegate> delegate;
+@property (weak, nonatomic, nullable) id<AWFMapOptionsViewControllerDelegate> delegate;
 
 /**
  Whether or not changes to the map options should be applied to the `weatherMap` immediately, or if they should only be applied when the view controller is dismissed. 
@@ -62,6 +62,9 @@ typedef NS_ENUM(NSUInteger, AWFMapOption) {
  Setting this to `NO` is useful when this options controller is displayed at the same time as the weather map, such as an iPad split view controller or popover.
  */
 @property (nonatomic, assign) BOOL shouldDeferUpdatingWeatherMapOnDismissal;
+
+/// A Boolean value that determines if multiple layer options can be selected at once. Default value is `YES`.
+@property (nonatomic, assign) BOOL allowsMultipleSelection;
 
 /**
  Initializes and returns an options controller that is associated with a specific `weatherMap`.
@@ -101,6 +104,14 @@ typedef NS_ENUM(NSUInteger, AWFMapOption) {
  @param mapOption The map option
  */
 - (void)setSection:(nullable AWFTableSection *)section forMapOption:(AWFMapOption)mapOption;
+
+/// Removes a section from the options menu by referencing the associated `AWFMapOption` value.
+/// @param mapOption The map option value to remove the associated section for
+- (void)removeSectionForMapOption:(AWFMapOption)mapOption;
+
+/// Updates the list of weather layer sections and options in the menu.
+/// @param sections An array of table sections that provide the list of weather options to display
+- (void)setWeatherSections:(NSArray<AWFTableSection *> *)sections;
 
 /**
  Returns the `AWFTableSection` for the specified map option.

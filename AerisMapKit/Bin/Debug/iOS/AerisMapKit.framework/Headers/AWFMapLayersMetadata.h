@@ -7,22 +7,16 @@
 //
 
 #import <AerisWeatherKit/AerisWeatherKit.h>
-#import "AWFMapLayer.h"
+#import <AerisMapKit/AWFMapLayer.h>
 
 NS_ASSUME_NONNULL_BEGIN
-
-typedef NSString *AWFLayerModifierType NS_TYPED_ENUM;
-FOUNDATION_EXPORT AWFLayerModifierType const AWFLayerModifierTypeModel;
-FOUNDATION_EXPORT AWFLayerModifierType const AWFLayerModifierTypeCategory;
-FOUNDATION_EXPORT AWFLayerModifierType const AWFLayerModifierTypeTheme;
-FOUNDATION_EXPORT AWFLayerModifierType const AWFLayerModifierTypeFontSize;
 
 @class AWFMapLayerModifier;
 @class AWFMapLayerModifierCategory;
 
 @interface AWFMapLayersMetadata : NSObject
 
-typedef NSDictionary<AWFLayerModifierType, AWFMapLayerModifierCategory *> *AWFMapLayerOptions;
+typedef NSDictionary<NSString *, AWFMapLayerModifierCategory *> *AWFMapLayerOptions;
 typedef void (^AWFLayerMetadataLoadCallback)(void);
 
 /**
@@ -48,6 +42,25 @@ typedef void (^AWFLayerMetadataLoadCallback)(void);
 - (void)getWithCompletion:(nullable void (^)(void))completionBlock;
 - (void)addLoadCompletionCallback:(AWFLayerMetadataLoadCallback)callback;
 
+/**
+ Returns whether the specified layer code is a valid AMP layer.
+ 
+ @param layerCode Layer code string to validate
+ */
+- (BOOL)isValid:(NSString *)layerCode;
+
+/**
+ Returns whether the specified layer type requires a valid forecast model.
+ */
+- (BOOL)isForecastModelRequired:(AWFMapLayer)layerType;
+
+/**
+ Returns whether the specified forecast model type is supported by the layer type.
+
+ @param forecastModel Forecast model type to check support for
+ @param layerType Layer type
+ @return `YES` if the specified forecast model is supported by the layer type, otherwise `NO`.
+ */
 - (BOOL)isForecastModel:(AWFForecastModelType)forecastModel supportedByLayerType:(AWFMapLayer)layerType;
 
 @end

@@ -7,6 +7,7 @@
 //
 
 #import <AerisMapKit/AWFPolygonStyle.h>
+#import <AerisMapKit/AWFGroupedStyle.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -18,7 +19,7 @@ extern AWFWarningPolygonType const AWFWarningPolygonTypeTornado;
 /**
  An `AWFWarningPolygonStyle` object provides the style specifications to be used for a warning polygon's representation on a map.
  */
-@interface AWFWarningPolygonStyle : AWFPolygonStyle
+@interface AWFWarningPolygonStyle : AWFPolygonStyle <AWFGroupedStyle>
 
 @end
 

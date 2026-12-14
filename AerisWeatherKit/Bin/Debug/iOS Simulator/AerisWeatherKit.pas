@@ -1,18 +1,200 @@
 namespace AerisWeatherKit;
 
+// This code file is automatically generated to show the contents of 
+// AerisWeatherKit.fx, and is not meant to be compiled.
+// 
 // Import of AerisWeatherKit (1.0)
 // Frameworks: AerisWeatherKit
 // Targets: arm64
-// Dependent fx:Foundation, rtl, UIKit, CoreGraphics, CoreLocation, MapKit, AerisCore, AerisCoreUI
-// Dependent libraries:
 // Platform: iOS
+// Dependencies (.fx): Foundation, rtl, UIKit, CoreGraphics, CoreLocation, MapKit, AerisCore, AerisCoreUI, CoreFoundation, _LocationEssentials
 // 
 
 type
-  AerisWeatherKit.__Global = class
+  __enum_AWFActivityQuality = public enum ([NonSwiftOnly] AWFActivityQualityUnknown = 0, 
+                                          [NonSwiftOnly] Unknown = 0, 
+                                          [SwiftOnly] unknown = 0, 
+                                          [NonSwiftOnly] AWFActivityQualityBad = 1, 
+                                          [NonSwiftOnly] Bad = 1, 
+                                          [SwiftOnly] bad = 1, 
+                                          [NonSwiftOnly] AWFActivityQualityPoor = 2, 
+                                          [NonSwiftOnly] Poor = 2, 
+                                          [SwiftOnly] poor = 2, 
+                                          [NonSwiftOnly] AWFActivityQualityGood = 3, 
+                                          [NonSwiftOnly] Good = 3, 
+                                          [SwiftOnly] good = 3, 
+                                          [NonSwiftOnly] AWFActivityQualityExcellent = 4, 
+                                          [NonSwiftOnly] Excellent = 4, 
+                                          [SwiftOnly] excellent = 4, 
+                                          [NonSwiftOnly] AWFActivityQualityBest = 5, 
+                                          [NonSwiftOnly] Best = 5, 
+                                          [SwiftOnly] best = 5);
+
+  __enum_AWFActivityType = public enum ([NonSwiftOnly] AWFActivityTypeUnknown = 0, 
+                                        [NonSwiftOnly] Unknown = 0, 
+                                        [SwiftOnly] unknown = 0, 
+                                        [NonSwiftOnly] AWFActivityTypeSnowmobile = 1, 
+                                        [NonSwiftOnly] Snowmobile = 1, 
+                                        [SwiftOnly] snowmobile = 1, 
+                                        [NonSwiftOnly] AWFActivityTypeAtv = 2, 
+                                        [NonSwiftOnly] Atv = 2, 
+                                        [SwiftOnly] atv = 2);
+
+  __enum_AWFMeasurement = public enum ([NonSwiftOnly] AWFMeasurementNone = 0, 
+                                      [NonSwiftOnly] None = 0, 
+                                      [SwiftOnly] none = 0, 
+                                      [NonSwiftOnly] AWFMeasurementTemperature = 1, 
+                                      [NonSwiftOnly] Temperature = 1, 
+                                      [SwiftOnly] temperature = 1, 
+                                      [NonSwiftOnly] AWFMeasurementDistance = 2, 
+                                      [NonSwiftOnly] Distance = 2, 
+                                      [SwiftOnly] distance = 2, 
+                                      [NonSwiftOnly] AWFMeasurementHeight = 3, 
+                                      [NonSwiftOnly] Height = 3, 
+                                      [SwiftOnly] height = 3, 
+                                      [NonSwiftOnly] AWFMeasurementSpeed = 4, 
+                                      [NonSwiftOnly] Speed = 4, 
+                                      [SwiftOnly] speed = 4, 
+                                      [NonSwiftOnly] AWFMeasurementSize = 5, 
+                                      [NonSwiftOnly] Size = 5, 
+                                      [SwiftOnly] size = 5, 
+                                      [NonSwiftOnly] AWFMeasurementDepth = 6, 
+                                      [NonSwiftOnly] Depth = 6, 
+                                      [SwiftOnly] depth = 6, 
+                                      [NonSwiftOnly] AWFMeasurementAccumulation = 7, 
+                                      [NonSwiftOnly] Accumulation = 7, 
+                                      [SwiftOnly] accumulation = 7, 
+                                      [NonSwiftOnly] AWFMeasurementPercentage = 8, 
+                                      [NonSwiftOnly] Percentage = 8, 
+                                      [SwiftOnly] percentage = 8, 
+                                      [NonSwiftOnly] AWFMeasurementProbability = 9, 
+                                      [NonSwiftOnly] Probability = 9, 
+                                      [SwiftOnly] probability = 9, 
+                                      [NonSwiftOnly] AWFMeasurementPressure = 10, 
+                                      [NonSwiftOnly] Pressure = 10, 
+                                      [SwiftOnly] pressure = 10, 
+                                      [NonSwiftOnly] AWFMeasurementConcentration = 11, 
+                                      [NonSwiftOnly] Concentration = 11, 
+                                      [SwiftOnly] concentration = 11, 
+                                      [NonSwiftOnly] AWFMeasurementDecibals = 12, 
+                                      [NonSwiftOnly] Decibals = 12, 
+                                      [SwiftOnly] decibals = 12);
+
+  __enum_AWFRequestOperator = public enum ([NonSwiftOnly] AWFRequestOperatorOr = 0, 
+                                          [NonSwiftOnly] &Or = 0, 
+                                          [SwiftOnly] &or = 0, 
+                                          [NonSwiftOnly] AWFRequestOperatorAnd = 1, 
+                                          [NonSwiftOnly] &And = 1, 
+                                          [SwiftOnly] &and = 1);
+
+  __enum_AWFRequestSort = public enum ([NonSwiftOnly] AWFRequestSortDescending = -1, 
+                                      [NonSwiftOnly] Descending = -1, 
+                                      [SwiftOnly] descending = -1, 
+                                      [NonSwiftOnly] AWFRequestSortDisabled = 0, 
+                                      [NonSwiftOnly] Disabled = 0, 
+                                      [SwiftOnly] disabled = 0, 
+                                      [NonSwiftOnly] AWFRequestSortAscending = 1, 
+                                      [NonSwiftOnly] Ascending = 1, 
+                                      [SwiftOnly] ascending = 1, 
+                                      [NonSwiftOnly] AWFRequestSortDefault = 1, 
+                                      [NonSwiftOnly] &Default = 1, 
+                                      [SwiftOnly] &default = 1);
+
+  __enum_AWFVenueType = public enum ([NonSwiftOnly] AWFVenueTypeUnknown = 0, 
+                                    [NonSwiftOnly] Unknown = 0, 
+                                    [SwiftOnly] unknown = 0, 
+                                    [NonSwiftOnly] AWFVenueTypeGas = 1, 
+                                    [NonSwiftOnly] Gas = 1, 
+                                    [SwiftOnly] gas = 1, 
+                                    [NonSwiftOnly] AWFVenueTypeLodging = 2, 
+                                    [NonSwiftOnly] Lodging = 2, 
+                                    [SwiftOnly] lodging = 2, 
+                                    [NonSwiftOnly] AWFVenueTypeFood = 3, 
+                                    [NonSwiftOnly] Food = 3, 
+                                    [SwiftOnly] food = 3, 
+                                    [NonSwiftOnly] AWFVenueTypeMedical = 4, 
+                                    [NonSwiftOnly] Medical = 4, 
+                                    [SwiftOnly] medical = 4, 
+                                    [NonSwiftOnly] AWFVenueTypeEmergencyRoom = 5, 
+                                    [NonSwiftOnly] EmergencyRoom = 5, 
+                                    [SwiftOnly] emergencyRoom = 5);
+
+  __enum_AWFWeatherDataType = public enum ([NonSwiftOnly] AWFWeatherDataTypeNone = 0, 
+                                          [NonSwiftOnly] None = 0, 
+                                          [SwiftOnly] none = 0, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeWeather = 1, 
+                                          [NonSwiftOnly] Weather = 1, 
+                                          [SwiftOnly] weather = 1, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeSkyCover = 2, 
+                                          [NonSwiftOnly] SkyCover = 2, 
+                                          [SwiftOnly] skyCover = 2, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeLight = 3, 
+                                          [NonSwiftOnly] Light = 3, 
+                                          [SwiftOnly] light = 3, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeVisibility = 4, 
+                                          [NonSwiftOnly] Visibility = 4, 
+                                          [SwiftOnly] visibility = 4, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeTemperature = 5, 
+                                          [NonSwiftOnly] Temperature = 5, 
+                                          [SwiftOnly] temperature = 5, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeMaxTemperature = 6, 
+                                          [NonSwiftOnly] MaxTemperature = 6, 
+                                          [SwiftOnly] maxTemperature = 6, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeMinTemperature = 7, 
+                                          [NonSwiftOnly] MinTemperature = 7, 
+                                          [SwiftOnly] minTemperature = 7, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeAverageTemperature = 8, 
+                                          [NonSwiftOnly] AverageTemperature = 8, 
+                                          [SwiftOnly] averageTemperature = 8, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeDewPoint = 9, 
+                                          [NonSwiftOnly] DewPoint = 9, 
+                                          [SwiftOnly] dewPoint = 9, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeHumidity = 10, 
+                                          [NonSwiftOnly] Humidity = 10, 
+                                          [SwiftOnly] humidity = 10, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeWindSpeed = 11, 
+                                          [NonSwiftOnly] WindSpeed = 11, 
+                                          [SwiftOnly] windSpeed = 11, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeWindGust = 12, 
+                                          [NonSwiftOnly] WindGust = 12, 
+                                          [SwiftOnly] windGust = 12, 
+                                          [NonSwiftOnly] AWFWeatherDataTypePressure = 13, 
+                                          [NonSwiftOnly] Pressure = 13, 
+                                          [SwiftOnly] pressure = 13, 
+                                          [NonSwiftOnly] AWFWeatherDataTypePrecipitation = 14, 
+                                          [NonSwiftOnly] Precipitation = 14, 
+                                          [SwiftOnly] precipitation = 14, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeAccumulatedPrecipitation = 15, 
+                                          [NonSwiftOnly] AccumulatedPrecipitation = 15, 
+                                          [SwiftOnly] accumulatedPrecipitation = 15, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeSnowfall = 16, 
+                                          [NonSwiftOnly] Snowfall = 16, 
+                                          [SwiftOnly] snowfall = 16, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeAccumulatedSnowfall = 17, 
+                                          [NonSwiftOnly] AccumulatedSnowfall = 17, 
+                                          [SwiftOnly] accumulatedSnowfall = 17, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeSnowDepth = 18, 
+                                          [NonSwiftOnly] SnowDepth = 18, 
+                                          [SwiftOnly] snowDepth = 18, 
+                                          AWFWeatherDataTypePOP = 19, 
+                                          POP = 19, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeSolarRadiation = 20, 
+                                          [NonSwiftOnly] SolarRadiation = 20, 
+                                          [SwiftOnly] solarRadiation = 20, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeFeelsLike = 21, 
+                                          [NonSwiftOnly] FeelsLike = 21, 
+                                          [SwiftOnly] feelsLike = 21, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeWindChill = 22, 
+                                          [NonSwiftOnly] WindChill = 22, 
+                                          [SwiftOnly] windChill = 22, 
+                                          [NonSwiftOnly] AWFWeatherDataTypeHeatIndex = 23, 
+                                          [NonSwiftOnly] HeatIndex = 23, 
+                                          [SwiftOnly] heatIndex = 23);
+
+  __Global = public class
   public
-    class var AerisWeatherDidFinishStartup: NSString;
-    class var AWFApiPathPrefix: NSString;
+    class var AerisWeatherDidFinishStartup: Foundation.NSString;
+    class var AWFApiPathPrefix: Foundation.NSString;
     class var AWFWeatherRequestActionClosest: AWFWeatherRequestAction;
     class var AWFWeatherRequestActionWithin: AWFWeatherRequestAction;
     class var AWFWeatherRequestActionSearch: AWFWeatherRequestAction;
@@ -47,9 +229,9 @@ type
     class var AWFWeatherResponseKeyResponse: AWFWeatherResponseKey;
     class var AWFWeatherResponseKeyRequest: AWFWeatherResponseKey;
     class var AWFWeatherResponseKeyBatchResponse: AWFWeatherResponseKey;
-    class var AWFWeatherValidTimeFormatString: NSString;
-    class var AWFWeatherValidTimeWithOffsetString: NSString;
-    class var AWFWeatherErrorDomain: NSString;
+    class var AWFWeatherValidTimeFormatString: Foundation.NSString;
+    class var AWFWeatherValidTimeWithOffsetString: Foundation.NSString;
+    class var AWFWeatherErrorDomain: Foundation.NSString;
     class var AWFWeatherErrorCodeInvalidClient: AWFWeatherErrorCode;
     class var AWFWeatherErrorCodeInsufficientScope: AWFWeatherErrorCode;
     class var AWFWeatherErrorCodeUnauthorizedNamespace: AWFWeatherErrorCode;
@@ -77,29 +259,29 @@ type
     class var AWFUnitMillibars: AWFUnit;
     class var AWFUnitMilligramsPerCubicMeters: AWFUnit;
     class var AWFUnitDbz: AWFUnit;
-    class method AWFUnitIsMetric(&unit: AWFUnit): BOOL;
-    class method AWFConvertFtoC(value: CGFloat): CGFloat;
-    class method AWFConvertCtoF(value: CGFloat): CGFloat;
-    class method AWFConvertMPHtoKMH(value: CGFloat): CGFloat;
-    class method AWFConvertKMHtoMPH(value: CGFloat): CGFloat;
-    class method AWFConvertMPHtoKTS(value: CGFloat): CGFloat;
-    class method AWFConvertKMHtoKTS(value: CGFloat): CGFloat;
-    class method AWFConvertKTStoMPH(value: CGFloat): CGFloat;
-    class method AWFConvertKTStoKMH(value: CGFloat): CGFloat;
-    class method AWFConvertMItoKM(value: CGFloat): CGFloat;
-    class method AWFConvertKMtoMI(value: CGFloat): CGFloat;
-    class method AWFConvertINtoCM(value: CGFloat): CGFloat;
-    class method AWFConvertCMtoIN(value: CGFloat): CGFloat;
-    class method AWFConvertINtoMB(value: CGFloat): CGFloat;
-    class method AWFConvertMBtoIN(value: CGFloat): CGFloat;
-    class method AWFConvert(value: CGFloat; &from: AWFUnit; &to: AWFUnit): CGFloat;
-    class method AWFIsEmpty(object: id): BOOL;
-    class method AWFIsValidPlaceString(object: id): BOOL;
-    class method AWFIsValidZipcodeString(object: id): BOOL;
-    class method AWFIsValidCoordinateString(object: id): BOOL;
-    class method AWFCLLocationCoordinate2DIsEmpty(coordinate: CLLocationCoordinate2D): BOOL;
-    class method AWFUnitForWeatherDataType(&type: AerisWeatherKit.AWFWeatherDataType; metric: BOOL): NSString;
-    class method AWFUnitForMeasurement(&type: AerisWeatherKit.AWFMeasurement; metric: BOOL): AWFUnit;
+    class method AWFUnitIsMetric(&unit: AWFUnit): rtl.BOOL;
+    class method AWFConvertFtoC(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertCtoF(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertMPHtoKMH(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertKMHtoMPH(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertMPHtoKTS(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertKMHtoKTS(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertKTStoMPH(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertKTStoKMH(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertMItoKM(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertKMtoMI(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertINtoCM(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertCMtoIN(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertINtoMB(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvertMBtoIN(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat;
+    class method AWFConvert(value: CoreFoundation.CGFloat; &from: AWFUnit; &to: AWFUnit): CoreFoundation.CGFloat;
+    class method AWFIsEmpty(object: rtl.id): rtl.BOOL;
+    class method AWFIsValidPlaceString(object: rtl.id): rtl.BOOL;
+    class method AWFIsValidZipcodeString(object: rtl.id): rtl.BOOL;
+    class method AWFIsValidCoordinateString(object: rtl.id): rtl.BOOL;
+    class method AWFCLLocationCoordinate2DIsEmpty(coordinate: _LocationEssentials.CLLocationCoordinate2D): rtl.BOOL;
+    class method AWFUnitForWeatherDataType(&type: AWFWeatherDataType; metric: rtl.BOOL): Foundation.NSString;
+    class method AWFUnitForMeasurement(&type: AWFMeasurement; metric: rtl.BOOL): AWFUnit;
     class var AWFForecastModelTypeAeris: AWFForecastModelType;
     class var AWFForecastModelTypeNDFD: AWFForecastModelType;
     class var AWFForecastModelTypeHRRR: AWFForecastModelType;
@@ -468,2054 +650,2219 @@ type
     class var AWFTropicalStormTypeSuperTyphoon: AWFTropicalStormType;
   end;
 
-  AerisWeatherKit.AerisWeather = class(NSObject)
+  AerisWeather = public class(Foundation.NSObject)
   public
-    property account: nullable AerisWeatherKit.AWFAerisAccount;
-    property apiKey: nullable NSString;
-    property secretKey: nullable NSString;
-    property appIdentifer: nullable NSString;
-    property appVersion: nullable NSString;
-    property debugMode: BOOL;
-    property version: NSString;
+    property account: nullable AWFAerisAccount read;
+    property apiKey: nullable Foundation.NSString read;
+    property secretKey: nullable Foundation.NSString read;
+    property appIdentifer: nullable Foundation.NSString read;
+    property appVersion: nullable Foundation.NSString read;
+    property debugMode: rtl.BOOL read write;
+    property version: Foundation.NSString read;
     [NonSwiftOnly]
-    class method startWithApiKey(apiKey: NSString) secret(secretKey: NSString);
+    class method startWithApiKey(apiKey: Foundation.NSString) secret(secretKey: Foundation.NSString); virtual;
     [Alias]
     [SwiftOnly]
-    class method start(apiKey: NSString) secret(secretKey: NSString);
+    class method start(apiKey: Foundation.NSString) secret(secretKey: Foundation.NSString); virtual;
     [NonSwiftOnly]
-    class method startWithApiKey(apiKey: NSString) secret(secretKey: NSString) sessionConfiguration(sessionConfiguration: nullable NSURLSessionConfiguration);
+    class method startWithApiKey(apiKey: Foundation.NSString) secret(secretKey: Foundation.NSString) sessionConfiguration(sessionConfiguration: nullable Foundation.NSURLSessionConfiguration); virtual;
     [Alias]
     [SwiftOnly]
-    class method start(apiKey: NSString) secret(secretKey: NSString) sessionConfiguration(sessionConfiguration: nullable NSURLSessionConfiguration);
-    class method sharedInstance: instancetype;
-    class method isReady: BOOL;
-    class method validateAccessKeys;
+    class method start(apiKey: Foundation.NSString) secret(secretKey: Foundation.NSString) sessionConfiguration(sessionConfiguration: nullable Foundation.NSURLSessionConfiguration); virtual;
+    class method sharedInstance: RemObjects.Oxygene.System.instancetype; virtual;
+    class method isReady: rtl.BOOL; virtual;
+    class method validateAccessKeys; virtual;
     [NonSwiftOnly]
-    method urlPathByAddingAccessKeys(urlPath: NSString): NSString;
+    method urlPathByAddingAccessKeys(urlPath: Foundation.NSString): Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method urlPath(urlPath: NSString): NSString;
+    method urlPath(urlPath: Foundation.NSString): Foundation.NSString; virtual;
     [NonSwiftOnly]
-    method parametersByAddingAccessKeys(&params: NSDictionary<id,id>): NSDictionary<id,id>;
+    method parametersByAddingAccessKeys(&params: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
     [Alias]
     [SwiftOnly]
-    method parameters(&params: NSDictionary<id,id>): NSDictionary<id,id>;
-    method init: instancetype;
-    method &new: instancetype;
-    class property apiServerPath: NSString;
-    class property ampServerPath: NSString;
+    method parameters(&params: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
+    method &new: RemObjects.Oxygene.System.instancetype; virtual;
+    class property apiServerPath: Foundation.NSString read write;
+    class property ampServerPath: Foundation.NSString read write;
   end;
 
-  AerisWeatherKit.AWFApiPermissions = class(NSObject)
+  AerisWeatherKitCategory = public extension class(Foundation.NSBundle)
   public
+    class method awf_aerisWeatherBundle: Foundation.NSBundle; virtual;
+    class method awf_aerisWeatherResourcesBundle: Foundation.NSBundle; virtual;
+    class method awf_aerisWeatherStringsBundle: Foundation.NSBundle; virtual;
+  end;
+
+  AWFActivities = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFActivity = public class(AWFGeographicObject)
+  public
+    property activityType: AWFActivityType read;
+    property activityTypeENG: nullable Foundation.NSString read write;
+    property current: nullable AWFActivityPeriod read write;
+    property periods: Foundation.NSArray<AWFActivityPeriod> read write;
     [NonSwiftOnly]
-    method initWithDictionary(dictionary: NSDictionary<id,id>): instancetype;
+    class method filterStringForActivityType(activityType: AWFActivityType): nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method filterString(activityType: AWFActivityType): nullable Foundation.NSString; virtual;
+  end;
+
+  AWFActivityPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property quality: AWFActivityQuality read;
+    property qualityIndex: Foundation.NSInteger read write;
+    property qualityENG: nullable Foundation.NSString read write;
+  end;
+
+  AWFActivityQuality = public enum ([NonSwiftOnly] AWFActivityQualityUnknown = 0, 
+                                    [NonSwiftOnly] Unknown = 0, 
+                                    [SwiftOnly] unknown = 0, 
+                                    [NonSwiftOnly] AWFActivityQualityBad = 1, 
+                                    [NonSwiftOnly] Bad = 1, 
+                                    [SwiftOnly] bad = 1, 
+                                    [NonSwiftOnly] AWFActivityQualityPoor = 2, 
+                                    [NonSwiftOnly] Poor = 2, 
+                                    [SwiftOnly] poor = 2, 
+                                    [NonSwiftOnly] AWFActivityQualityGood = 3, 
+                                    [NonSwiftOnly] Good = 3, 
+                                    [SwiftOnly] good = 3, 
+                                    [NonSwiftOnly] AWFActivityQualityExcellent = 4, 
+                                    [NonSwiftOnly] Excellent = 4, 
+                                    [SwiftOnly] excellent = 4, 
+                                    [NonSwiftOnly] AWFActivityQualityBest = 5, 
+                                    [NonSwiftOnly] Best = 5, 
+                                    [SwiftOnly] best = 5);
+
+  AWFActivityType = public enum ([NonSwiftOnly] AWFActivityTypeUnknown = 0, 
+                                [NonSwiftOnly] Unknown = 0, 
+                                [SwiftOnly] unknown = 0, 
+                                [NonSwiftOnly] AWFActivityTypeSnowmobile = 1, 
+                                [NonSwiftOnly] Snowmobile = 1, 
+                                [SwiftOnly] snowmobile = 1, 
+                                [NonSwiftOnly] AWFActivityTypeAtv = 2, 
+                                [NonSwiftOnly] Atv = 2, 
+                                [SwiftOnly] atv = 2);
+
+  AWFAdvisories = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFAdvisory = public class(AWFGeographicObject)
+  public
+    property dataSource: nullable Foundation.NSString read write;
+    property &type: nullable Foundation.NSString read write;
+    property name: nullable Foundation.NSString read write;
+    property zone: nullable Foundation.NSString read write;
+    property body: nullable Foundation.NSString read write;
+    property bodyFull: nullable Foundation.NSString read write;
+    property color: nullable UIKit.UIColor read write;
+    property category: nullable Foundation.NSString read write;
+    property isEmergency: rtl.BOOL read write;
+    property issued: nullable Foundation.NSDate read write;
+    property begins: nullable Foundation.NSDate read write;
+    property expires: nullable Foundation.NSDate read write;
+    property added: nullable Foundation.NSDate read write;
+    property updated: nullable Foundation.NSDate read write;
+    property includedCounties: Foundation.NSArray<Foundation.NSString> read write;
+    property includedFipsCodes: Foundation.NSArray<Foundation.NSString> read write;
+    property includedWeatherZones: Foundation.NSArray<Foundation.NSString> read write;
+    property includedZipCodes: Foundation.NSArray<Foundation.NSNumber> read write;
+    property polygon: nullable Foundation.NSString read write;
+    property geoPolygon: nullable AWFGeoPolygon read;
+    [NonSwiftOnly]
+    class method colorMappingsForTypes: Foundation.NSDictionary<Foundation.NSString,UIKit.UIColor>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method colorMappings: Foundation.NSDictionary<Foundation.NSString,UIKit.UIColor>; virtual;
+    class method namesByType: Foundation.NSDictionary<Foundation.NSString,Foundation.NSString>; virtual;
+    [NonSwiftOnly]
+    class method colorForAdvisoryWithType(&type: not nullable Foundation.NSString): nullable UIKit.UIColor; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method colorForAdvisory(&type: not nullable Foundation.NSString): nullable UIKit.UIColor; virtual;
+  end;
+
+  AWFAdvisoryBreakpoint = public class(AWFWeatherObject)
+  public
+    property &type: Foundation.NSString read write;
+    property path: Foundation.NSArray<AWFGeoPolygonCoordValue> read write;
+    property polyline: AWFGeoPolygon read;
+  end;
+
+  AWFAdvisoryField = public Foundation.NSString;
+
+  AWFAdvisoryFilter = public Foundation.NSString;
+
+  AWFAdvisorySummaries = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFAdvisorySummary = public class(AWFWeatherObject)
+  public
+    property count: Foundation.NSUInteger read write;
+    property countries: Foundation.NSArray<Foundation.NSString> read write;
+    property states: Foundation.NSArray<Foundation.NSString> read write;
+    property typeCodes: Foundation.NSArray<Foundation.NSString> read write;
+    property types: Foundation.NSArray<AWFAdvisoryType> read write;
+  end;
+
+  AWFAdvisoryType = public class(AWFWeatherObject)
+  public
+    property count: Foundation.NSUInteger read write;
+    property &type: nullable Foundation.NSString read write;
+    property code: nullable Foundation.NSString read write;
+    property color: nullable Foundation.NSString read write;
+    property priority: Foundation.NSUInteger read write;
+    property countries: Foundation.NSArray<Foundation.NSString> read write;
+    property states: Foundation.NSArray<Foundation.NSString> read write;
+    property zones: Foundation.NSArray<Foundation.NSString> read write;
+  end;
+
+  AWFAerisAccount = public class(Foundation.NSObject)
+  public
+    property apiKey: Foundation.NSString read;
+    property secretKey: Foundation.NSString read;
+    property apiPermissions: nullable AWFApiPermissions read;
+    property mapPermissions: nullable AWFMapPermissions read;
+    [NonSwiftOnly]
+    method initWithApiKey(apiKey: Foundation.NSString) secret(secretKey: Foundation.NSString) completion(completionBlock: method(account: AWFAerisAccount; error: Foundation.NSError)): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withDictionary(dictionary: NSDictionary<id,id>): instancetype;
-    method canAccessEndpoint(endpoint: NSString): BOOL;
+    class constructor withApiKey(apiKey: Foundation.NSString) secret(secretKey: Foundation.NSString) completion(completionBlock: method(account: AWFAerisAccount; error: Foundation.NSError)): RemObjects.Oxygene.System.instancetype;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
   end;
 
-  AerisWeatherKit.AWFMapPermissions = class(NSObject)
+  AWFAerisAccountPermissionsCompletionBlock = public block(account: AWFAerisAccount; error: Foundation.NSError);
+
+  AWFAirPollutant = public class(AWFWeatherObject)
+  public
+    property name: nullable Foundation.NSString read write;
+    property category: nullable Foundation.NSString read write;
+    property &type: nullable Foundation.NSString read write;
+    property color: nullable Foundation.NSString read write;
+    property aqi: CoreFoundation.CGFloat read write;
+    property valuePPB: CoreFoundation.CGFloat read write;
+    property valueUGM3: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFAirport = public class(AWFPlace)
+  public
+    property airportId: nullable Foundation.NSString read write;
+    property city: nullable Foundation.NSString read write;
+    property iataCode: nullable Foundation.NSString read write;
+    property localId: nullable Foundation.NSString read write;
+    property typeCode: nullable Foundation.NSString read write;
+    property &type: nullable Foundation.NSString read write;
+  end;
+
+  AWFAirports = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFAirQuality = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFAirQualityFilter = public Foundation.NSString;
+
+  AWFAirQualityForecasts = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFAirQualityPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property category: nullable Foundation.NSString read write;
+    property color: nullable Foundation.NSString read write;
+    property aqi: CoreFoundation.CGFloat read write;
+    property dominant: nullable Foundation.NSString read write;
+    property pollutants: Foundation.NSArray<AWFAirPollutant> read write;
+  end;
+
+  AWFAirQualityReport = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property periods: Foundation.NSArray<AWFAirQualityPeriod> read write;
+    property sources: Foundation.NSArray<AWFAirQualitySource> read write;
+    property stations: Foundation.NSArray<Foundation.NSString> read write;
+  end;
+
+  AWFAirQualitySource = public class(AWFWeatherObject)
+  public
+    property name: nullable Foundation.NSString read write;
+  end;
+
+  AWFApiParameters = public Foundation.NSDictionary<AWFWeatherParamKey,Foundation.NSObject>;
+
+  AWFApiPermissions = public class(Foundation.NSObject)
   public
     [NonSwiftOnly]
-    method initWithDictionary(dictionary: NSDictionary<id,id>): instancetype;
+    method initWithDictionary(dictionary: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withDictionary(dictionary: NSDictionary<id,id>): instancetype;
-    method hasAccess: BOOL;
-    [NonSwiftOnly]
-    method hasAccessToLayer(layerType: NSString): BOOL;
-    [Alias]
-    [SwiftOnly]
-    method hasAccess(layerType: NSString): BOOL;
-    [NonSwiftOnly]
-    method hasAccessToBlendModes: BOOL;
-    [Alias]
-    [SwiftOnly]
-    method hasAccess: BOOL;
-    [NonSwiftOnly]
-    method hasAccessToFilters: BOOL;
-    [Alias]
-    [SwiftOnly]
-    method hasAccess: BOOL;
-    method canUseModifiers: BOOL;
-    method canUseOpacity: BOOL;
-    method maxImageSize: CGSize;
-    method maxLayers: NSInteger;
+    class constructor withDictionary(dictionary: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
+    method canAccessEndpoint(endpoint: Foundation.NSString): rtl.BOOL; virtual;
   end;
 
-  AerisWeatherKit.AWFAerisAccount = class(NSObject)
+  AWFBatchRequest = public class(Foundation.NSObject)
   public
-    property apiKey: NSString;
-    property secretKey: NSString;
-    property apiPermissions: nullable AerisWeatherKit.AWFApiPermissions;
-    property mapPermissions: nullable AerisWeatherKit.AWFMapPermissions;
+    property endpoints: Foundation.NSArray<AWFWeatherEndpoint> read;
+    property URLPath: Foundation.NSString read;
     [NonSwiftOnly]
-    method initWithApiKey(apiKey: NSString) secret(secretKey: NSString) completion(completionBlock: method(account: AerisWeatherKit.AWFAerisAccount; error: NSError)): instancetype;
+    method initWithEndpoints(endpoints: Foundation.NSArray<AWFWeatherEndpoint>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withApiKey(apiKey: NSString) secret(secretKey: NSString) completion(completionBlock: method(account: AerisWeatherKit.AWFAerisAccount; error: NSError)): instancetype;
-    method init: instancetype;
-  end;
-
-  AerisWeatherKit.AWFAerisAccountPermissionsCompletionBlock = block(account: AerisWeatherKit.AWFAerisAccount; error: NSError);
-
-  AerisWeatherKit.AWFWeatherApiResponse = class(AWFApiResponse)
-  end;
-
-  AWFWeatherRequestAction = NSString;
-
-  AWFWeatherParamKey = NSString;
-
-  AWFWeatherOutputFormat = NSString;
-
-  AWFWeatherResponseKey = NSString;
-
-  AWFWeatherErrorCode = NSUInteger;
-
-  AerisWeatherKit.AWFRequestCompletionBlock = block(operation: NSURLSessionDataTask; response: AerisWeatherKit.AWFWeatherApiResponse; error: NSError);
-
-  AerisWeatherKit.AWFWeatherApiClient = class(AWFApiClient)
-  public
-    class method apiServerPath: NSString;
-    class method ampServerPath: NSString;
-  end;
-
-  AWFGeoPolygonCoordValue = NSArray<NSNumber>;
-
-  AerisWeatherKit.AWFGeoPolygon = class(NSObject, INSCoding)
-  public
-    property coordinates: NSArray<NSValue>;
-    property coords: ^CLLocationCoordinate2D;
-    property boundingBox: AWFCoordinateRect;
-    property centerCoordinate: CLLocationCoordinate2D;
-    property centroid: CLLocationCoordinate2D;
-    property area: CGFloat;
-    property interiorPolygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property modelObject: nullable AerisWeatherKit.AWFWeatherObject;
+    class constructor withEndpoints(endpoints: Foundation.NSArray<AWFWeatherEndpoint>): RemObjects.Oxygene.System.instancetype;
+    method addEndpoint(endpoint: AWFWeatherEndpoint); virtual;
+    method addEndpoint(endpoint: AWFWeatherEndpoint) options(options: nullable AWFWeatherRequestOptions); virtual;
+    method addEndpoint(endpoint: AWFWeatherEndpoint) forKey(key: nullable Foundation.NSString); virtual;
+    method addEndpoint(endpoint: AWFWeatherEndpoint) forKey(key: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions); virtual;
+    method addEndpoint(endpoint: AWFWeatherEndpoint) action(action: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions); virtual;
+    method addEndpoint(endpoint: AWFWeatherEndpoint) action(action: nullable Foundation.NSString) forKey(key: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions); virtual;
+    method removeEndpoint(endpoint: AWFWeatherEndpoint); virtual;
     [NonSwiftOnly]
-    method initWithArrayOfCoordinates(coordinates: NSArray<NSValue>): instancetype;
+    method removeEndpointForKey(key: Foundation.NSString); virtual;
+    [Alias]
+    [SwiftOnly]
+    method removeEndpoint(key: Foundation.NSString); virtual;
+    method removeAllEndpoints; virtual;
+    [NonSwiftOnly]
+    method setPlaceForAllEndpoints(place: AWFPlace); virtual;
+    [Alias]
+    [SwiftOnly]
+    method setPlace(place: AWFPlace); virtual;
+    [NonSwiftOnly]
+    method getWithOptions(options: nullable AWFBatchRequestOptions) completion(completionBlock: method(request: AWFBatchRequest; error: Foundation.NSError)): AerisCore.AWFRequest; virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(options: nullable AWFBatchRequestOptions) completion(completionBlock: method(request: AWFBatchRequest; error: Foundation.NSError)): AerisCore.AWFRequest; virtual;
+    [NonSwiftOnly]
+    method getWithOptions(options: nullable AWFBatchRequestOptions) expiration(expirationInterval: Foundation.NSTimeInterval) completion(completionBlock: method(request: AWFBatchRequest; error: Foundation.NSError)): AerisCore.AWFRequest; virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(options: nullable AWFBatchRequestOptions) expiration(expirationInterval: Foundation.NSTimeInterval) completion(completionBlock: method(request: AWFBatchRequest; error: Foundation.NSError)): AerisCore.AWFRequest; virtual;
+    [NonSwiftOnly]
+    method resultsForEndpoint(endpoint: AWFWeatherEndpoint): Foundation.NSArray<AWFWeatherObject>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method results(endpoint: AWFWeatherEndpoint): Foundation.NSArray<AWFWeatherObject>; virtual;
+    [NonSwiftOnly]
+    method resultsForEndpointWithKey(key: Foundation.NSString): Foundation.NSArray<AWFWeatherObject>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method resultsForEndpoint(key: Foundation.NSString): Foundation.NSArray<AWFWeatherObject>; virtual;
+    method endpointForKey(key: Foundation.NSString): nullable AWFWeatherEndpoint; virtual;
+    method URLPathForEndpoint(endpoint: AWFWeatherEndpoint) appendQueryString(queryString: rtl.BOOL): nullable Foundation.NSString; virtual;
+    property placeForAllEndpoints: AWFPlace write;
+  end;
+
+  AWFBatchRequestCompletionBlock = public block(request: AWFBatchRequest; error: Foundation.NSError);
+
+  AWFBatchRequestOptions = public class(AWFWeatherRequestOptions)
+  public
+    property requestsUrlPath: Foundation.NSString read write;
+  end;
+
+  AWFCondition = public class(AWFGeographicObject)
+  public
+    property periods: Foundation.NSArray<AWFConditionPeriod> read write;
+  end;
+
+  AWFConditionPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property weather: nullable Foundation.NSString read write;
+    property weatherCoded: nullable Foundation.NSString read write;
+    property weatherFull: nullable Foundation.NSString read write;
+    property weatherFullCoded: nullable Foundation.NSString read write;
+    property icon: nullable Foundation.NSString read write;
+    property cloudsCoded: nullable Foundation.NSString read write;
+    property skyCoverPercentage: CoreFoundation.CGFloat read write;
+    property tempF: CoreFoundation.CGFloat read write;
+    property tempC: CoreFoundation.CGFloat read write;
+    property feelslikeF: CoreFoundation.CGFloat read write;
+    property feelslikeC: CoreFoundation.CGFloat read write;
+    property dewpointF: CoreFoundation.CGFloat read write;
+    property dewpointC: CoreFoundation.CGFloat read write;
+    property humidity: CoreFoundation.CGFloat read write;
+    property windDirection: nullable Foundation.NSString read write;
+    property windDirectionDEG: CoreFoundation.CGFloat read write;
+    property windSpeedKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMPH: CoreFoundation.CGFloat read write;
+    property windSpeedKMH: CoreFoundation.CGFloat read write;
+    property windGustKTS: CoreFoundation.CGFloat read write;
+    property windGustMPH: CoreFoundation.CGFloat read write;
+    property windGustKMH: CoreFoundation.CGFloat read write;
+    property pressureIN: CoreFoundation.CGFloat read write;
+    property pressureMB: CoreFoundation.CGFloat read write;
+    property visibilityKM: CoreFoundation.CGFloat read write;
+    property visibilityMI: CoreFoundation.CGFloat read write;
+    property precipIN: CoreFoundation.CGFloat read write;
+    property precipMM: CoreFoundation.CGFloat read write;
+    property precipRateIN: CoreFoundation.CGFloat read write;
+    property precipRateMM: CoreFoundation.CGFloat read write;
+    property snowIN: CoreFoundation.CGFloat read write;
+    property snowCM: CoreFoundation.CGFloat read write;
+    property snowRateIN: CoreFoundation.CGFloat read write;
+    property snowRateCM: CoreFoundation.CGFloat read write;
+    property uvIndex: CoreFoundation.CGFloat read write;
+    property solarRadiationWM2: CoreFoundation.CGFloat read write;
+    property isDay: rtl.BOOL read write;
+  end;
+
+  AWFConditions = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFConditionsSummaries = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFConditionSummary = public class(AWFGeographicObject)
+  public
+    property periods: Foundation.NSArray<AWFConditionSummaryPeriod> read write;
+  end;
+
+  AWFConditionSummaryPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property range: AWFRangeSummary read write;
+    property weather: nullable Foundation.NSString read write;
+    property weatherCoded: nullable Foundation.NSString read write;
+    property weatherFull: nullable Foundation.NSString read write;
+    property weatherFullCoded: Foundation.NSArray<AWFConditionWeatherCodedItem> read write;
+    property weatherCount: Foundation.NSInteger read write;
+    property cloudsCoded: Foundation.NSArray<Foundation.NSString> read write;
+    property icon: nullable Foundation.NSString read write;
+    property skyCoverPercentage: AWFRangeSummary read write;
+    property tempC: AWFRangeSummary read write;
+    property tempF: AWFRangeSummary read write;
+    property feelslikeC: AWFRangeSummary read write;
+    property feelslikeF: AWFRangeSummary read write;
+    property dewpointC: AWFRangeSummary read write;
+    property dewpointF: AWFRangeSummary read write;
+    property humidity: AWFRangeSummary read write;
+    property windSpeedKTS: AWFWindRangeSummary read write;
+    property windSpeedMPH: AWFWindRangeSummary read write;
+    property windSpeedKMH: AWFWindRangeSummary read write;
+    property windGustKTS: AWFWindRangeSummary read write;
+    property windGustMPH: AWFWindRangeSummary read write;
+    property windGustKMH: AWFWindRangeSummary read write;
+    property pressureMB: AWFRangeSummary read write;
+    property pressureIN: AWFRangeSummary read write;
+    property visibilityKM: AWFRangeSummary read write;
+    property visibilityMI: AWFRangeSummary read write;
+    property precipIN: AWFPrecipRangeSummary read write;
+    property precipMM: AWFPrecipRangeSummary read write;
+    property snowIN: AWFPrecipRangeSummary read write;
+    property snowCM: AWFPrecipRangeSummary read write;
+    property solarRadiationWM2: AWFRangeSummary read write;
+    property uvi: AWFRangeSummary read write;
+  end;
+
+  AWFConditionWeatherCodedItem = public Foundation.NSDictionary<Foundation.NSString,rtl.id>;
+
+  AWFConvectiveOutlook = public class(AWFWeatherObject)
+  public
+    property outlookId: nullable Foundation.NSString read write;
+    property product: nullable Foundation.NSString read write;
+    property category: nullable Foundation.NSString read write;
+    property dayIndex: Foundation.NSInteger read write;
+    property riskType: nullable Foundation.NSString read write;
+    property riskName: nullable Foundation.NSString read write;
+    property riskCode: Foundation.NSInteger read write;
+    property startDate: nullable Foundation.NSDate read write;
+    property endDate: nullable Foundation.NSDate read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property polygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property interiorPolygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property risk: nullable Foundation.NSString read write;
+  end;
+
+  AWFConvectiveOutlookField = public Foundation.NSString;
+
+  AWFConvectiveOutlookFilter = public Foundation.NSString;
+
+  AWFConvectiveOutlooks = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFCoordinateBounds = public class(Foundation.NSObject)
+  public
+    property north: CoreFoundation.CGFloat read write;
+    property south: CoreFoundation.CGFloat read write;
+    property west: CoreFoundation.CGFloat read write;
+    property east: CoreFoundation.CGFloat read write;
+    property northwest: _LocationEssentials.CLLocationCoordinate2D read;
+    property southwest: _LocationEssentials.CLLocationCoordinate2D read;
+    property northeast: _LocationEssentials.CLLocationCoordinate2D read;
+    property southeast: _LocationEssentials.CLLocationCoordinate2D read;
+    property center: _LocationEssentials.CLLocationCoordinate2D read;
+    class method coordinateBounds: RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    class method coordinateBoundsWithNorthwest(northwest: _LocationEssentials.CLLocationCoordinate2D) southeast(southeast: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method coordinateBounds(northwest: _LocationEssentials.CLLocationCoordinate2D) southeast(southeast: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withArrayOfCoordinates(coordinates: NSArray<NSValue>): instancetype;
+    class constructor withNorthwest(northwest: _LocationEssentials.CLLocationCoordinate2D) southeast(southeast: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithArrayOfPoints(points: NSArray<AWFGeoPolygonCoordValue>): instancetype;
+    method initWithNorthwest(northwest: _LocationEssentials.CLLocationCoordinate2D) southeast(southeast: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withArrayOfPoints(points: NSArray<AWFGeoPolygonCoordValue>): instancetype;
+    class constructor withNorthwest(northwest: _LocationEssentials.CLLocationCoordinate2D) southeast(southeast: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithArrayOfPoints(points: NSArray<AWFGeoPolygonCoordValue>) startingWithLongitude(startsWithLongitude: BOOL): instancetype;
+    method initWithNortheast(northeast: _LocationEssentials.CLLocationCoordinate2D) southwest(southwest: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withArrayOfPoints(points: NSArray<AWFGeoPolygonCoordValue>) startingWithLongitude(startsWithLongitude: BOOL): instancetype;
+    class constructor withNortheast(northeast: _LocationEssentials.CLLocationCoordinate2D) southwest(southwest: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithPolygonString(polygonString: NSString): instancetype;
+    method boundsAsString: Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    method bounds: Foundation.NSString; virtual;
+    method intersects(bounds: AWFCoordinateBounds): rtl.BOOL; virtual;
+    method extend(bounds: AWFCoordinateBounds); virtual;
+  end;
+
+  AWFCountries = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFCountry = public class(AWFWeatherObject)
+  public
+    property name: nullable Foundation.NSString read write;
+    property iso: nullable Foundation.NSString read write;
+    property iso3: nullable Foundation.NSString read write;
+    property isoId: nullable Foundation.NSString read write;
+    property fips: nullable Foundation.NSString read write;
+    property continent: nullable Foundation.NSString read write;
+    property capital: nullable Foundation.NSString read write;
+    property areaKM: CoreFoundation.CGFloat read write;
+    property areaMI: CoreFoundation.CGFloat read write;
+    property population: CoreFoundation.CGFloat read write;
+    property neighbors: Foundation.NSArray<Foundation.NSString> read write;
+  end;
+
+  AWFCountryField = public Foundation.NSString;
+
+  AWFDroughtIndex = public class(AWFWeatherObject)
+  public
+    property indexId: nullable Foundation.NSString read write;
+    property product: nullable Foundation.NSString read write;
+    property category: nullable Foundation.NSString read write;
+    property riskType: nullable Foundation.NSString read write;
+    property riskName: nullable Foundation.NSString read write;
+    property riskCode: Foundation.NSInteger read write;
+    property startDate: nullable Foundation.NSDate read write;
+    property endDate: nullable Foundation.NSDate read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property polygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property interiorPolygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property risk: nullable Foundation.NSString read write;
+  end;
+
+  AWFDroughtIndexField = public Foundation.NSString;
+
+  AWFDroughtIndexFilter = public Foundation.NSString;
+
+  AWFDroughtIndices = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFEarthquake = public class(AWFGeographicObject)
+  public
+    property region: nullable Foundation.NSString read write;
+    property quakeId: nullable Foundation.NSString read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property updatedAt: nullable Foundation.NSDate read write;
+    property magnitude: CoreFoundation.CGFloat read write;
+    property &type: nullable Foundation.NSString read write;
+    property depthKM: CoreFoundation.CGFloat read write;
+    property depthMI: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFEarthquakeField = public Foundation.NSString;
+
+  AWFEarthquakeFilter = public Foundation.NSString;
+
+  AWFEarthquakes = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFFire = public class(AWFGeographicObject)
+  public
+    property fireId: nullable Foundation.NSString read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property &type: nullable Foundation.NSString read write;
+    property name: nullable Foundation.NSString read write;
+    property location: nullable Foundation.NSString read write;
+    property cause: nullable Foundation.NSString read write;
+    property fuels: nullable Foundation.NSString read write;
+    property terrain: nullable Foundation.NSString read write;
+    property startDate: nullable Foundation.NSDate read write;
+    property confidence: CoreFoundation.CGFloat read write;
+    property areaKM: CoreFoundation.CGFloat read write;
+    property areaMI: CoreFoundation.CGFloat read write;
+    property areaAC: CoreFoundation.CGFloat read write;
+    property percentContained: CoreFoundation.CGFloat read write;
+    property expectedContained: nullable Foundation.NSDate read write;
+    property perimeter: nullable AWFFirePerimeter read write;
+    property satelliteWidthKM: CoreFoundation.CGFloat read write;
+    property satelliteWidthMI: CoreFoundation.CGFloat read write;
+    property satelliteHeightKM: CoreFoundation.CGFloat read write;
+    property satelliteHeightMI: CoreFoundation.CGFloat read write;
+    property satelliteTempK: CoreFoundation.CGFloat read write;
+    property satelliteTempC: CoreFoundation.CGFloat read write;
+    property satelliteTempF: CoreFoundation.CGFloat read write;
+    property satelliteSource: nullable Foundation.NSString read write;
+    property satelliteCode: nullable Foundation.NSString read write;
+  end;
+
+  AWFFireField = public Foundation.NSString;
+
+  AWFFireFilter = public Foundation.NSString;
+
+  AWFFireOutlook = public class(AWFWeatherObject)
+  public
+    property outlookId: nullable Foundation.NSString read write;
+    property product: nullable Foundation.NSString read write;
+    property category: nullable Foundation.NSString read write;
+    property dayIndex: Foundation.NSInteger read write;
+    property riskType: nullable Foundation.NSString read write;
+    property riskName: nullable Foundation.NSString read write;
+    property riskCode: Foundation.NSInteger read write;
+    property startDate: nullable Foundation.NSDate read write;
+    property endDate: nullable Foundation.NSDate read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property polygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property interiorPolygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property risk: nullable Foundation.NSString read write;
+  end;
+
+  AWFFireOutlookField = public Foundation.NSString;
+
+  AWFFireOutlookFilter = public Foundation.NSString;
+
+  AWFFireOutlooks = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFFirePerimeter = public class(AWFWeatherObject)
+  public
+    property startedAt: nullable Foundation.NSDate read write;
+    property updatedAt: nullable Foundation.NSDate read write;
+    property areaKM: CoreFoundation.CGFloat read write;
+    property areaMI: CoreFoundation.CGFloat read write;
+    property areaAC: CoreFoundation.CGFloat read write;
+    property polygons: Foundation.NSArray<AWFGeoPolygon> read write;
+  end;
+
+  AWFFires = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFForecast = public class(AWFGeographicObject)
+  public
+    property periods: Foundation.NSArray<AWFForecastPeriod> read write;
+  end;
+
+  AWFForecastFilter = public Foundation.NSString;
+
+  AWFForecastModel = public class(Foundation.NSObject)
+  public
+    class method names: Foundation.NSDictionary<AWFForecastModelType,Foundation.NSString>; virtual;
+    [NonSwiftOnly]
+    class method intervalForForecastModelType(model: AWFForecastModelType): Foundation.NSTimeInterval; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method interval(model: AWFForecastModelType): Foundation.NSTimeInterval; virtual;
+    [NonSwiftOnly]
+    class method maxTimeRangeForForecastModelType(model: AWFForecastModelType): Foundation.NSTimeInterval; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method maxTimeRange(model: AWFForecastModelType): Foundation.NSTimeInterval; virtual;
+  end;
+
+  AWFForecastModelType = public Foundation.NSString;
+
+  AWFForecastPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property weather: nullable Foundation.NSString read write;
+    property weatherCoded: nullable Foundation.NSString read write;
+    property weatherFull: nullable Foundation.NSString read write;
+    property weatherFullCoded: Foundation.NSArray<AWFForecastWeatherCodedItem> read write;
+    property cloudsCoded: nullable Foundation.NSString read write;
+    property skyCoverPercentage: CoreFoundation.CGFloat read write;
+    property icon: nullable Foundation.NSString read write;
+    property tempF: CoreFoundation.CGFloat read write;
+    property tempC: CoreFoundation.CGFloat read write;
+    property tempMinF: CoreFoundation.CGFloat read write;
+    property tempMinC: CoreFoundation.CGFloat read write;
+    property tempMaxF: CoreFoundation.CGFloat read write;
+    property tempMaxC: CoreFoundation.CGFloat read write;
+    property tempAvgF: CoreFoundation.CGFloat read write;
+    property tempAvgC: CoreFoundation.CGFloat read write;
+    property feelslikeF: CoreFoundation.CGFloat read write;
+    property feelslikeC: CoreFoundation.CGFloat read write;
+    property feelslikeMinF: CoreFoundation.CGFloat read write;
+    property feelslikeMinC: CoreFoundation.CGFloat read write;
+    property feelslikeMaxF: CoreFoundation.CGFloat read write;
+    property feelslikeMaxC: CoreFoundation.CGFloat read write;
+    property feelslikeAvgF: CoreFoundation.CGFloat read write;
+    property feelslikeAvgC: CoreFoundation.CGFloat read write;
+    property dewpointF: CoreFoundation.CGFloat read write;
+    property dewpointC: CoreFoundation.CGFloat read write;
+    property dewpointMinF: CoreFoundation.CGFloat read write;
+    property dewpointMinC: CoreFoundation.CGFloat read write;
+    property dewpointMaxF: CoreFoundation.CGFloat read write;
+    property dewpointMaxC: CoreFoundation.CGFloat read write;
+    property dewpointAvgF: CoreFoundation.CGFloat read write;
+    property dewpointAvgC: CoreFoundation.CGFloat read write;
+    property humidity: CoreFoundation.CGFloat read write;
+    property humidityMin: CoreFoundation.CGFloat read write;
+    property humidityMax: CoreFoundation.CGFloat read write;
+    property pop: CoreFoundation.CGFloat read write;
+    property uvIndex: CoreFoundation.CGFloat read write;
+    property precipIN: CoreFoundation.CGFloat read write;
+    property precipMM: CoreFoundation.CGFloat read write;
+    property iceAccumulationMM: CoreFoundation.CGFloat read write;
+    property iceAccumulationIN: CoreFoundation.CGFloat read write;
+    property snowIN: CoreFoundation.CGFloat read write;
+    property snowCM: CoreFoundation.CGFloat read write;
+    property windSpeedKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMPH: CoreFoundation.CGFloat read write;
+    property windSpeedKMH: CoreFoundation.CGFloat read write;
+    property windSpeedMinKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMinMPH: CoreFoundation.CGFloat read write;
+    property windSpeedMinKMH: CoreFoundation.CGFloat read write;
+    property windSpeedMaxKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMaxMPH: CoreFoundation.CGFloat read write;
+    property windSpeedMaxKMH: CoreFoundation.CGFloat read write;
+    property windSpeedRangeMPH: nullable Foundation.NSString read;
+    property windSpeedRangeKMH: nullable Foundation.NSString read;
+    property windSpeedRangeKTS: nullable Foundation.NSString read;
+    property windGustKTS: CoreFoundation.CGFloat read write;
+    property windGustMPH: CoreFoundation.CGFloat read write;
+    property windGustKMH: CoreFoundation.CGFloat read write;
+    property windDirection: nullable Foundation.NSString read write;
+    property windDirectionDEG: CoreFoundation.CGFloat read write;
+    property windDirMin: nullable Foundation.NSString read write;
+    property windDirMinDEG: CoreFoundation.CGFloat read write;
+    property windDirMax: nullable Foundation.NSString read write;
+    property windDirMaxDEG: CoreFoundation.CGFloat read write;
+    property windDir80m: nullable Foundation.NSString read write;
+    property windDir80mDEG: CoreFoundation.CGFloat read write;
+    property windDirMin80m: nullable Foundation.NSString read write;
+    property windDirMin80mDEG: CoreFoundation.CGFloat read write;
+    property windDirMax80m: nullable Foundation.NSString read write;
+    property windDirMax80mDEG: CoreFoundation.CGFloat read write;
+    property windSpeed80mKTS: CoreFoundation.CGFloat read write;
+    property windSpeed80mMPH: CoreFoundation.CGFloat read write;
+    property windSpeed80mKMH: CoreFoundation.CGFloat read write;
+    property windSpeedMin80mKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMin80mMPH: CoreFoundation.CGFloat read write;
+    property windSpeedMin80mKMH: CoreFoundation.CGFloat read write;
+    property windSpeedMax80mKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMax80mMPH: CoreFoundation.CGFloat read write;
+    property windSpeedMax80mKMH: CoreFoundation.CGFloat read write;
+    property windGust80mKTS: CoreFoundation.CGFloat read write;
+    property windGust80mMPH: CoreFoundation.CGFloat read write;
+    property windGust80mKMH: CoreFoundation.CGFloat read write;
+    property pressureIN: CoreFoundation.CGFloat read write;
+    property pressureMB: CoreFoundation.CGFloat read write;
+    property visibilityKM: CoreFoundation.CGFloat read write;
+    property visibilityMI: CoreFoundation.CGFloat read write;
+    property solarRadiationWM2: CoreFoundation.CGFloat read write;
+    property solarRadiationMinWM2: CoreFoundation.CGFloat read write;
+    property solarRadiationMaxWM2: CoreFoundation.CGFloat read write;
+    property sunrise: nullable Foundation.NSDate read write;
+    property sunset: nullable Foundation.NSDate read write;
+    property isDay: rtl.BOOL read write;
+    property maxTempF: CoreFoundation.CGFloat read write;
+    property maxTempC: CoreFoundation.CGFloat read write;
+    property minTempF: CoreFoundation.CGFloat read write;
+    property minTempC: CoreFoundation.CGFloat read write;
+    property avgTempF: CoreFoundation.CGFloat read write;
+    property avgTempC: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFForecasts = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFForecastWeatherCodedItem = public Foundation.NSDictionary<Foundation.NSString,rtl.id>;
+
+  AWFGeographicObject = public class(AWFWeatherObject)
+  public
+    property place: nullable AWFPlace read write;
+    property relativeTo: nullable AWFRelativeTo read write;
+  end;
+
+  AWFGeoPolygon = public class(Foundation.NSObject, Foundation.INSCoding)
+  public
+    property coordinates: Foundation.NSArray<Foundation.NSValue> read;
+    property coords: ^_LocationEssentials.CLLocationCoordinate2D read;
+    property boundingBox: AerisCore.AWFCoordinateRect read;
+    property centerCoordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property centroid: _LocationEssentials.CLLocationCoordinate2D read;
+    property area: CoreFoundation.CGFloat read;
+    property interiorPolygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property modelObject: nullable AWFWeatherObject read write;
+    [NonSwiftOnly]
+    method initWithArrayOfCoordinates(coordinates: Foundation.NSArray<Foundation.NSValue>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withPolygonString(polygonString: NSString): instancetype;
-    method addCoordinate(coordinate: CLLocationCoordinate2D);
-    method insertCoordinate(coordinate: CLLocationCoordinate2D) atIndex(&index: NSUInteger);
-    method removeAllCoordinates;
+    class constructor withArrayOfCoordinates(coordinates: Foundation.NSArray<Foundation.NSValue>): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method polygonAsString: NSString;
-    [Alias]
-    [SwiftOnly]
-    method polygon: NSString;
-    method containsCoordinate(coord: CLLocationCoordinate2D): BOOL;
-    [NonSwiftOnly]
-    class method polygonsFromGeoJSON(geoJSON: NSDictionary<id,id>): NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    [Alias]
-    [SwiftOnly]
-    class method polygons(geoJSON: NSDictionary<id,id>): NSArray<AerisWeatherKit.AWFGeoPolygon>;
-  end;
-
-  AerisWeatherKit.AWFCoordinateBounds = class(NSObject)
-  public
-    property north: CGFloat;
-    property south: CGFloat;
-    property west: CGFloat;
-    property east: CGFloat;
-    property northwest: CLLocationCoordinate2D;
-    property southwest: CLLocationCoordinate2D;
-    property northeast: CLLocationCoordinate2D;
-    property southeast: CLLocationCoordinate2D;
-    property center: CLLocationCoordinate2D;
-    class method coordinateBounds: instancetype;
-    [NonSwiftOnly]
-    class method coordinateBoundsWithNorthwest(northwest: CLLocationCoordinate2D) southeast(southeast: CLLocationCoordinate2D): instancetype;
-    [Alias]
-    [SwiftOnly]
-    class method coordinateBounds(northwest: CLLocationCoordinate2D) southeast(southeast: CLLocationCoordinate2D): instancetype;
+    method initWithArrayOfPoints(points: Foundation.NSArray<AWFGeoPolygonCoordValue>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithNorthwest(northwest: CLLocationCoordinate2D) southeast(southeast: CLLocationCoordinate2D): instancetype;
+    class constructor withArrayOfPoints(points: Foundation.NSArray<AWFGeoPolygonCoordValue>): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithNorthwest(northwest: CLLocationCoordinate2D) southeast(southeast: CLLocationCoordinate2D): instancetype;
+    method initWithArrayOfPoints(points: Foundation.NSArray<AWFGeoPolygonCoordValue>) startingWithLongitude(startsWithLongitude: rtl.BOOL): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withNorthwest(northwest: CLLocationCoordinate2D) southeast(southeast: CLLocationCoordinate2D): instancetype;
+    class constructor withArrayOfPoints(points: Foundation.NSArray<AWFGeoPolygonCoordValue>) startingWithLongitude(startsWithLongitude: rtl.BOOL): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithNortheast(northeast: CLLocationCoordinate2D) southwest(southwest: CLLocationCoordinate2D): instancetype;
+    method initWithPolygonString(polygonString: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withNortheast(northeast: CLLocationCoordinate2D) southwest(southwest: CLLocationCoordinate2D): instancetype;
+    class constructor withPolygonString(polygonString: Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+    method addCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
+    method insertCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) atIndex(&index: Foundation.NSUInteger); virtual;
+    method removeAllCoordinates; virtual;
     [NonSwiftOnly]
-    method boundsAsString: NSString;
+    method polygonAsString: Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method bounds: NSString;
-    method intersects(bounds: AerisWeatherKit.AWFCoordinateBounds): BOOL;
-    method extend(bounds: AerisWeatherKit.AWFCoordinateBounds);
-  end;
-
-  AWFUnit = NSString;
-
-  AerisWeatherKit.AWFWeatherObject = class(AWFApiObject)
-  public
-    method identifier: nullable NSString;
+    method polygon: Foundation.NSString; virtual;
+    method containsCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D): rtl.BOOL; virtual;
     [NonSwiftOnly]
-    class method remotePropertyNameMappedToPropertyName(propertyName: NSString): nullable NSString;
+    class method polygonsFromGeoJSON(geoJSON: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): Foundation.NSArray<AWFGeoPolygon>; virtual;
     [Alias]
     [SwiftOnly]
-    class method remotePropertyNameMapped(propertyName: NSString): nullable NSString;
-    class method propertyMappings: NSDictionary<id,id>;
+    class method polygons(geoJSON: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): Foundation.NSArray<AWFGeoPolygon>; virtual;
   end;
 
-  AerisWeatherKit.AWFGeographicObject = class(AerisWeatherKit.AWFWeatherObject)
+  AWFGeoPolygonCoordValue = public Foundation.NSArray<Foundation.NSNumber>;
+
+  AWFIndex = public class(AWFWeatherObject)
   public
-    property place: nullable AerisWeatherKit.AWFPlace;
-    property relativeTo: nullable AerisWeatherKit.AWFRelativeTo;
+    property &type: AWFIndexDataType read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property &index: Foundation.NSInteger read write;
+    property indexString: nullable Foundation.NSString read write;
   end;
 
-  AerisWeatherKit.AWFPlaceGeolocateCompletionBlock = block(place: AerisWeatherKit.AWFPlace; error: NSError);
+  AWFIndexDataType = public Foundation.NSString;
 
-  AerisWeatherKit.AWFPlace = class(AerisWeatherKit.AWFGeographicObject)
+  AWFIndexFilter = public Foundation.NSString;
+
+  AWFIndexPeriod = public class(AWFGeographicObject)
   public
-    property coordinate: CLLocationCoordinate2D;
-    property location: nullable CLLocation;
-    property name: nullable NSString;
-    property state: nullable NSString;
-    property stateFull: nullable NSString;
-    property country: nullable NSString;
-    property countryFull: nullable NSString;
-    property county: nullable NSString;
-    property formattedNameFull: nullable NSString;
-    property zipcode: nullable NSString;
-    property icao: nullable NSString;
-    property region: nullable NSString;
-    property regionFull: nullable NSString;
-    property continent: nullable NSString;
-    property continentFull: nullable NSString;
-    property timeZone: nullable NSTimeZone;
-    property isDst: BOOL;
-    property elevationM: CGFloat;
-    property elevationFT: CGFloat;
-    property population: CGFloat;
-    property weatherZones: NSArray<NSString>;
-    property fireZones: NSArray<NSString>;
-    property fips: NSArray<NSString>;
-    property countyIds: NSArray<NSString>;
+    property current: nullable AWFIndex read write;
+    property forecast: Foundation.NSArray<AWFIndex> read write;
+    property rangeMin: CoreFoundation.CGFloat read write;
+    property rangeMax: CoreFoundation.CGFloat read write;
+    property &type: AWFIndexDataType read write;
+    property isReverse: rtl.BOOL read write;
+  end;
+
+  AWFIndices = public class(AWFWeatherEndpoint)
+  public
     [NonSwiftOnly]
-    method initWithCity(city: not nullable NSString) state(state: nullable NSString) country(country: not nullable NSString): instancetype;
+    method initWithIndexType(indexType: AWFIndexDataType): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withCity(city: not nullable NSString) state(state: nullable NSString) country(country: not nullable NSString): instancetype;
+    class constructor withIndexType(indexType: AWFIndexDataType): RemObjects.Oxygene.System.instancetype;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
+  end;
+
+  AWFLightningStrike = public class(AWFGeographicObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property pulseType: nullable Foundation.NSString read write;
+    property peakAmperage: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFLightningStrikeField = public Foundation.NSString;
+
+  AWFLightningStrikeFilter = public Foundation.NSString;
+
+  AWFLightningStrikes = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFMapPermissions = public class(Foundation.NSObject)
+  public
     [NonSwiftOnly]
-    method initWithLatitude(latitude: CGFloat) longitude(longitude: CGFloat): instancetype;
+    method initWithDictionary(dictionary: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLatitude(latitude: CGFloat) longitude(longitude: CGFloat): instancetype;
+    class constructor withDictionary(dictionary: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
+    method hasAccess: rtl.BOOL; virtual;
     [NonSwiftOnly]
-    method initWithZipcode(zipcode: not nullable NSString): instancetype;
+    method hasAccessToLayer(layerType: Foundation.NSString): rtl.BOOL; virtual;
+    [Alias]
+    [SwiftOnly]
+    method hasAccess(layerType: Foundation.NSString): rtl.BOOL; virtual;
+    [NonSwiftOnly]
+    method hasAccessToBlendModes: rtl.BOOL; virtual;
+    [Alias]
+    [SwiftOnly]
+    method hasAccess: rtl.BOOL; virtual;
+    [NonSwiftOnly]
+    method hasAccessToFilters: rtl.BOOL; virtual;
+    [Alias]
+    [SwiftOnly]
+    method hasAccess: rtl.BOOL; virtual;
+    method canUseModifiers: rtl.BOOL; virtual;
+    method canUseOpacity: rtl.BOOL; virtual;
+    method maxImageSize: CoreFoundation.CGSize; virtual;
+    method maxLayers: Foundation.NSInteger; virtual;
+  end;
+
+  AWFMeasurement = public enum ([NonSwiftOnly] AWFMeasurementNone = 0, 
+                                [NonSwiftOnly] None = 0, 
+                                [SwiftOnly] none = 0, 
+                                [NonSwiftOnly] AWFMeasurementTemperature = 1, 
+                                [NonSwiftOnly] Temperature = 1, 
+                                [SwiftOnly] temperature = 1, 
+                                [NonSwiftOnly] AWFMeasurementDistance = 2, 
+                                [NonSwiftOnly] Distance = 2, 
+                                [SwiftOnly] distance = 2, 
+                                [NonSwiftOnly] AWFMeasurementHeight = 3, 
+                                [NonSwiftOnly] Height = 3, 
+                                [SwiftOnly] height = 3, 
+                                [NonSwiftOnly] AWFMeasurementSpeed = 4, 
+                                [NonSwiftOnly] Speed = 4, 
+                                [SwiftOnly] speed = 4, 
+                                [NonSwiftOnly] AWFMeasurementSize = 5, 
+                                [NonSwiftOnly] Size = 5, 
+                                [SwiftOnly] size = 5, 
+                                [NonSwiftOnly] AWFMeasurementDepth = 6, 
+                                [NonSwiftOnly] Depth = 6, 
+                                [SwiftOnly] depth = 6, 
+                                [NonSwiftOnly] AWFMeasurementAccumulation = 7, 
+                                [NonSwiftOnly] Accumulation = 7, 
+                                [SwiftOnly] accumulation = 7, 
+                                [NonSwiftOnly] AWFMeasurementPercentage = 8, 
+                                [NonSwiftOnly] Percentage = 8, 
+                                [SwiftOnly] percentage = 8, 
+                                [NonSwiftOnly] AWFMeasurementProbability = 9, 
+                                [NonSwiftOnly] Probability = 9, 
+                                [SwiftOnly] probability = 9, 
+                                [NonSwiftOnly] AWFMeasurementPressure = 10, 
+                                [NonSwiftOnly] Pressure = 10, 
+                                [SwiftOnly] pressure = 10, 
+                                [NonSwiftOnly] AWFMeasurementConcentration = 11, 
+                                [NonSwiftOnly] Concentration = 11, 
+                                [SwiftOnly] concentration = 11, 
+                                [NonSwiftOnly] AWFMeasurementDecibals = 12, 
+                                [NonSwiftOnly] Decibals = 12, 
+                                [SwiftOnly] decibals = 12);
+
+  AWFMoonPhase = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property code: Foundation.NSInteger read write;
+    property name: nullable Foundation.NSString read write;
+  end;
+
+  AWFMoonPhaseField = public Foundation.NSString;
+
+  AWFMoonPhaseFilter = public Foundation.NSString;
+
+  AWFMoonPhases = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFNormal = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property periods: Foundation.NSArray<AWFNormalPeriod> read write;
+  end;
+
+  AWFNormalField = public Foundation.NSString;
+
+  AWFNormalFilter = public Foundation.NSString;
+
+  AWFNormalPeriod = public class(AWFWeatherObject)
+  public
+    property &type: nullable Foundation.NSString read write;
+    property month: Foundation.NSInteger read write;
+    property date: Foundation.NSInteger read write;
+    property tempMaxF: CoreFoundation.CGFloat read write;
+    property tempMaxC: CoreFoundation.CGFloat read write;
+    property tempMinF: CoreFoundation.CGFloat read write;
+    property tempMinC: CoreFoundation.CGFloat read write;
+    property tempAvgF: CoreFoundation.CGFloat read write;
+    property tempAvgC: CoreFoundation.CGFloat read write;
+    property precipMonthToDateIN: CoreFoundation.CGFloat read write;
+    property precipMonthToDateMM: CoreFoundation.CGFloat read write;
+    property precipYearToDateIN: CoreFoundation.CGFloat read write;
+    property precipYearToDateMM: CoreFoundation.CGFloat read write;
+    property snowMonthToDateIN: CoreFoundation.CGFloat read write;
+    property snowMonthToDateCM: CoreFoundation.CGFloat read write;
+    property snowYearToDateIN: CoreFoundation.CGFloat read write;
+    property snowYearToDateCM: CoreFoundation.CGFloat read write;
+    property heatingDegreeDays: CoreFoundation.CGFloat read write;
+    property coolingDegreeDays: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFNormals = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFNormalsStations = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFNormalStation = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property elevationFT: CoreFoundation.CGFloat read write;
+    property elevationM: CoreFoundation.CGFloat read write;
+    property wmoId: nullable Foundation.NSString read write;
+    property hasTemp: rtl.BOOL read write;
+    property hasPrecip: rtl.BOOL read write;
+    property hasSnow: rtl.BOOL read write;
+  end;
+
+  AWFObservation = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property weather: nullable Foundation.NSString read write;
+    property weatherCoded: nullable Foundation.NSString read write;
+    property weatherFull: nullable Foundation.NSString read write;
+    property weatherFullCoded: nullable Foundation.NSString read write;
+    property icon: nullable Foundation.NSString read write;
+    property cloudsCoded: nullable Foundation.NSString read write;
+    property skyCoverPercentage: CoreFoundation.CGFloat read write;
+    property lightPercentage: CoreFoundation.CGFloat read write;
+    property solarRadiationWM2: CoreFoundation.CGFloat read write;
+    property tempF: CoreFoundation.CGFloat read write;
+    property tempC: CoreFoundation.CGFloat read write;
+    property feelslikeF: CoreFoundation.CGFloat read write;
+    property feelslikeC: CoreFoundation.CGFloat read write;
+    property windchillF: CoreFoundation.CGFloat read write;
+    property windchillC: CoreFoundation.CGFloat read write;
+    property heatindexF: CoreFoundation.CGFloat read write;
+    property heatindexC: CoreFoundation.CGFloat read write;
+    property dewpointF: CoreFoundation.CGFloat read write;
+    property dewpointC: CoreFoundation.CGFloat read write;
+    property humidity: CoreFoundation.CGFloat read write;
+    property windSpeedKTS: CoreFoundation.CGFloat read write;
+    property windSpeedMPH: CoreFoundation.CGFloat read write;
+    property windSpeedKMH: CoreFoundation.CGFloat read write;
+    property windDirection: nullable Foundation.NSString read write;
+    property windDirectionDEG: CoreFoundation.CGFloat read write;
+    property windGustKTS: CoreFoundation.CGFloat read write;
+    property windGustMPH: CoreFoundation.CGFloat read write;
+    property windGustKMH: CoreFoundation.CGFloat read write;
+    property pressureIN: CoreFoundation.CGFloat read write;
+    property pressureMB: CoreFoundation.CGFloat read write;
+    property stationPressureIN: CoreFoundation.CGFloat read write;
+    property stationPressureMB: CoreFoundation.CGFloat read write;
+    property altimeterIN: CoreFoundation.CGFloat read write;
+    property altimeterMB: CoreFoundation.CGFloat read write;
+    property visibilityKM: CoreFoundation.CGFloat read write;
+    property visibilityMI: CoreFoundation.CGFloat read write;
+    property precipIN: CoreFoundation.CGFloat read write;
+    property precipMM: CoreFoundation.CGFloat read write;
+    property snowDepthIN: CoreFoundation.CGFloat read write;
+    property snowDepthCM: CoreFoundation.CGFloat read write;
+    property flightRule: nullable Foundation.NSString read write;
+    property raw: nullable Foundation.NSString read write;
+    property sunrise: nullable Foundation.NSDate read write;
+    property sunset: nullable Foundation.NSDate read write;
+    property isDay: rtl.BOOL read write;
+    property trustFactor: Foundation.NSInteger read write;
+    property QCCode: Foundation.NSInteger read write;
+    property QCCode:: Foundation.NSInteger write;
+  end;
+
+  AWFObservationArchive = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property periods: Foundation.NSArray<AWFObservation> read write;
+  end;
+
+  AWFObservationDataType = public Foundation.NSString;
+
+  AWFObservationField = public Foundation.NSString;
+
+  AWFObservationFilter = public Foundation.NSString;
+
+  AWFObservations = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFObservationsArchive = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFObservationsSummaries = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFObservationSummary = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property periods: Foundation.NSArray<AWFObservationSummaryPeriod> read write;
+  end;
+
+  AWFObservationSummaryPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property range: AWFRangeSummary read write;
+    property weather: nullable Foundation.NSString read write;
+    property weatherCoded: nullable Foundation.NSString read write;
+    property weatherFull: nullable Foundation.NSString read write;
+    property weatherFullCoded: Foundation.NSArray<AWFObservationWeatherCodedItem> read write;
+    property weatherCount: Foundation.NSInteger read write;
+    property cloudsCoded: Foundation.NSArray<Foundation.NSString> read write;
+    property icon: nullable Foundation.NSString read write;
+    property skyCoverPercentage: AWFRangeSummary read write;
+    property tempC: AWFRangeSummary read write;
+    property tempF: AWFRangeSummary read write;
+    property dewpointC: AWFRangeSummary read write;
+    property dewpointF: AWFRangeSummary read write;
+    property humidity: AWFRangeSummary read write;
+    property precipIN: AWFPrecipRangeSummary read write;
+    property precipMM: AWFPrecipRangeSummary read write;
+    property hasPrecipTrace: rtl.BOOL read write;
+    property precipTraceCount: CoreFoundation.CGFloat read write;
+    property windSpeedKTS: AWFWindRangeSummary read write;
+    property windSpeedMPH: AWFWindRangeSummary read write;
+    property windSpeedKMH: AWFWindRangeSummary read write;
+    property windGustKTS: AWFWindRangeSummary read write;
+    property windGustMPH: AWFWindRangeSummary read write;
+    property windGustKMH: AWFWindRangeSummary read write;
+    property pressureMB: AWFRangeSummary read write;
+    property pressureIN: AWFRangeSummary read write;
+    property stationPressureMB: AWFRangeSummary read write;
+    property stationPressureIN: AWFRangeSummary read write;
+    property altimeterMB: AWFRangeSummary read write;
+    property altimeterIN: AWFRangeSummary read write;
+    property visibilityKM: AWFRangeSummary read write;
+    property visibilityMI: AWFRangeSummary read write;
+    property solarRadiationWM2: AWFRangeSummary read write;
+    property trustFactor: AWFRangeSummary read write;
+  end;
+
+  AWFObservationWeatherCodedItem = public Foundation.NSDictionary<Foundation.NSString,rtl.id>;
+
+  AWFPhrase = public class(AWFGeographicObject)
+  public
+    property phrase: nullable Foundation.NSString read write;
+    property phraseMET: nullable Foundation.NSString read write;
+    property shortPhrase: nullable Foundation.NSString read write;
+    property shortPhraseMET: nullable Foundation.NSString read write;
+  end;
+
+  AWFPhrases = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFPlace = public class(AWFGeographicObject)
+  public
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read write;
+    property location: nullable _LocationEssentials.CLLocation read write;
+    property name: nullable Foundation.NSString read write;
+    property state: nullable Foundation.NSString read write;
+    property stateFull: nullable Foundation.NSString read write;
+    property country: nullable Foundation.NSString read write;
+    property countryFull: nullable Foundation.NSString read write;
+    property county: nullable Foundation.NSString read write;
+    property formattedNameFull: nullable Foundation.NSString read;
+    property zipcode: nullable Foundation.NSString read write;
+    property icao: nullable Foundation.NSString read write;
+    property region: nullable Foundation.NSString read write;
+    property regionFull: nullable Foundation.NSString read write;
+    property continent: nullable Foundation.NSString read write;
+    property continentFull: nullable Foundation.NSString read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property isDst: rtl.BOOL read write;
+    property elevationM: CoreFoundation.CGFloat read write;
+    property elevationFT: CoreFoundation.CGFloat read write;
+    property population: CoreFoundation.CGFloat read write;
+    property weatherZones: Foundation.NSArray<Foundation.NSString> read write;
+    property fireZones: Foundation.NSArray<Foundation.NSString> read write;
+    property fips: Foundation.NSArray<Foundation.NSString> read write;
+    property countyIds: Foundation.NSArray<Foundation.NSString> read write;
+    [NonSwiftOnly]
+    method initWithCity(city: not nullable Foundation.NSString) state(state: nullable Foundation.NSString) country(country: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withZipcode(zipcode: not nullable NSString): instancetype;
+    class constructor withCity(city: not nullable Foundation.NSString) state(state: nullable Foundation.NSString) country(country: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method stringForQuery: nullable NSString;
-    [Alias]
-    [SwiftOnly]
-    method string: nullable NSString;
-    [NonSwiftOnly]
-    method stringForSearch: nullable NSString;
-    [Alias]
-    [SwiftOnly]
-    method string: nullable NSString;
-    method isValid: BOOL;
-    [NonSwiftOnly]
-    method isEqualToPlaceByComparingName(place: not nullable AerisWeatherKit.AWFPlace): BOOL;
-    [Alias]
-    [SwiftOnly]
-    method isEqualToPlace(place: not nullable AerisWeatherKit.AWFPlace): BOOL;
-    class method placeWithCity(city: not nullable NSString) state(state: nullable NSString) country(country: not nullable NSString): instancetype;
+    method initWithLatitude(latitude: CoreFoundation.CGFloat) longitude(longitude: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithCity(city: not nullable NSString) state(state: nullable NSString) country(country: not nullable NSString): instancetype;
-    class method placeWithLatitude(latitude: CGFloat) longitude(longitude: CGFloat): instancetype;
+    class constructor withLatitude(latitude: CoreFoundation.CGFloat) longitude(longitude: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithZipcode(zipcode: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithLatitude(latitude: CGFloat) longitude(longitude: CGFloat): instancetype;
-    class method placeWithCoordinate(coordinate: CLLocationCoordinate2D): instancetype;
+    class constructor withZipcode(zipcode: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method stringForQuery: nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    method string: nullable Foundation.NSString; virtual;
+    [NonSwiftOnly]
+    method stringForSearch: nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    method string: nullable Foundation.NSString; virtual;
+    method isValid: rtl.BOOL; virtual;
+    [NonSwiftOnly]
+    method isEqualToPlaceByComparingName(place: not nullable AWFPlace): rtl.BOOL; virtual;
+    [Alias]
+    [SwiftOnly]
+    method isEqualToPlace(place: not nullable AWFPlace): rtl.BOOL; virtual;
+    class method placeWithCity(city: not nullable Foundation.NSString) state(state: nullable Foundation.NSString) country(country: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithCoordinate(coordinate: CLLocationCoordinate2D): instancetype;
-    class method placeWithZipcode(zipcode: not nullable NSString): instancetype;
+    class constructor withCity(city: not nullable Foundation.NSString) state(state: nullable Foundation.NSString) country(country: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+    class method placeWithLatitude(latitude: CoreFoundation.CGFloat) longitude(longitude: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithZipcode(zipcode: not nullable NSString): instancetype;
-    class method placeFromString(string: not nullable NSString): instancetype;
+    class constructor withLatitude(latitude: CoreFoundation.CGFloat) longitude(longitude: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
+    class method placeWithCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withFromString(string: not nullable NSString): instancetype;
-    [NonSwiftOnly]
-    class method getCurrentLocationWithCompletion(completionBlock: method(place: AerisWeatherKit.AWFPlace; error: NSError));
-    [Alias]
-    [SwiftOnly]
-    class method getCurrentLocation(completionBlock: method(place: AerisWeatherKit.AWFPlace; error: NSError));
-  end;
-
-  AWFRequestFilter = NSString;
-
-  AerisWeatherKit.AWFRequestSort = enum ([NonSwiftOnly] AWFRequestSortDescending = 0, [NonSwiftOnly] Descending = 0, [SwiftOnly] descending = 0, [NonSwiftOnly] AWFRequestSortDisabled = 1, [NonSwiftOnly] Disabled = 1, [SwiftOnly] disabled = 1, [NonSwiftOnly] AWFRequestSortAscending = 2, [NonSwiftOnly] Ascending = 2, [SwiftOnly] ascending = 2, [NonSwiftOnly] AWFRequestSortDefault = 2, [NonSwiftOnly] &Default = 2, [SwiftOnly] &default = 2);
-
-  AerisWeatherKit.AWFRequestOperator = enum ([NonSwiftOnly] AWFRequestOperatorOr = 1, [NonSwiftOnly] &Or = 1, [SwiftOnly] &or = 1, [NonSwiftOnly] AWFRequestOperatorAnd = 2, [NonSwiftOnly] &And = 2, [SwiftOnly] &and = 2);
-
-  AWFApiParameters = NSDictionary<AWFWeatherParamKey,NSObject>;
-
-  AerisWeatherKit.AWFWeatherRequestOptions = class(AWFApiRequestOptions)
-  public
-    property identifier: nullable NSString;
-    property place: nullable AerisWeatherKit.AWFPlace;
-    property bounds: nullable AerisWeatherKit.AWFCoordinateBounds;
-    property boundsString: nullable NSString;
-    property limit: NSUInteger;
-    property &skip: NSUInteger;
-    property lang: nullable NSString;
-    property radiusMI: NSUInteger;
-    property radiusKM: NSUInteger;
-    property radiusString: nullable NSString;
-    property queryString: nullable NSString;
-    property queries: NSArray<AerisWeatherKit.AWFRequestQuery>;
-    property filterString: nullable NSString;
-    property filters: NSArray<AWFRequestFilter>;
-    property fields: nullable NSString;
-    property sort: nullable NSString;
-    property fromDate: nullable NSDate;
-    property fromDateString: nullable NSString;
-    property toDate: nullable NSDate;
-    property toDateString: nullable NSString;
-    property periodLimit: NSUInteger;
-    property periodSkip: NSUInteger;
-    property periodSort: nullable NSString;
-    property action: AWFWeatherRequestAction;
-    property format: nullable NSString;
-    [NonSwiftOnly]
-    class method optionsFromDictionary(dictionary: NSDictionary<NSString,id>): instancetype;
-    [Alias]
-    [SwiftOnly]
-    class method options(dictionary: NSDictionary<NSString,id>): instancetype;
+    class constructor withCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype;
+    class method placeWithZipcode(zipcode: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withFrom(dictionary: NSDictionary<NSString,id>): instancetype;
-    [NonSwiftOnly]
-    class method optionsFromQueryString(queryString: nullable NSString): instancetype;
-    [Alias]
-    [SwiftOnly]
-    class method options(queryString: nullable NSString): instancetype;
+    class constructor withZipcode(zipcode: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+    class method placeFromString(string: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withFromQueryString(queryString: nullable NSString): instancetype;
+    class constructor withFromString(string: not nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method optionsFromURLPath(URLPath: nullable NSString): instancetype;
+    class method getCurrentLocationWithCompletion(completionBlock: method(place: AWFPlace; error: Foundation.NSError)); virtual;
     [Alias]
     [SwiftOnly]
-    class method options(URLPath: nullable NSString): instancetype;
+    class method getCurrentLocation(completionBlock: method(place: AWFPlace; error: Foundation.NSError)); virtual;
+  end;
+
+  AWFPlaceField = public Foundation.NSString;
+
+  AWFPlaceFilter = public Foundation.NSString;
+
+  AWFPlaceGeolocateCompletionBlock = public block(place: AWFPlace; error: Foundation.NSError);
+
+  AWFPlaces = public class(AWFWeatherEndpoint)
+  public
+    method getPlace(place: AWFPlace) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method searchUsingName(name: Foundation.NSString) state(state: nullable Foundation.NSString) country(country: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method search(name: Foundation.NSString) state(state: nullable Foundation.NSString) country(country: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method searchUsingZipcode(zipcode: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method search(zipcode: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method searchUsingICAO(icao: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method search(icao: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method searchUsingNameStartingWith(startsWith: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method searchUsingNameStarting(startsWith: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method searchUsingString(placeString: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method search(placeString: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    class method countryCodesForNameString(value: Foundation.NSString): Foundation.NSArray<Foundation.NSString>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method countryCodes(value: Foundation.NSString): Foundation.NSArray<Foundation.NSString>; virtual;
+    [NonSwiftOnly]
+    class method stateCodesForNameString(value: Foundation.NSString): Foundation.NSArray<Foundation.NSString>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method stateCodes(value: Foundation.NSString): Foundation.NSArray<Foundation.NSString>; virtual;
+  end;
+
+  AWFPostalCode = public class(AWFPlace)
+  public
+    property isActive: rtl.BOOL read write;
+  end;
+
+  AWFPostalCodes = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFPrecipitationEstimate = public class(AWFGeographicObject)
+  public
+    property periods: Foundation.NSArray<AWFPrecipitationPeriod> read write;
+  end;
+
+  AWFPrecipitationEstimates = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFPrecipitationPeriod = public class(AWFGeographicObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property dailyIN: CoreFoundation.CGFloat read write;
+    property dailyMM: CoreFoundation.CGFloat read write;
+    property monthlyIN: CoreFoundation.CGFloat read write;
+    property monthlyMM: CoreFoundation.CGFloat read write;
+    property yearlyIN: CoreFoundation.CGFloat read write;
+    property yearlyMM: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFPrecipRangeSummary = public class(AWFRangeSummary)
+  public
+    property total: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFRangeSummary = public class(AWFWeatherObject)
+  public
+    property count: Foundation.NSInteger read write;
+    property min: CoreFoundation.CGFloat read write;
+    property minTimestamp: nullable Foundation.NSDate read write;
+    property max: CoreFoundation.CGFloat read write;
+    property maxTimestamp: nullable Foundation.NSDate read write;
+    property average: CoreFoundation.CGFloat read write;
+    [NonSwiftOnly]
+    method mergeWithSummary(otherSummary: AWFRangeSummary); virtual;
+    [Alias]
+    [SwiftOnly]
+    method merge(otherSummary: AWFRangeSummary); virtual;
+    class method propertyAssignmentMapping: Foundation.NSArray<Foundation.NSString>; virtual;
+    class method propertyNameAssignmentMapping: Foundation.NSDictionary<Foundation.NSString,Foundation.NSString>; virtual;
+    [NonSwiftOnly]
+    class method propertyMappingsFromProperty(sourceProperty: Foundation.NSString) toProperty(targetProperty: Foundation.NSString): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method propertyMappings(sourceProperty: Foundation.NSString) toProperty(targetProperty: Foundation.NSString): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+    [NonSwiftOnly]
+    class method propertyMappingsFromProperty(sourceProperty: Foundation.NSString) toProperty(targetProperty: Foundation.NSString) sourceSuffixes(sourceSuffixes: Foundation.NSArray<Foundation.NSString>): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method propertyMappings(sourceProperty: Foundation.NSString) toProperty(targetProperty: Foundation.NSString) sourceSuffixes(sourceSuffixes: Foundation.NSArray<Foundation.NSString>): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+    [NonSwiftOnly]
+    class method propertyMappingsFromProperty(sourceProperty: Foundation.NSString) toProperty(targetProperty: Foundation.NSString) sourceSuffixes(sourceSuffixes: Foundation.NSArray<Foundation.NSString>) targetSuffixes(targetSuffixes: Foundation.NSArray<Foundation.NSString>): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method propertyMappings(sourceProperty: Foundation.NSString) toProperty(targetProperty: Foundation.NSString) sourceSuffixes(sourceSuffixes: Foundation.NSArray<Foundation.NSString>) targetSuffixes(targetSuffixes: Foundation.NSArray<Foundation.NSString>): Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+  end;
+
+  AWFRecord = public class(AWFGeographicObject)
+  public
+    property &type: nullable Foundation.NSString read write;
+    property code: CoreFoundation.CGFloat read write;
+    property stationId: nullable Foundation.NSString read write;
+    property stationType: nullable Foundation.NSString read write;
+    property stationName: nullable Foundation.NSString read write;
+    property name: nullable Foundation.NSString read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property value: nullable Foundation.NSString read write;
+    property snowIN: CoreFoundation.CGFloat read write;
+    property snowCM: CoreFoundation.CGFloat read write;
+    property rainIN: CoreFoundation.CGFloat read write;
+    property rainMM: CoreFoundation.CGFloat read write;
+    property tempF: CoreFoundation.CGFloat read write;
+    property tempC: CoreFoundation.CGFloat read write;
+    property previousTimestamp: nullable Foundation.NSDate read write;
+    property previousValue: nullable Foundation.NSString read write;
+    property previousSnowIN: CoreFoundation.CGFloat read write;
+    property previousSnowCM: CoreFoundation.CGFloat read write;
+    property previousRainIN: CoreFoundation.CGFloat read write;
+    property previousRainMM: CoreFoundation.CGFloat read write;
+    property previousTempF: CoreFoundation.CGFloat read write;
+    property previousTempC: CoreFoundation.CGFloat read write;
+    property isTied: rtl.BOOL read write;
+  end;
+
+  AWFRecordField = public Foundation.NSString;
+
+  AWFRecordFilter = public Foundation.NSString;
+
+  AWFRecords = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFRelativeTo = public class(AWFWeatherObject)
+  public
+    property bearing: CoreFoundation.CGFloat read write;
+    property bearingENG: nullable Foundation.NSString read write;
+    property distanceKM: CoreFoundation.CGFloat read write;
+    property distanceMI: CoreFoundation.CGFloat read write;
+    property latitude: CoreFoundation.CGFloat read write;
+    property longitude: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFRequestCompletionBlock = public block(operation: Foundation.NSURLSessionDataTask; response: AWFWeatherApiResponse; error: Foundation.NSError);
+
+  AWFRequestFilter = public Foundation.NSString;
+
+  AWFRequestOperator = public enum ([NonSwiftOnly] AWFRequestOperatorOr = 0, 
+                                    [NonSwiftOnly] &Or = 0, 
+                                    [SwiftOnly] &or = 0, 
+                                    [NonSwiftOnly] AWFRequestOperatorAnd = 1, 
+                                    [NonSwiftOnly] &And = 1, 
+                                    [SwiftOnly] &and = 1);
+
+  AWFRequestQuery = public class(Foundation.NSObject)
+  public
+    property propertyName: Foundation.NSString read write;
+    property value: rtl.id read write;
+    property requestOperator: AWFRequestOperator read write;
+    [NonSwiftOnly]
+    class method queryForProperty(propertyName: Foundation.NSString) withValue(value: rtl.id) usingOperator(requestOperator: AWFRequestOperator): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method query(propertyName: Foundation.NSString) withValue(value: rtl.id) &using(requestOperator: AWFRequestOperator): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withFromURLPath(URLPath: nullable NSString): instancetype;
+    class constructor withForProperty(propertyName: Foundation.NSString) withValue(value: rtl.id) &using(requestOperator: AWFRequestOperator): RemObjects.Oxygene.System.instancetype;
+    class method &new: RemObjects.Oxygene.System.instancetype; virtual;
     [NonSwiftOnly]
-    method optionsAsDictionary: NSDictionary<NSString,id>;
-    [Alias]
-    [SwiftOnly]
-    method options: NSDictionary<NSString,id>;
-    [NonSwiftOnly]
-    method optionsAsQueryString: NSString;
-    [Alias]
-    [SwiftOnly]
-    method options: NSString;
-    [NonSwiftOnly]
-    method optionsAsQueryStringIgnoringPlace: NSString;
-    [Alias]
-    [SwiftOnly]
-    method options: NSString;
-    method addFilter(filter: AWFRequestFilter);
-    method removeFilter(filter: AWFRequestFilter);
-    method removeAllFilters;
-    [NonSwiftOnly]
-    method addQuery(query: AerisWeatherKit.AWFRequestQuery);
-    [Alias]
-    [SwiftOnly]
-    method &add(query: AerisWeatherKit.AWFRequestQuery);
-    [NonSwiftOnly]
-    method removeQuery(query: AerisWeatherKit.AWFRequestQuery);
-    [Alias]
-    [SwiftOnly]
-    method &remove(query: AerisWeatherKit.AWFRequestQuery);
-    method removeAllQueries;
-    [NonSwiftOnly]
-    method isEqualToRequestOptions(options: AerisWeatherKit.AWFWeatherRequestOptions): BOOL;
-    [Alias]
-    [SwiftOnly]
-    method isEqual(options: AerisWeatherKit.AWFWeatherRequestOptions): BOOL;
-    [NonSwiftOnly]
-    method applyOptions(otherOptions: AerisWeatherKit.AWFWeatherRequestOptions);
-    [Alias]
-    [SwiftOnly]
-    method apply(otherOptions: AerisWeatherKit.AWFWeatherRequestOptions);
-    [NonSwiftOnly]
-    method optionsByApplyingOptions(otherOptions: AerisWeatherKit.AWFWeatherRequestOptions): AerisWeatherKit.AWFWeatherRequestOptions;
-    [Alias]
-    [SwiftOnly]
-    method applying(otherOptions: AerisWeatherKit.AWFWeatherRequestOptions): AerisWeatherKit.AWFWeatherRequestOptions;
-    property &from: nullable NSDate;
-    property &to: nullable NSDate;
-  end;
-
-  AerisWeatherKit.AWFRequestQuery = class(NSObject)
-  public
-    property propertyName: NSString;
-    property value: id;
-    property requestOperator: AerisWeatherKit.AWFRequestOperator;
-    [NonSwiftOnly]
-    class method queryForProperty(propertyName: NSString) withValue(value: id) usingOperator(requestOperator: AerisWeatherKit.AWFRequestOperator): instancetype;
-    [Alias]
-    [SwiftOnly]
-    class method query(propertyName: NSString) withValue(value: id) &using(requestOperator: AerisWeatherKit.AWFRequestOperator): instancetype;
+    method initForProperty(propertyName: Foundation.NSString) withValue(value: rtl.id) usingOperator(requestOperator: AWFRequestOperator): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withForProperty(propertyName: NSString) withValue(value: id) &using(requestOperator: AerisWeatherKit.AWFRequestOperator): instancetype;
-    class method &new: instancetype;
+    class constructor withForProperty(propertyName: Foundation.NSString) withValue(value: rtl.id) &using(requestOperator: AWFRequestOperator): RemObjects.Oxygene.System.instancetype;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
+    method stringRepresentation: Foundation.NSString; virtual;
+  end;
+
+  AWFRequestSort = public enum ([NonSwiftOnly] AWFRequestSortDescending = -1, 
+                                [NonSwiftOnly] Descending = -1, 
+                                [SwiftOnly] descending = -1, 
+                                [NonSwiftOnly] AWFRequestSortDisabled = 0, 
+                                [NonSwiftOnly] Disabled = 0, 
+                                [SwiftOnly] disabled = 0, 
+                                [NonSwiftOnly] AWFRequestSortAscending = 1, 
+                                [NonSwiftOnly] Ascending = 1, 
+                                [SwiftOnly] ascending = 1, 
+                                [NonSwiftOnly] AWFRequestSortDefault = 1, 
+                                [NonSwiftOnly] &Default = 1, 
+                                [SwiftOnly] &default = 1);
+
+  AWFRiver = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property timestamp: Foundation.NSDate read write;
+    property obs: nullable AWFRiverObservation read write;
+    property secondaryObs: nullable AWFRiverObservation read write;
+    property status: nullable Foundation.NSString read write;
+    property statusCode: CoreFoundation.CGFloat read write;
+    property impacts: nullable Foundation.NSString read write;
+    property waterbody: nullable Foundation.NSString read write;
+    property categories: Foundation.NSArray<AWFRiverCategory> read write;
+    property hasImpacts: rtl.BOOL read write;
+  end;
+
+  AWFRiverCategory = public class(AWFWeatherObject)
+  public
+    property actionFT: CoreFoundation.CGFloat read write;
+    property actionM: CoreFoundation.CGFloat read write;
+    property floodFT: CoreFoundation.CGFloat read write;
+    property floodM: CoreFoundation.CGFloat read write;
+    property moderateFT: CoreFoundation.CGFloat read write;
+    property moderateM: CoreFoundation.CGFloat read write;
+    property majorFT: CoreFoundation.CGFloat read write;
+    property majorM: CoreFoundation.CGFloat read write;
+    property lowThresholdFT: CoreFoundation.CGFloat read write;
+    property lowThresholdM: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFRiverGauge = public class(AWFGeographicObject)
+  public
+    property stationId: Foundation.NSString read write;
+    property waterbody: Foundation.NSString read write;
+    property categories: Foundation.NSArray<AWFRiverCategory> read write;
+    property impacts: Foundation.NSArray<AWFRiverImpact> read write;
+    property historicCrests: Foundation.NSArray<AWFRiverRecord> read write;
+    property recentCrests: Foundation.NSArray<AWFRiverRecord> read write;
+    property lowWaterRecords: Foundation.NSArray<AWFRiverRecord> read write;
+  end;
+
+  AWFRiverImpact = public class(AWFWeatherObject)
+  public
+    property heightFT: CoreFoundation.CGFloat read write;
+    property heightM: CoreFoundation.CGFloat read write;
+    property text: Foundation.NSString read write;
+  end;
+
+  AWFRiverObservation = public class(AWFWeatherObject)
+  public
+    property heightFT: CoreFoundation.CGFloat read write;
+    property heightM: CoreFoundation.CGFloat read write;
+    property flowCFS: CoreFoundation.CGFloat read write;
+    property flowCMS: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFRiverRecord = public class(AWFWeatherObject)
+  public
+    property timestamp: Foundation.NSDate read write;
+    property heightFT: CoreFoundation.CGFloat read write;
+    property heightM: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFRivers = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFRiversGauges = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFRiverStatus = public Foundation.NSString;
+
+  AWFSnowDepth = public class(AWFGeographicObject)
+  public
+    property periods: Foundation.NSArray<AWFSnowDepthPeriod> read write;
+  end;
+
+  AWFSnowDepthPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property depthIN: CoreFoundation.CGFloat read write;
+    property depthCM: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFSnowDepths = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFStormCell = public class(AWFGeographicObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property location: nullable Foundation.NSString read write;
+    property code: nullable Foundation.NSString read write;
+    property radarId: nullable Foundation.NSString read write;
+    property cellId: nullable Foundation.NSString read write;
+    property tvs: CoreFoundation.CGFloat read write;
+    property mda: CoreFoundation.CGFloat read write;
+    property vil: CoreFoundation.CGFloat read write;
+    property maxDbz: CoreFoundation.CGFloat read write;
+    property topFT: CoreFoundation.CGFloat read write;
+    property height: CoreFoundation.CGFloat read write;
+    property hailSevereProbability: CoreFoundation.CGFloat read write;
+    property hailProbability: CoreFoundation.CGFloat read write;
+    property hailMaxSizeIN: CoreFoundation.CGFloat read write;
+    property distanceKM: CoreFoundation.CGFloat read write;
+    property distanceMI: CoreFoundation.CGFloat read write;
+    property bearingDEG: CoreFoundation.CGFloat read write;
+    property bearing: nullable Foundation.NSString read write;
+    property movingDirection: nullable Foundation.NSString read write;
+    property movingDirectionDEG: CoreFoundation.CGFloat read write;
+    property movingSpeedKTS: CoreFoundation.CGFloat read write;
+    property movingSpeedMPH: CoreFoundation.CGFloat read write;
+    property movingSpeedKMH: CoreFoundation.CGFloat read write;
+    property forecast: Foundation.NSArray<AWFStormCellForecast> read write;
+    property forecastConeWide: Foundation.NSArray<AWFGeoPolygonCoordValue> read write;
+    property forecastConeNarrow: Foundation.NSArray<AWFGeoPolygonCoordValue> read write;
+    method affectsPlace(place: not nullable AWFPlace): rtl.BOOL; virtual;
+    method isMovingTowardPlace(place: not nullable AWFPlace): rtl.BOOL; virtual;
+  end;
+
+  AWFStormCellField = public Foundation.NSString;
+
+  AWFStormCellFilter = public Foundation.NSString;
+
+  AWFStormCellForecast = public class(AWFWeatherObject)
+  public
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read write;
+    property degree: CoreFoundation.CGFloat read write;
+    property distance: CoreFoundation.CGFloat read write;
+    property timestamp: nullable Foundation.NSDate read write;
+  end;
+
+  AWFStormCells = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFStormCellsSummaries = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFStormCellSummary = public class(AWFWeatherObject)
+  public
+    property rangeStartDate: nullable Foundation.NSDate read write;
+    property rangeEndDate: nullable Foundation.NSDate read write;
+    property totalCells: Foundation.NSInteger read write;
+    property states: Foundation.NSArray<Foundation.NSString> read write;
+    property polygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property tvs: nullable AWFRangeSummary read write;
+    property mda: nullable AWFRangeSummary read write;
+    property mdaThreatCount: Foundation.NSInteger read write;
+    property vil: nullable AWFRangeSummary read write;
+    property maxDbz: nullable AWFRangeSummary read write;
+    property topFT: nullable AWFRangeSummary read write;
+    property topM: nullable AWFRangeSummary read write;
+    property hailProbability: nullable AWFRangeSummary read write;
+    property hailProbabilityThreatCount: Foundation.NSInteger read write;
+    property severeHailProbability: nullable AWFRangeSummary read write;
+    property severeHailProbabilityThreatCount: Foundation.NSInteger read write;
+    property hailMaxSizeIN: nullable AWFRangeSummary read write;
+    property hailMaxSizeCM: nullable AWFRangeSummary read write;
+    property movingSpeedKTS: nullable AWFRangeSummary read write;
+    property movingSpeedMPH: nullable AWFRangeSummary read write;
+    property movingSpeedKMH: nullable AWFRangeSummary read write;
+  end;
+
+  AWFStormReport = public class(AWFGeographicObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property code: nullable Foundation.NSString read write;
+    property &type: nullable Foundation.NSString read write;
+    property category: nullable Foundation.NSString read write;
+    property name: nullable Foundation.NSString read write;
+    property reporter: nullable Foundation.NSString read write;
+    property comments: nullable Foundation.NSString read write;
+    property wfo: nullable Foundation.NSString read write;
+    property value: CoreFoundation.CGFloat read write;
+    property windSpeedMPH: CoreFoundation.CGFloat read write;
+    property windSpeedKMH: CoreFoundation.CGFloat read write;
+    property windSpeedKTS: CoreFoundation.CGFloat read write;
+    property rainIN: CoreFoundation.CGFloat read write;
+    property rainMM: CoreFoundation.CGFloat read write;
+    property snowIN: CoreFoundation.CGFloat read write;
+    property snowCM: CoreFoundation.CGFloat read write;
+    property hailIN: CoreFoundation.CGFloat read write;
+    property hailMM: CoreFoundation.CGFloat read write;
+    property sleetIN: CoreFoundation.CGFloat read write;
+    property sleetCM: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFStormReportField = public Foundation.NSString;
+
+  AWFStormReportFilter = public Foundation.NSString;
+
+  AWFStormReports = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFStormReportsSummaries = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFStormReportSummary = public class(AWFWeatherObject)
+  public
+    property rangeStartDate: nullable Foundation.NSDate read write;
+    property rangeEndDate: nullable Foundation.NSDate read write;
+    property totalReports: Foundation.NSInteger read write;
+    property states: Foundation.NSArray<Foundation.NSString> read write;
+    property polygons: Foundation.NSArray<AWFGeoPolygon> read write;
+    property types: Foundation.NSArray<AWFStormReportSummaryType> read write;
+  end;
+
+  AWFStormReportSummaryType = public class(AWFWeatherObject)
+  public
+    property rangeStartDate: nullable Foundation.NSDate read write;
+    property rangeEndDate: nullable Foundation.NSDate read write;
+    property totalReports: Foundation.NSInteger read write;
+    property states: Foundation.NSArray<Foundation.NSString> read write;
+    property code: nullable Foundation.NSString read write;
+    property valueKTS: nullable AWFRangeSummary read write;
+    property valueMPH: nullable AWFRangeSummary read write;
+    property valueKMH: nullable AWFRangeSummary read write;
+    property valueMM: nullable AWFRangeSummary read write;
+    property valueCM: nullable AWFRangeSummary read write;
+    property valueIN: nullable AWFRangeSummary read write;
+  end;
+
+  AWFStormThreat = public class(AWFWeatherObject)
+  public
+    property dbz: AWFRangeSummary read write;
+    property directionFrom: nullable Foundation.NSString read write;
+    property directionFromDEG: CoreFoundation.CGFloat read write;
+    property directionTo: nullable Foundation.NSString read write;
+    property directionToDEG: CoreFoundation.CGFloat read write;
+    property span: CoreFoundation.CGFloat read write;
+    property distanceKM: AWFRangeSummary read write;
+    property distanceMI: AWFRangeSummary read write;
+    property speedKTS: AWFRangeSummary read write;
+    property speedMPH: AWFRangeSummary read write;
+    property speedKMH: AWFRangeSummary read write;
+    property approaching: CoreFoundation.CGFloat read write;
+    property rotation: CoreFoundation.CGFloat read write;
+    property tornadic: CoreFoundation.CGFloat read write;
+    property hailSevereProbability: CoreFoundation.CGFloat read write;
+    property hailProbability: CoreFoundation.CGFloat read write;
+    property hailMaxSizeIN: CoreFoundation.CGFloat read write;
+    property lightningCountNearby: Foundation.NSInteger read write;
+    property lightningCountApproaching: Foundation.NSInteger read write;
+    property isApproaching: rtl.BOOL read;
+    property hasLightning: rtl.BOOL read;
+    property hasHail: rtl.BOOL read;
+    property hasRotation: rtl.BOOL read;
+    property isTornadic: rtl.BOOL read;
+    property phraseShort: nullable Foundation.NSString read write;
+    property phraseLong: nullable Foundation.NSString read write;
+  end;
+
+  AWFSunMoon = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFSunMoonFilter = public Foundation.NSString;
+
+  AWFSunMoonPeriod = public class(AWFGeographicObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property sunrise: nullable Foundation.NSDate read write;
+    property sunset: nullable Foundation.NSDate read write;
+    property sunTransit: nullable Foundation.NSDate read write;
+    property twilightCivilBegin: nullable Foundation.NSDate read write;
+    property twilightCivilEnd: nullable Foundation.NSDate read write;
+    property twilightNauticalBegin: nullable Foundation.NSDate read write;
+    property twilightNauticalEnd: nullable Foundation.NSDate read write;
+    property twilightAstronomicalBegin: nullable Foundation.NSDate read write;
+    property twilightAstronomicalEnd: nullable Foundation.NSDate read write;
+    property midnightSun: rtl.BOOL read write;
+    property polarNight: rtl.BOOL read write;
+    property moonrise: nullable Foundation.NSDate read write;
+    property moonset: nullable Foundation.NSDate read write;
+    property moonTransit: nullable Foundation.NSDate read write;
+    property moonUnderfoot: nullable Foundation.NSDate read write;
+    property moonPhasePercentage: CoreFoundation.CGFloat read write;
+    property moonPhaseName: nullable Foundation.NSString read write;
+    property moonIllumination: CoreFoundation.CGFloat read write;
+    property moonAge: CoreFoundation.CGFloat read write;
+    property moonAngle: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFThreat = public class(AWFGeographicObject)
+  public
+    property periods: Foundation.NSArray<AWFThreatPeriod> read write;
+  end;
+
+  AWFThreatPeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property stormThreat: nullable AWFStormThreat read write;
+  end;
+
+  AWFThreats = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFTide = public class(AWFGeographicObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property periods: Foundation.NSArray<AWFTidePeriod> read write;
+  end;
+
+  AWFTideField = public Foundation.NSString;
+
+  AWFTideFilter = public Foundation.NSString;
+
+  AWFTidePeriod = public class(AWFWeatherObject)
+  public
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property &type: nullable Foundation.NSString read write;
+    property heightFT: CoreFoundation.CGFloat read write;
+    property heightM: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFTides = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFTidesStations = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFTideStation = public class(AWFWeatherObject)
+  public
+    property stationId: nullable Foundation.NSString read write;
+    property latitude: CoreFoundation.CGFloat read write;
+    property longitude: CoreFoundation.CGFloat read write;
+    property city: nullable Foundation.NSString read write;
+    property state: nullable Foundation.NSString read write;
+    property country: nullable Foundation.NSString read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+    property &type: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFTropicalBasin = public Foundation.NSString;
+
+  AWFTropicalCyclone = public class(AWFWeatherObject)
+  public
+    property systemId: Foundation.NSString read write;
+    property profile: AWFTropicalCycloneProfile read write;
+    property position: nullable AWFTropicalCyclonePosition read write;
+    property track: Foundation.NSArray<AWFTropicalCyclonePosition> read write;
+    property forecast: Foundation.NSArray<AWFTropicalCyclonePosition> read write;
+    property forecastErrorCone: Foundation.NSArray<AWFGeoPolygonCoordValue> read write;
+    property advisoryBreakpoints: Foundation.NSArray<AWFAdvisoryBreakpoint> read write;
+    property timeZone: Foundation.NSTimeZone read write;
+  end;
+
+  AWFTropicalCycloneFilter = public Foundation.NSString;
+
+  AWFTropicalCyclonePosition = public class(AWFWeatherObject)
+  public
+    property cyclone: AWFTropicalCyclone read write;
+    property advisoryId: Foundation.NSString read write;
+    property isCurrent: rtl.BOOL read write;
+    property isForecast: rtl.BOOL read write;
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read write;
+    property stormType: AWFTropicalStormType read write;
+    property category: AWFTropicalStormType read write;
+    property name: Foundation.NSString read write;
+    property shortName: Foundation.NSString read write;
+    property basin: AWFTropicalBasin read write;
+    property movingDirection: CoreFoundation.CGFloat read write;
+    property movingDirectionENG: Foundation.NSString read write;
+    property movingSpeedKTS: CoreFoundation.CGFloat read write;
+    property movingSpeedKMH: CoreFoundation.CGFloat read write;
+    property movingSpeedMPH: CoreFoundation.CGFloat read write;
+    property windSpeedKTS: CoreFoundation.CGFloat read write;
+    property windSpeedKMH: CoreFoundation.CGFloat read write;
+    property windSpeedMPH: CoreFoundation.CGFloat read write;
+    property windGustKTS: CoreFoundation.CGFloat read write;
+    property windGustKMH: CoreFoundation.CGFloat read write;
+    property windGustMPH: CoreFoundation.CGFloat read write;
+    property pressureMB: CoreFoundation.CGFloat read write;
+    property pressureIN: CoreFoundation.CGFloat read write;
+    property timestamp: nullable Foundation.NSDate read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+  end;
+
+  AWFTropicalCycloneProfile = public class(AWFWeatherObject)
+  public
+    property cyclone: AWFTropicalCyclone read write;
+    property name: Foundation.NSString read write;
+    property year: Foundation.NSUInteger read write;
+    property basinOrigin: AWFTropicalBasin read write;
+    property basinCurrent: AWFTropicalBasin read write;
+    property basins: Foundation.NSArray<AWFTropicalBasin> read write;
+    property &event: Foundation.NSUInteger read write;
+    property isActive: rtl.BOOL read write;
+    property lifespanStart: Foundation.NSDate read write;
+    property lifespanEnd: Foundation.NSDate read write;
+    property maxStormType: AWFTropicalStormType read write;
+    property maxStormCategory: AWFTropicalStormType read write;
+    property maxWindSpeedKTS: CoreFoundation.CGFloat read write;
+    property maxWindSpeedKMH: CoreFoundation.CGFloat read write;
+    property maxWindSpeedMPH: CoreFoundation.CGFloat read write;
+    property maxWindSpeedDate: nullable Foundation.NSDate read write;
+    property minPressureMB: CoreFoundation.CGFloat read write;
+    property minPressureIN: CoreFoundation.CGFloat read write;
+    property minPressureDate: nullable Foundation.NSDate read write;
+    property bounds: nullable AWFCoordinateBounds read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
+  end;
+
+  AWFTropicalCyclones = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFTropicalCyclonesArchive = public class(AWFWeatherEndpoint)
+  public
+    method getWithOptions(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    method getFrom(fromString: nullable Foundation.NSString) &to(toString: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    method getForPlace(place: AWFPlace) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
     [NonSwiftOnly]
-    method initForProperty(propertyName: NSString) withValue(value: id) usingOperator(requestOperator: AerisWeatherKit.AWFRequestOperator): instancetype;
+    method searchUsingYear(year: Foundation.NSUInteger) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method search(year: Foundation.NSUInteger) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+  end;
+
+  AWFTropicalStormType = public Foundation.NSString;
+
+  AWFUnit = public Foundation.NSString;
+
+  AWFVenue = public class(AWFGeographicObject)
+  public
+    property code: nullable Foundation.NSString read write;
+    property &type: nullable Foundation.NSString read write;
+    property category: nullable Foundation.NSString read write;
+    property source: nullable Foundation.NSString read write;
+    property name: nullable Foundation.NSString read write;
+    property address: nullable Foundation.NSString read write;
+    property phone: nullable Foundation.NSString read write;
+    property website: nullable Foundation.NSString read write;
+    property adPath: nullable Foundation.NSString read write;
+    property iconPath: nullable Foundation.NSString read write;
+    property markerPath: nullable Foundation.NSString read write;
+    property isFoursquareVenue: rtl.BOOL read;
+    [NonSwiftOnly]
+    class method filterStringForVenueType(venueType: AWFVenueType): nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method filterString(venueType: AWFVenueType): nullable Foundation.NSString; virtual;
+  end;
+
+  AWFVenues = public class(AWFWeatherEndpoint)
+  end;
+
+  AWFVenueType = public enum ([NonSwiftOnly] AWFVenueTypeUnknown = 0, 
+                              [NonSwiftOnly] Unknown = 0, 
+                              [SwiftOnly] unknown = 0, 
+                              [NonSwiftOnly] AWFVenueTypeGas = 1, 
+                              [NonSwiftOnly] Gas = 1, 
+                              [SwiftOnly] gas = 1, 
+                              [NonSwiftOnly] AWFVenueTypeLodging = 2, 
+                              [NonSwiftOnly] Lodging = 2, 
+                              [SwiftOnly] lodging = 2, 
+                              [NonSwiftOnly] AWFVenueTypeFood = 3, 
+                              [NonSwiftOnly] Food = 3, 
+                              [SwiftOnly] food = 3, 
+                              [NonSwiftOnly] AWFVenueTypeMedical = 4, 
+                              [NonSwiftOnly] Medical = 4, 
+                              [SwiftOnly] medical = 4, 
+                              [NonSwiftOnly] AWFVenueTypeEmergencyRoom = 5, 
+                              [NonSwiftOnly] EmergencyRoom = 5, 
+                              [SwiftOnly] emergencyRoom = 5);
+
+  AWFWeatherApiClient = public class(AerisCore.AWFApiClient)
+  public
+    class method apiServerPath: Foundation.NSString; virtual;
+    class method ampServerPath: Foundation.NSString; virtual;
+  end;
+
+  AWFWeatherApiResponse = public class(AerisCore.AWFApiResponse)
+  end;
+
+  AWFWeatherDataType = public enum ([NonSwiftOnly] AWFWeatherDataTypeNone = 0, 
+                                    [NonSwiftOnly] None = 0, 
+                                    [SwiftOnly] none = 0, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeWeather = 1, 
+                                    [NonSwiftOnly] Weather = 1, 
+                                    [SwiftOnly] weather = 1, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeSkyCover = 2, 
+                                    [NonSwiftOnly] SkyCover = 2, 
+                                    [SwiftOnly] skyCover = 2, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeLight = 3, 
+                                    [NonSwiftOnly] Light = 3, 
+                                    [SwiftOnly] light = 3, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeVisibility = 4, 
+                                    [NonSwiftOnly] Visibility = 4, 
+                                    [SwiftOnly] visibility = 4, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeTemperature = 5, 
+                                    [NonSwiftOnly] Temperature = 5, 
+                                    [SwiftOnly] temperature = 5, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeMaxTemperature = 6, 
+                                    [NonSwiftOnly] MaxTemperature = 6, 
+                                    [SwiftOnly] maxTemperature = 6, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeMinTemperature = 7, 
+                                    [NonSwiftOnly] MinTemperature = 7, 
+                                    [SwiftOnly] minTemperature = 7, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeAverageTemperature = 8, 
+                                    [NonSwiftOnly] AverageTemperature = 8, 
+                                    [SwiftOnly] averageTemperature = 8, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeDewPoint = 9, 
+                                    [NonSwiftOnly] DewPoint = 9, 
+                                    [SwiftOnly] dewPoint = 9, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeHumidity = 10, 
+                                    [NonSwiftOnly] Humidity = 10, 
+                                    [SwiftOnly] humidity = 10, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeWindSpeed = 11, 
+                                    [NonSwiftOnly] WindSpeed = 11, 
+                                    [SwiftOnly] windSpeed = 11, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeWindGust = 12, 
+                                    [NonSwiftOnly] WindGust = 12, 
+                                    [SwiftOnly] windGust = 12, 
+                                    [NonSwiftOnly] AWFWeatherDataTypePressure = 13, 
+                                    [NonSwiftOnly] Pressure = 13, 
+                                    [SwiftOnly] pressure = 13, 
+                                    [NonSwiftOnly] AWFWeatherDataTypePrecipitation = 14, 
+                                    [NonSwiftOnly] Precipitation = 14, 
+                                    [SwiftOnly] precipitation = 14, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeAccumulatedPrecipitation = 15, 
+                                    [NonSwiftOnly] AccumulatedPrecipitation = 15, 
+                                    [SwiftOnly] accumulatedPrecipitation = 15, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeSnowfall = 16, 
+                                    [NonSwiftOnly] Snowfall = 16, 
+                                    [SwiftOnly] snowfall = 16, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeAccumulatedSnowfall = 17, 
+                                    [NonSwiftOnly] AccumulatedSnowfall = 17, 
+                                    [SwiftOnly] accumulatedSnowfall = 17, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeSnowDepth = 18, 
+                                    [NonSwiftOnly] SnowDepth = 18, 
+                                    [SwiftOnly] snowDepth = 18, 
+                                    AWFWeatherDataTypePOP = 19, 
+                                    POP = 19, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeSolarRadiation = 20, 
+                                    [NonSwiftOnly] SolarRadiation = 20, 
+                                    [SwiftOnly] solarRadiation = 20, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeFeelsLike = 21, 
+                                    [NonSwiftOnly] FeelsLike = 21, 
+                                    [SwiftOnly] feelsLike = 21, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeWindChill = 22, 
+                                    [NonSwiftOnly] WindChill = 22, 
+                                    [SwiftOnly] windChill = 22, 
+                                    [NonSwiftOnly] AWFWeatherDataTypeHeatIndex = 23, 
+                                    [NonSwiftOnly] HeatIndex = 23, 
+                                    [SwiftOnly] heatIndex = 23);
+
+  AWFWeatherEndpoint = public class(AerisCore.AWFApiEndpoint)
+  public
+    property options: nullable AWFWeatherRequestOptions read write;
+    property isLoading: rtl.BOOL read write;
+    class method sharedService: RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    method initWithClient(client: AWFWeatherApiClient): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withForProperty(propertyName: NSString) withValue(value: id) &using(requestOperator: AerisWeatherKit.AWFRequestOperator): instancetype;
-    method init: instancetype;
-    method stringRepresentation: NSString;
-  end;
-
-  AerisWeatherKit.AWFWeatherDataType = enum ([NonSwiftOnly] AWFWeatherDataTypeNone = 1, [NonSwiftOnly] None = 1, [SwiftOnly] none = 1, [NonSwiftOnly] AWFWeatherDataTypeWeather = 2, [NonSwiftOnly] Weather = 2, [SwiftOnly] weather = 2, [NonSwiftOnly] AWFWeatherDataTypeSkyCover = 3, [NonSwiftOnly] SkyCover = 3, [SwiftOnly] skyCover = 3, [NonSwiftOnly] AWFWeatherDataTypeLight = 4, [NonSwiftOnly] Light = 4, [SwiftOnly] light = 4, [NonSwiftOnly] AWFWeatherDataTypeVisibility = 5, [NonSwiftOnly] Visibility = 5, [SwiftOnly] visibility = 5, [NonSwiftOnly] AWFWeatherDataTypeTemperature = 6, [NonSwiftOnly] Temperature = 6, [SwiftOnly] temperature = 6, [NonSwiftOnly] AWFWeatherDataTypeMaxTemperature = 7, [NonSwiftOnly] MaxTemperature = 7, [SwiftOnly] maxTemperature = 7, [NonSwiftOnly] AWFWeatherDataTypeMinTemperature = 8, [NonSwiftOnly] MinTemperature = 8, [SwiftOnly] minTemperature = 8, [NonSwiftOnly] AWFWeatherDataTypeAverageTemperature = 9, [NonSwiftOnly] AverageTemperature = 9, [SwiftOnly] averageTemperature = 9, [NonSwiftOnly] AWFWeatherDataTypeDewPoint = 10, [NonSwiftOnly] DewPoint = 10, [SwiftOnly] dewPoint = 10, [NonSwiftOnly] AWFWeatherDataTypeHumidity = 11, [NonSwiftOnly] Humidity = 11, [SwiftOnly] humidity = 11, [NonSwiftOnly] AWFWeatherDataTypeWindSpeed = 12, [NonSwiftOnly] WindSpeed = 12, [SwiftOnly] windSpeed = 12, [NonSwiftOnly] AWFWeatherDataTypeWindGust = 13, [NonSwiftOnly] WindGust = 13, [SwiftOnly] windGust = 13, [NonSwiftOnly] AWFWeatherDataTypePressure = 14, [NonSwiftOnly] Pressure = 14, [SwiftOnly] pressure = 14, [NonSwiftOnly] AWFWeatherDataTypePrecipitation = 15, [NonSwiftOnly] Precipitation = 15, [SwiftOnly] precipitation = 15, [NonSwiftOnly] AWFWeatherDataTypeAccumulatedPrecipitation = 16, [NonSwiftOnly] AccumulatedPrecipitation = 16, [SwiftOnly] accumulatedPrecipitation = 16, [NonSwiftOnly] AWFWeatherDataTypeSnowfall = 17, [NonSwiftOnly] Snowfall = 17, [SwiftOnly] snowfall = 17, [NonSwiftOnly] AWFWeatherDataTypeAccumulatedSnowfall = 18, [NonSwiftOnly] AccumulatedSnowfall = 18, [SwiftOnly] accumulatedSnowfall = 18, 
-[NonSwiftOnly] AWFWeatherDataTypeSnowDepth = 19, [NonSwiftOnly] SnowDepth = 19, [SwiftOnly] snowDepth = 19, AWFWeatherDataTypePOP = 20, POP = 20, [NonSwiftOnly] AWFWeatherDataTypeSolarRadiation = 21, [NonSwiftOnly] SolarRadiation = 21, [SwiftOnly] solarRadiation = 21, [NonSwiftOnly] AWFWeatherDataTypeFeelsLike = 22, [NonSwiftOnly] FeelsLike = 22, [SwiftOnly] feelsLike = 22, [NonSwiftOnly] AWFWeatherDataTypeWindChill = 23, [NonSwiftOnly] WindChill = 23, [SwiftOnly] windChill = 23, [NonSwiftOnly] AWFWeatherDataTypeHeatIndex = 24, [NonSwiftOnly] HeatIndex = 24, [SwiftOnly] heatIndex = 24);
-
-  AerisWeatherKit.AWFMeasurement = enum ([NonSwiftOnly] AWFMeasurementNone = 1, [NonSwiftOnly] None = 1, [SwiftOnly] none = 1, [NonSwiftOnly] AWFMeasurementTemperature = 2, [NonSwiftOnly] Temperature = 2, [SwiftOnly] temperature = 2, [NonSwiftOnly] AWFMeasurementDistance = 3, [NonSwiftOnly] Distance = 3, [SwiftOnly] distance = 3, [NonSwiftOnly] AWFMeasurementHeight = 4, [NonSwiftOnly] Height = 4, [SwiftOnly] height = 4, [NonSwiftOnly] AWFMeasurementSpeed = 5, [NonSwiftOnly] Speed = 5, [SwiftOnly] speed = 5, [NonSwiftOnly] AWFMeasurementSize = 6, [NonSwiftOnly] Size = 6, [SwiftOnly] size = 6, [NonSwiftOnly] AWFMeasurementDepth = 7, [NonSwiftOnly] Depth = 7, [SwiftOnly] depth = 7, [NonSwiftOnly] AWFMeasurementAccumulation = 8, [NonSwiftOnly] Accumulation = 8, [SwiftOnly] accumulation = 8, [NonSwiftOnly] AWFMeasurementPercentage = 9, [NonSwiftOnly] Percentage = 9, [SwiftOnly] percentage = 9, [NonSwiftOnly] AWFMeasurementProbability = 10, [NonSwiftOnly] Probability = 10, [SwiftOnly] probability = 10, [NonSwiftOnly] AWFMeasurementPressure = 11, [NonSwiftOnly] Pressure = 11, [SwiftOnly] pressure = 11, [NonSwiftOnly] AWFMeasurementConcentration = 12, [NonSwiftOnly] Concentration = 12, [SwiftOnly] concentration = 12, [NonSwiftOnly] AWFMeasurementDecibals = 13, [NonSwiftOnly] Decibals = 13, [SwiftOnly] decibals = 13);
-
-  AWFForecastModelType = NSString;
-
-  AerisWeatherKit.AWFForecastModel = class(NSObject)
-  public
-    class method names: NSDictionary<AWFForecastModelType,NSString>;
+    class constructor withClient(client: AWFWeatherApiClient): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method intervalForForecastModelType(model: AWFForecastModelType): NSTimeInterval;
-    [Alias]
-    [SwiftOnly]
-    class method interval(model: AWFForecastModelType): NSTimeInterval;
-    [NonSwiftOnly]
-    class method maxTimeRangeForForecastModelType(model: AWFForecastModelType): NSTimeInterval;
-    [Alias]
-    [SwiftOnly]
-    class method maxTimeRange(model: AWFForecastModelType): NSTimeInterval;
-  end;
-
-  AWFWeatherEndpointArrayResultType = NSArray<AerisWeatherKit.AWFWeatherObject>;
-
-  AerisWeatherKit.AWFWeatherEndpointResult = class(NSObject)
-  public
-    property results: AWFWeatherEndpointArrayResultType;
-    property error: NSError;
-    class method resultWithValue(value: AWFWeatherEndpointArrayResultType) error(error: nullable NSError): instancetype;
+    method initWithPath(path: Foundation.NSString) objectClass(objectClass: &Class): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithValue(value: AWFWeatherEndpointArrayResultType) error(error: nullable NSError): instancetype;
+    class constructor withPath(path: Foundation.NSString) objectClass(objectClass: &Class): RemObjects.Oxygene.System.instancetype;
+    method getForId(identifier: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getForPlace(place: AWFPlace) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(place: AWFPlace) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getForPlace(place: AWFPlace) fromDate(fromDate: nullable Foundation.NSDate) toDate(toDate: nullable Foundation.NSDate) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(place: AWFPlace) &from(fromDate: nullable Foundation.NSDate) &to(toDate: nullable Foundation.NSDate) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getForPlace(place: AWFPlace) &from(fromString: nullable Foundation.NSString) &to(toString: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(place: AWFPlace) &from(fromString: nullable Foundation.NSString) &to(toString: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getClosestToPlace(place: AWFPlace) radius(radius: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method closest(place: AWFPlace) radius(radius: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getWithOptions(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getFromDate(fromDate: nullable Foundation.NSDate) toDate(toDate: nullable Foundation.NSDate) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(fromDate: nullable Foundation.NSDate) &to(toDate: nullable Foundation.NSDate) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getFrom(fromString: nullable Foundation.NSString) &to(toString: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method get(fromString: nullable Foundation.NSString) &to(toString: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getWithinCircleAtCoordinate(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) radius(radius: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method within(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) radius(radius: nullable Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getWithinBounds(bounds: AWFCoordinateBounds) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method within(bounds: AWFCoordinateBounds) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getWithinPolygon(polygon: AWFGeoPolygon) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method within(polygon: AWFGeoPolygon) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getContainingPlace(place: AWFPlace) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method containing(place: AWFPlace) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getPlacesAffectedByObject(object: AerisCore.AWFApiObject) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method placesAffectedBy(object: AerisCore.AWFApiObject) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [NonSwiftOnly]
+    method getPlacesAffectedByObjectWithIdentifier(identifier: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method placesAffectedBy(identifier: Foundation.NSString) options(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
+    method search(options: nullable AWFWeatherRequestOptions) completion(completionBlock: method(&result: AWFWeatherEndpointResult)); virtual;
   end;
 
-  AerisWeatherKit.AWFWeatherEndpoint = class(AWFApiEndpoint)
+  AWFWeatherEndpointArrayResultType = public Foundation.NSArray<AWFWeatherObject>;
+
+  AWFWeatherEndpointCompletionBlock = public block(&result: AWFWeatherEndpointResult);
+
+  AWFWeatherEndpointResult = public class(Foundation.NSObject)
   public
-    property options: nullable AerisWeatherKit.AWFWeatherRequestOptions;
-    property isLoading: BOOL;
-    class method sharedService: instancetype;
-    [NonSwiftOnly]
-    method initWithClient(client: AerisWeatherKit.AWFWeatherApiClient): instancetype;
+    property results: AWFWeatherEndpointArrayResultType read write;
+    property error: Foundation.NSError read write;
+    class method resultWithValue(value: AWFWeatherEndpointArrayResultType) error(error: nullable Foundation.NSError): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withClient(client: AerisWeatherKit.AWFWeatherApiClient): instancetype;
+    class constructor withValue(value: AWFWeatherEndpointArrayResultType) error(error: nullable Foundation.NSError): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFWeatherErrorCode = public Foundation.NSUInteger;
+
+  AWFWeatherGraphSeries = public class(AerisCoreUI.AWFGraphSeries)
+  public
+    property items: Foundation.NSArray<AWFWeatherSeriesItem> read;
+    property dataRequestOptions: nullable AWFBatchRequestOptions read write;
+    property timeZone: nullable Foundation.NSTimeZone read write;
     [NonSwiftOnly]
-    method initWithPath(path: NSString) objectClass(objectClass: &Class): instancetype;
+    method setEndpointForAllSeriesItems(endpoint: AWFWeatherEndpoint); virtual;
+    [Alias]
+    [SwiftOnly]
+    method setEndpoint(endpoint: AWFWeatherEndpoint); virtual;
+    [NonSwiftOnly]
+    method setPlaceForAllSeriesItemEndpoints(place: AWFPlace); virtual;
+    [Alias]
+    [SwiftOnly]
+    method setPlace(place: AWFPlace); virtual;
+    property endpointForAllSeriesItems: AWFWeatherEndpoint write;
+    property placeForAllSeriesItemEndpoints: AWFPlace write;
+  end;
+
+  AWFWeatherObject = public class(AerisCore.AWFApiObject)
+  public
+    method identifier: nullable Foundation.NSString; virtual;
+    [NonSwiftOnly]
+    class method remotePropertyNameMappedToPropertyName(propertyName: Foundation.NSString): nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method remotePropertyNameMapped(propertyName: Foundation.NSString): nullable Foundation.NSString; virtual;
+    class method propertyMappings: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>; virtual;
+  end;
+
+  AWFWeatherOutputFormat = public Foundation.NSString;
+
+  AWFWeatherParamKey = public Foundation.NSString;
+
+  AWFWeatherRequestAction = public Foundation.NSString;
+
+  AWFWeatherRequestOptions = public class(AerisCore.AWFApiRequestOptions)
+  public
+    property identifier: nullable Foundation.NSString read write;
+    property place: nullable AWFPlace read write;
+    property bounds: nullable AWFCoordinateBounds read write;
+    property boundsString: nullable Foundation.NSString read write;
+    property limit: Foundation.NSUInteger read write;
+    property &skip: Foundation.NSUInteger read write;
+    property lang: nullable Foundation.NSString read write;
+    property radiusMI: Foundation.NSUInteger read write;
+    property radiusKM: Foundation.NSUInteger read write;
+    property radiusString: nullable Foundation.NSString read write;
+    property queryString: nullable Foundation.NSString read write;
+    property queries: Foundation.NSArray<AWFRequestQuery> read;
+    property filterString: nullable Foundation.NSString read write;
+    property filters: Foundation.NSArray<AWFRequestFilter> read;
+    property fields: nullable Foundation.NSString read write;
+    property sort: nullable Foundation.NSString read write;
+    property fromDate: nullable Foundation.NSDate read write;
+    property fromDateString: nullable Foundation.NSString read write;
+    property toDate: nullable Foundation.NSDate read write;
+    property toDateString: nullable Foundation.NSString read write;
+    property periodLimit: Foundation.NSUInteger read write;
+    property periodSkip: Foundation.NSUInteger read write;
+    property periodSort: nullable Foundation.NSString read write;
+    property action: AWFWeatherRequestAction read write;
+    property format: nullable Foundation.NSString read write;
+    [NonSwiftOnly]
+    class method optionsFromDictionary(dictionary: Foundation.NSDictionary<Foundation.NSString,rtl.id>): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method options(dictionary: Foundation.NSDictionary<Foundation.NSString,rtl.id>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withPath(path: NSString) objectClass(objectClass: &Class): instancetype;
-    method getForId(identifier: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    class constructor withFrom(dictionary: Foundation.NSDictionary<Foundation.NSString,rtl.id>): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method getForPlace(place: AerisWeatherKit.AWFPlace) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    class method optionsFromQueryString(queryString: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method get(place: AerisWeatherKit.AWFPlace) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getForPlace(place: AerisWeatherKit.AWFPlace) fromDate(fromDate: nullable NSDate) toDate(toDate: nullable NSDate) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method get(place: AerisWeatherKit.AWFPlace) &from(fromDate: nullable NSDate) &to(toDate: nullable NSDate) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getForPlace(place: AerisWeatherKit.AWFPlace) &from(fromString: nullable NSString) &to(toString: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method get(place: AerisWeatherKit.AWFPlace) &from(fromString: nullable NSString) &to(toString: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getClosestToPlace(place: AerisWeatherKit.AWFPlace) radius(radius: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method closest(place: AerisWeatherKit.AWFPlace) radius(radius: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getWithOptions(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method get(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getFromDate(fromDate: nullable NSDate) toDate(toDate: nullable NSDate) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method get(fromDate: nullable NSDate) &to(toDate: nullable NSDate) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getFrom(fromString: nullable NSString) &to(toString: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method get(fromString: nullable NSString) &to(toString: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getWithinCircleAtCoordinate(centerCoordinate: CLLocationCoordinate2D) radius(radius: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method within(centerCoordinate: CLLocationCoordinate2D) radius(radius: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getWithinBounds(bounds: AerisWeatherKit.AWFCoordinateBounds) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method within(bounds: AerisWeatherKit.AWFCoordinateBounds) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getWithinPolygon(polygon: AerisWeatherKit.AWFGeoPolygon) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method within(polygon: AerisWeatherKit.AWFGeoPolygon) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getContainingPlace(place: AerisWeatherKit.AWFPlace) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method containing(place: AerisWeatherKit.AWFPlace) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getPlacesAffectedByObject(object: AWFApiObject) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method placesAffectedBy(object: AWFApiObject) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [NonSwiftOnly]
-    method getPlacesAffectedByObjectWithIdentifier(identifier: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    [Alias]
-    [SwiftOnly]
-    method placesAffectedBy(identifier: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    method search(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-  end;
-
-  AerisWeatherKit.AWFWeatherEndpointCompletionBlock = block(&result: AerisWeatherKit.AWFWeatherEndpointResult);
-
-  AerisWeatherKit.AWFActivityType = enum ([NonSwiftOnly] AWFActivityTypeUnknown = 1, [NonSwiftOnly] Unknown = 1, [SwiftOnly] unknown = 1, [NonSwiftOnly] AWFActivityTypeSnowmobile = 2, [NonSwiftOnly] Snowmobile = 2, [SwiftOnly] snowmobile = 2, [NonSwiftOnly] AWFActivityTypeAtv = 3, [NonSwiftOnly] Atv = 3, [SwiftOnly] atv = 3);
-
-  AerisWeatherKit.AWFActivityQuality = enum ([NonSwiftOnly] AWFActivityQualityUnknown = 1, [NonSwiftOnly] Unknown = 1, [SwiftOnly] unknown = 1, [NonSwiftOnly] AWFActivityQualityBad = 2, [NonSwiftOnly] Bad = 2, [SwiftOnly] bad = 2, [NonSwiftOnly] AWFActivityQualityPoor = 3, [NonSwiftOnly] Poor = 3, [SwiftOnly] poor = 3, [NonSwiftOnly] AWFActivityQualityGood = 4, [NonSwiftOnly] Good = 4, [SwiftOnly] good = 4, [NonSwiftOnly] AWFActivityQualityExcellent = 5, [NonSwiftOnly] Excellent = 5, [SwiftOnly] excellent = 5, [NonSwiftOnly] AWFActivityQualityBest = 6, [NonSwiftOnly] Best = 6, [SwiftOnly] best = 6);
-
-  AerisWeatherKit.AWFActivity = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property activityType: AerisWeatherKit.AWFActivityType;
-    property activityTypeENG: nullable NSString;
-    property current: nullable AerisWeatherKit.AWFActivityPeriod;
-    property periods: NSArray<AerisWeatherKit.AWFActivityPeriod>;
-    [NonSwiftOnly]
-    class method filterStringForActivityType(activityType: AerisWeatherKit.AWFActivityType): nullable NSString;
-    [Alias]
-    [SwiftOnly]
-    class method filterString(activityType: AerisWeatherKit.AWFActivityType): nullable NSString;
-  end;
-
-  AerisWeatherKit.AWFActivityPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property quality: AerisWeatherKit.AWFActivityQuality;
-    property qualityIndex: NSInteger;
-    property qualityENG: nullable NSString;
-  end;
-
-  AerisWeatherKit.AWFActivities = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFAdvisory = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property dataSource: nullable NSString;
-    property &type: nullable NSString;
-    property name: nullable NSString;
-    property zone: nullable NSString;
-    property body: nullable NSString;
-    property bodyFull: nullable NSString;
-    property color: nullable UIColor;
-    property category: nullable NSString;
-    property isEmergency: BOOL;
-    property issued: nullable NSDate;
-    property begins: nullable NSDate;
-    property expires: nullable NSDate;
-    property added: nullable NSDate;
-    property updated: nullable NSDate;
-    property includedCounties: NSArray<NSString>;
-    property includedFipsCodes: NSArray<NSString>;
-    property includedWeatherZones: NSArray<NSString>;
-    property includedZipCodes: NSArray<NSNumber>;
-    property polygon: nullable NSString;
-    property geoPolygon: nullable AerisWeatherKit.AWFGeoPolygon;
-    [NonSwiftOnly]
-    class method colorMappingsForTypes: NSDictionary<NSString,UIColor>;
-    [Alias]
-    [SwiftOnly]
-    class method colorMappings: NSDictionary<NSString,UIColor>;
-    class method namesByType: NSDictionary<NSString,NSString>;
-    [NonSwiftOnly]
-    class method colorForAdvisoryWithType(&type: not nullable NSString): nullable UIColor;
-    [Alias]
-    [SwiftOnly]
-    class method colorForAdvisory(&type: not nullable NSString): nullable UIColor;
-  end;
-
-  AerisWeatherKit.AWFAdvisoryBreakpoint = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property &type: NSString;
-    property path: NSArray<AWFGeoPolygonCoordValue>;
-    property polyline: AerisWeatherKit.AWFGeoPolygon;
-  end;
-
-  AWFAdvisoryFilter = NSString;
-
-  AWFAdvisoryField = NSString;
-
-  AerisWeatherKit.AWFAdvisories = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFAdvisorySummaries = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFAirports = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFAirQualityFilter = NSString;
-
-  AerisWeatherKit.AWFAirQuality = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFAirQualityForecasts = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFBatchRequestOptions = class(AerisWeatherKit.AWFWeatherRequestOptions)
-  public
-    property requestsUrlPath: NSString;
-  end;
-
-  AerisWeatherKit.AWFBatchRequestCompletionBlock = block(request: AerisWeatherKit.AWFBatchRequest; error: NSError);
-
-  AerisWeatherKit.AWFBatchRequest = class(NSObject)
-  public
-    property endpoints: NSArray<AerisWeatherKit.AWFWeatherEndpoint>;
-    property URLPath: NSString;
-    [NonSwiftOnly]
-    method initWithEndpoints(endpoints: NSArray<AerisWeatherKit.AWFWeatherEndpoint>): instancetype;
+    class method options(queryString: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withEndpoints(endpoints: NSArray<AerisWeatherKit.AWFWeatherEndpoint>): instancetype;
-    method addEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint);
-    method addEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions);
-    method addEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint) forKey(key: nullable NSString);
-    method addEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint) forKey(key: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions);
-    method addEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint) action(action: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions);
-    method addEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint) action(action: nullable NSString) forKey(key: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions);
-    method removeEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint);
+    class constructor withFromQueryString(queryString: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method removeEndpointForKey(key: NSString);
+    class method optionsFromURLPath(URLPath: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method removeEndpoint(key: NSString);
-    method removeAllEndpoints;
-    [NonSwiftOnly]
-    method setPlaceForAllEndpoints(place: AerisWeatherKit.AWFPlace);
-    [Alias]
-    [SwiftOnly]
-    method setPlace(place: AerisWeatherKit.AWFPlace);
-    [NonSwiftOnly]
-    method getWithOptions(options: nullable AerisWeatherKit.AWFBatchRequestOptions) completion(completionBlock: method(request: AerisWeatherKit.AWFBatchRequest; error: NSError)): AWFRequest;
-    [Alias]
-    [SwiftOnly]
-    method get(options: nullable AerisWeatherKit.AWFBatchRequestOptions) completion(completionBlock: method(request: AerisWeatherKit.AWFBatchRequest; error: NSError)): AWFRequest;
-    [NonSwiftOnly]
-    method getWithOptions(options: nullable AerisWeatherKit.AWFBatchRequestOptions) expiration(expirationInterval: NSTimeInterval) completion(completionBlock: method(request: AerisWeatherKit.AWFBatchRequest; error: NSError)): AWFRequest;
-    [Alias]
-    [SwiftOnly]
-    method get(options: nullable AerisWeatherKit.AWFBatchRequestOptions) expiration(expirationInterval: NSTimeInterval) completion(completionBlock: method(request: AerisWeatherKit.AWFBatchRequest; error: NSError)): AWFRequest;
-    [NonSwiftOnly]
-    method resultsForEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint): NSArray<AerisWeatherKit.AWFWeatherObject>;
-    [Alias]
-    [SwiftOnly]
-    method results(endpoint: AerisWeatherKit.AWFWeatherEndpoint): NSArray<AerisWeatherKit.AWFWeatherObject>;
-    [NonSwiftOnly]
-    method resultsForEndpointWithKey(key: NSString): NSArray<AerisWeatherKit.AWFWeatherObject>;
-    [Alias]
-    [SwiftOnly]
-    method resultsForEndpoint(key: NSString): NSArray<AerisWeatherKit.AWFWeatherObject>;
-    method endpointForKey(key: NSString): nullable AerisWeatherKit.AWFWeatherEndpoint;
-    method URLPathForEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint) appendQueryString(queryString: BOOL): nullable NSString;
-    property placeForAllEndpoints: AerisWeatherKit.AWFPlace;
-  end;
-
-  AerisWeatherKit.AWFConditions = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFConditionsSummaries = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFConvectiveOutlook = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property outlookId: nullable NSString;
-    property product: nullable NSString;
-    property category: nullable NSString;
-    property dayIndex: NSInteger;
-    property riskType: nullable NSString;
-    property riskName: nullable NSString;
-    property riskCode: NSInteger;
-    property startDate: nullable NSDate;
-    property endDate: nullable NSDate;
-    property timestamp: nullable NSDate;
-    property polygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property interiorPolygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property risk: nullable NSString;
-  end;
-
-  AWFConvectiveOutlookFilter = NSString;
-
-  AWFConvectiveOutlookField = NSString;
-
-  AerisWeatherKit.AWFConvectiveOutlooks = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFCountry = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property name: nullable NSString;
-    property iso: nullable NSString;
-    property iso3: nullable NSString;
-    property isoId: nullable NSString;
-    property fips: nullable NSString;
-    property continent: nullable NSString;
-    property capital: nullable NSString;
-    property areaKM: CGFloat;
-    property areaMI: CGFloat;
-    property population: CGFloat;
-    property neighbors: NSArray<NSString>;
-  end;
-
-  AWFCountryField = NSString;
-
-  AerisWeatherKit.AWFCountries = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFDroughtIndex = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property indexId: nullable NSString;
-    property product: nullable NSString;
-    property category: nullable NSString;
-    property riskType: nullable NSString;
-    property riskName: nullable NSString;
-    property riskCode: NSInteger;
-    property startDate: nullable NSDate;
-    property endDate: nullable NSDate;
-    property timestamp: nullable NSDate;
-    property polygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property interiorPolygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property risk: nullable NSString;
-  end;
-
-  AWFDroughtIndexFilter = NSString;
-
-  AWFDroughtIndexField = NSString;
-
-  AerisWeatherKit.AWFDroughtIndices = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFEarthquake = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property region: nullable NSString;
-    property quakeId: nullable NSString;
-    property timestamp: nullable NSDate;
-    property updatedAt: nullable NSDate;
-    property magnitude: CGFloat;
-    property &type: nullable NSString;
-    property depthKM: CGFloat;
-    property depthMI: CGFloat;
-  end;
-
-  AWFEarthquakeFilter = NSString;
-
-  AWFEarthquakeField = NSString;
-
-  AerisWeatherKit.AWFEarthquakes = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFFire = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property fireId: nullable NSString;
-    property timestamp: nullable NSDate;
-    property &type: nullable NSString;
-    property name: nullable NSString;
-    property location: nullable NSString;
-    property cause: nullable NSString;
-    property fuels: nullable NSString;
-    property terrain: nullable NSString;
-    property startDate: nullable NSDate;
-    property confidence: CGFloat;
-    property areaKM: CGFloat;
-    property areaMI: CGFloat;
-    property areaAC: CGFloat;
-    property percentContained: CGFloat;
-    property expectedContained: nullable NSDate;
-    property perimeter: nullable AerisWeatherKit.AWFFirePerimeter;
-    property satelliteWidthKM: CGFloat;
-    property satelliteWidthMI: CGFloat;
-    property satelliteHeightKM: CGFloat;
-    property satelliteHeightMI: CGFloat;
-    property satelliteTempK: CGFloat;
-    property satelliteTempC: CGFloat;
-    property satelliteTempF: CGFloat;
-    property satelliteSource: nullable NSString;
-    property satelliteCode: nullable NSString;
-  end;
-
-  AWFFireFilter = NSString;
-
-  AWFFireField = NSString;
-
-  AerisWeatherKit.AWFFires = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFFireOutlook = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property outlookId: nullable NSString;
-    property product: nullable NSString;
-    property category: nullable NSString;
-    property dayIndex: NSInteger;
-    property riskType: nullable NSString;
-    property riskName: nullable NSString;
-    property riskCode: NSInteger;
-    property startDate: nullable NSDate;
-    property endDate: nullable NSDate;
-    property timestamp: nullable NSDate;
-    property polygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property interiorPolygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property risk: nullable NSString;
-  end;
-
-  AWFFireOutlookFilter = NSString;
-
-  AWFFireOutlookField = NSString;
-
-  AerisWeatherKit.AWFFireOutlooks = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFForecastWeatherCodedItem = NSDictionary<NSString,id>;
-
-  AerisWeatherKit.AWFForecast = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property periods: NSArray<AerisWeatherKit.AWFForecastPeriod>;
-  end;
-
-  AerisWeatherKit.AWFForecastPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property weather: nullable NSString;
-    property weatherCoded: nullable NSString;
-    property weatherFull: nullable NSString;
-    property weatherFullCoded: NSArray<AWFForecastWeatherCodedItem>;
-    property cloudsCoded: nullable NSString;
-    property skyCoverPercentage: CGFloat;
-    property icon: nullable NSString;
-    property tempF: CGFloat;
-    property tempC: CGFloat;
-    property tempMinF: CGFloat;
-    property tempMinC: CGFloat;
-    property tempMaxF: CGFloat;
-    property tempMaxC: CGFloat;
-    property tempAvgF: CGFloat;
-    property tempAvgC: CGFloat;
-    property feelslikeF: CGFloat;
-    property feelslikeC: CGFloat;
-    property feelslikeMinF: CGFloat;
-    property feelslikeMinC: CGFloat;
-    property feelslikeMaxF: CGFloat;
-    property feelslikeMaxC: CGFloat;
-    property feelslikeAvgF: CGFloat;
-    property feelslikeAvgC: CGFloat;
-    property dewpointF: CGFloat;
-    property dewpointC: CGFloat;
-    property dewpointMinF: CGFloat;
-    property dewpointMinC: CGFloat;
-    property dewpointMaxF: CGFloat;
-    property dewpointMaxC: CGFloat;
-    property dewpointAvgF: CGFloat;
-    property dewpointAvgC: CGFloat;
-    property humidity: CGFloat;
-    property humidityMin: CGFloat;
-    property humidityMax: CGFloat;
-    property pop: CGFloat;
-    property uvIndex: CGFloat;
-    property precipIN: CGFloat;
-    property precipMM: CGFloat;
-    property iceAccumulationMM: CGFloat;
-    property iceAccumulationIN: CGFloat;
-    property snowIN: CGFloat;
-    property snowCM: CGFloat;
-    property windSpeedKTS: CGFloat;
-    property windSpeedMPH: CGFloat;
-    property windSpeedKMH: CGFloat;
-    property windSpeedMinKTS: CGFloat;
-    property windSpeedMinMPH: CGFloat;
-    property windSpeedMinKMH: CGFloat;
-    property windSpeedMaxKTS: CGFloat;
-    property windSpeedMaxMPH: CGFloat;
-    property windSpeedMaxKMH: CGFloat;
-    property windSpeedRangeMPH: nullable NSString;
-    property windSpeedRangeKMH: nullable NSString;
-    property windSpeedRangeKTS: nullable NSString;
-    property windGustKTS: CGFloat;
-    property windGustMPH: CGFloat;
-    property windGustKMH: CGFloat;
-    property windDirection: nullable NSString;
-    property windDirectionDEG: CGFloat;
-    property windDirMin: nullable NSString;
-    property windDirMinDEG: CGFloat;
-    property windDirMax: nullable NSString;
-    property windDirMaxDEG: CGFloat;
-    property windDir80m: nullable NSString;
-    property windDir80mDEG: CGFloat;
-    property windDirMin80m: nullable NSString;
-    property windDirMin80mDEG: CGFloat;
-    property windDirMax80m: nullable NSString;
-    property windDirMax80mDEG: CGFloat;
-    property windSpeed80mKTS: CGFloat;
-    property windSpeed80mMPH: CGFloat;
-    property windSpeed80mKMH: CGFloat;
-    property windSpeedMin80mKTS: CGFloat;
-    property windSpeedMin80mMPH: CGFloat;
-    property windSpeedMin80mKMH: CGFloat;
-    property windSpeedMax80mKTS: CGFloat;
-    property windSpeedMax80mMPH: CGFloat;
-    property windSpeedMax80mKMH: CGFloat;
-    property windGust80mKTS: CGFloat;
-    property windGust80mMPH: CGFloat;
-    property windGust80mKMH: CGFloat;
-    property pressureIN: CGFloat;
-    property pressureMB: CGFloat;
-    property visibilityKM: CGFloat;
-    property visibilityMI: CGFloat;
-    property solarRadiationWM2: CGFloat;
-    property solarRadiationMinWM2: CGFloat;
-    property solarRadiationMaxWM2: CGFloat;
-    property sunrise: nullable NSDate;
-    property sunset: nullable NSDate;
-    property isDay: BOOL;
-    property maxTempF: CGFloat;
-    property maxTempC: CGFloat;
-    property minTempF: CGFloat;
-    property minTempC: CGFloat;
-    property avgTempF: CGFloat;
-    property avgTempC: CGFloat;
-  end;
-
-  AWFForecastFilter = NSString;
-
-  AerisWeatherKit.AWFForecasts = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFIndexFilter = NSString;
-
-  AWFIndexDataType = NSString;
-
-  AerisWeatherKit.AWFIndices = class(AerisWeatherKit.AWFWeatherEndpoint)
-  public
-    [NonSwiftOnly]
-    method initWithIndexType(indexType: AWFIndexDataType): instancetype;
+    class method options(URLPath: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withIndexType(indexType: AWFIndexDataType): instancetype;
-    method init: instancetype;
-  end;
-
-  AerisWeatherKit.AWFLightningStrike = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property timestamp: nullable NSDate;
-    property pulseType: nullable NSString;
-    property peakAmperage: CGFloat;
-  end;
-
-  AWFLightningStrikeFilter = NSString;
-
-  AWFLightningStrikeField = NSString;
-
-  AerisWeatherKit.AWFLightningStrikes = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFMoonPhase = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property code: NSInteger;
-    property name: nullable NSString;
-  end;
-
-  AWFMoonPhaseFilter = NSString;
-
-  AWFMoonPhaseField = NSString;
-
-  AerisWeatherKit.AWFMoonPhases = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFNormal = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property periods: NSArray<AerisWeatherKit.AWFNormalPeriod>;
-  end;
-
-  AerisWeatherKit.AWFNormalPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property &type: nullable NSString;
-    property month: NSInteger;
-    property date: NSInteger;
-    property tempMaxF: CGFloat;
-    property tempMaxC: CGFloat;
-    property tempMinF: CGFloat;
-    property tempMinC: CGFloat;
-    property tempAvgF: CGFloat;
-    property tempAvgC: CGFloat;
-    property precipMonthToDateIN: CGFloat;
-    property precipMonthToDateMM: CGFloat;
-    property precipYearToDateIN: CGFloat;
-    property precipYearToDateMM: CGFloat;
-    property snowMonthToDateIN: CGFloat;
-    property snowMonthToDateCM: CGFloat;
-    property snowYearToDateIN: CGFloat;
-    property snowYearToDateCM: CGFloat;
-    property heatingDegreeDays: CGFloat;
-    property coolingDegreeDays: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFNormalStation = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property elevationFT: CGFloat;
-    property elevationM: CGFloat;
-    property wmoId: nullable NSString;
-    property hasTemp: BOOL;
-    property hasPrecip: BOOL;
-    property hasSnow: BOOL;
-  end;
-
-  AWFNormalFilter = NSString;
-
-  AWFNormalField = NSString;
-
-  AerisWeatherKit.AWFNormals = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFNormalsStations = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFObservationWeatherCodedItem = NSDictionary<NSString,id>;
-
-  AerisWeatherKit.AWFObservation = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property timestamp: nullable NSDate;
-    property weather: nullable NSString;
-    property weatherCoded: nullable NSString;
-    property weatherFull: nullable NSString;
-    property weatherFullCoded: nullable NSString;
-    property icon: nullable NSString;
-    property cloudsCoded: nullable NSString;
-    property skyCoverPercentage: CGFloat;
-    property lightPercentage: CGFloat;
-    property solarRadiationWM2: CGFloat;
-    property tempF: CGFloat;
-    property tempC: CGFloat;
-    property feelslikeF: CGFloat;
-    property feelslikeC: CGFloat;
-    property windchillF: CGFloat;
-    property windchillC: CGFloat;
-    property heatindexF: CGFloat;
-    property heatindexC: CGFloat;
-    property dewpointF: CGFloat;
-    property dewpointC: CGFloat;
-    property humidity: CGFloat;
-    property windSpeedKTS: CGFloat;
-    property windSpeedMPH: CGFloat;
-    property windSpeedKMH: CGFloat;
-    property windDirection: nullable NSString;
-    property windDirectionDEG: CGFloat;
-    property windGustKTS: CGFloat;
-    property windGustMPH: CGFloat;
-    property windGustKMH: CGFloat;
-    property pressureIN: CGFloat;
-    property pressureMB: CGFloat;
-    property stationPressureIN: CGFloat;
-    property stationPressureMB: CGFloat;
-    property altimeterIN: CGFloat;
-    property altimeterMB: CGFloat;
-    property visibilityKM: CGFloat;
-    property visibilityMI: CGFloat;
-    property precipIN: CGFloat;
-    property precipMM: CGFloat;
-    property snowDepthIN: CGFloat;
-    property snowDepthCM: CGFloat;
-    property flightRule: nullable NSString;
-    property raw: nullable NSString;
-    property sunrise: nullable NSDate;
-    property sunset: nullable NSDate;
-    property isDay: BOOL;
-    property trustFactor: NSInteger;
-    property QCCode: NSInteger;
-    property QCCode:: NSInteger;
-  end;
-
-  AerisWeatherKit.AWFObservationArchive = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property periods: NSArray<AerisWeatherKit.AWFObservation>;
-  end;
-
-  AerisWeatherKit.AWFObservationSummary = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property periods: NSArray<AerisWeatherKit.AWFObservationSummaryPeriod>;
-  end;
-
-  AerisWeatherKit.AWFObservationSummaryPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property range: AerisWeatherKit.AWFRangeSummary;
-    property weather: nullable NSString;
-    property weatherCoded: nullable NSString;
-    property weatherFull: nullable NSString;
-    property weatherFullCoded: NSArray<AWFObservationWeatherCodedItem>;
-    property weatherCount: NSInteger;
-    property cloudsCoded: NSArray<NSString>;
-    property icon: nullable NSString;
-    property skyCoverPercentage: AerisWeatherKit.AWFRangeSummary;
-    property tempC: AerisWeatherKit.AWFRangeSummary;
-    property tempF: AerisWeatherKit.AWFRangeSummary;
-    property dewpointC: AerisWeatherKit.AWFRangeSummary;
-    property dewpointF: AerisWeatherKit.AWFRangeSummary;
-    property humidity: AerisWeatherKit.AWFRangeSummary;
-    property precipIN: AerisWeatherKit.AWFPrecipRangeSummary;
-    property precipMM: AerisWeatherKit.AWFPrecipRangeSummary;
-    property hasPrecipTrace: BOOL;
-    property precipTraceCount: CGFloat;
-    property windSpeedKTS: AerisWeatherKit.AWFWindRangeSummary;
-    property windSpeedMPH: AerisWeatherKit.AWFWindRangeSummary;
-    property windSpeedKMH: AerisWeatherKit.AWFWindRangeSummary;
-    property windGustKTS: AerisWeatherKit.AWFWindRangeSummary;
-    property windGustMPH: AerisWeatherKit.AWFWindRangeSummary;
-    property windGustKMH: AerisWeatherKit.AWFWindRangeSummary;
-    property pressureMB: AerisWeatherKit.AWFRangeSummary;
-    property pressureIN: AerisWeatherKit.AWFRangeSummary;
-    property stationPressureMB: AerisWeatherKit.AWFRangeSummary;
-    property stationPressureIN: AerisWeatherKit.AWFRangeSummary;
-    property altimeterMB: AerisWeatherKit.AWFRangeSummary;
-    property altimeterIN: AerisWeatherKit.AWFRangeSummary;
-    property visibilityKM: AerisWeatherKit.AWFRangeSummary;
-    property visibilityMI: AerisWeatherKit.AWFRangeSummary;
-    property solarRadiationWM2: AerisWeatherKit.AWFRangeSummary;
-    property trustFactor: AerisWeatherKit.AWFRangeSummary;
-  end;
-
-  AWFObservationFilter = NSString;
-
-  AWFObservationField = NSString;
-
-  AWFObservationDataType = NSString;
-
-  AerisWeatherKit.AWFObservations = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFObservationsArchive = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFObservationsSummaries = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFPhrase = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property phrase: nullable NSString;
-    property phraseMET: nullable NSString;
-    property shortPhrase: nullable NSString;
-    property shortPhraseMET: nullable NSString;
-  end;
-
-  AerisWeatherKit.AWFPhrases = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFPlaceFilter = NSString;
-
-  AWFPlaceField = NSString;
-
-  AerisWeatherKit.AWFPlaces = class(AerisWeatherKit.AWFWeatherEndpoint)
-  public
-    method getPlace(place: AerisWeatherKit.AWFPlace) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    class constructor withFromURLPath(URLPath: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method searchUsingName(name: NSString) state(state: nullable NSString) country(country: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method optionsAsDictionary: Foundation.NSDictionary<Foundation.NSString,rtl.id>; virtual;
     [Alias]
     [SwiftOnly]
-    method search(name: NSString) state(state: nullable NSString) country(country: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method options: Foundation.NSDictionary<Foundation.NSString,rtl.id>; virtual;
     [NonSwiftOnly]
-    method searchUsingZipcode(zipcode: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method optionsAsQueryString: Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method search(zipcode: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method options: Foundation.NSString; virtual;
     [NonSwiftOnly]
-    method searchUsingICAO(icao: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method optionsAsQueryStringIgnoringPlace: Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method search(icao: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method options: Foundation.NSString; virtual;
+    method addFilter(filter: AWFRequestFilter); virtual;
+    method removeFilter(filter: AWFRequestFilter); virtual;
+    method removeAllFilters; virtual;
     [NonSwiftOnly]
-    method searchUsingNameStartingWith(startsWith: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method addQuery(query: AWFRequestQuery); virtual;
     [Alias]
     [SwiftOnly]
-    method searchUsingNameStarting(startsWith: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method &add(query: AWFRequestQuery); virtual;
     [NonSwiftOnly]
-    method searchUsingString(placeString: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method removeQuery(query: AWFRequestQuery); virtual;
     [Alias]
     [SwiftOnly]
-    method search(placeString: NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method &remove(query: AWFRequestQuery); virtual;
+    method removeAllQueries; virtual;
     [NonSwiftOnly]
-    class method countryCodesForNameString(value: NSString): NSArray<NSString>;
+    method isEqualToRequestOptions(options: AWFWeatherRequestOptions): rtl.BOOL; virtual;
     [Alias]
     [SwiftOnly]
-    class method countryCodes(value: NSString): NSArray<NSString>;
+    method isEqual(options: AWFWeatherRequestOptions): rtl.BOOL; virtual;
     [NonSwiftOnly]
-    class method stateCodesForNameString(value: NSString): NSArray<NSString>;
+    method applyOptions(otherOptions: AWFWeatherRequestOptions); virtual;
     [Alias]
     [SwiftOnly]
-    class method stateCodes(value: NSString): NSArray<NSString>;
-  end;
-
-  AerisWeatherKit.AWFPostalCodes = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFPrecipitationEstimate = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property periods: NSArray<AerisWeatherKit.AWFPrecipitationPeriod>;
-  end;
-
-  AerisWeatherKit.AWFPrecipitationEstimates = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFRecord = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property &type: nullable NSString;
-    property code: CGFloat;
-    property stationId: nullable NSString;
-    property stationType: nullable NSString;
-    property stationName: nullable NSString;
-    property name: nullable NSString;
-    property timestamp: nullable NSDate;
-    property value: nullable NSString;
-    property snowIN: CGFloat;
-    property snowCM: CGFloat;
-    property rainIN: CGFloat;
-    property rainMM: CGFloat;
-    property tempF: CGFloat;
-    property tempC: CGFloat;
-    property previousTimestamp: nullable NSDate;
-    property previousValue: nullable NSString;
-    property previousSnowIN: CGFloat;
-    property previousSnowCM: CGFloat;
-    property previousRainIN: CGFloat;
-    property previousRainMM: CGFloat;
-    property previousTempF: CGFloat;
-    property previousTempC: CGFloat;
-    property isTied: BOOL;
-  end;
-
-  AWFRecordFilter = NSString;
-
-  AWFRecordField = NSString;
-
-  AerisWeatherKit.AWFRecords = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFRiverStatus = NSString;
-
-  AerisWeatherKit.AWFRiver = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property timestamp: NSDate;
-    property obs: nullable AerisWeatherKit.AWFRiverObservation;
-    property secondaryObs: nullable AerisWeatherKit.AWFRiverObservation;
-    property status: nullable NSString;
-    property statusCode: CGFloat;
-    property impacts: nullable NSString;
-    property waterbody: nullable NSString;
-    property categories: NSArray<AerisWeatherKit.AWFRiverCategory>;
-    property hasImpacts: BOOL;
-  end;
-
-  AerisWeatherKit.AWFRiverObservation = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property heightFT: CGFloat;
-    property heightM: CGFloat;
-    property flowCFS: CGFloat;
-    property flowCMS: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFRiverCategory = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property actionFT: CGFloat;
-    property actionM: CGFloat;
-    property floodFT: CGFloat;
-    property floodM: CGFloat;
-    property moderateFT: CGFloat;
-    property moderateM: CGFloat;
-    property majorFT: CGFloat;
-    property majorM: CGFloat;
-    property lowThresholdFT: CGFloat;
-    property lowThresholdM: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFRiverGauge = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: NSString;
-    property waterbody: NSString;
-    property categories: NSArray<AerisWeatherKit.AWFRiverCategory>;
-    property impacts: NSArray<AerisWeatherKit.AWFRiverImpact>;
-    property historicCrests: NSArray<AerisWeatherKit.AWFRiverRecord>;
-    property recentCrests: NSArray<AerisWeatherKit.AWFRiverRecord>;
-    property lowWaterRecords: NSArray<AerisWeatherKit.AWFRiverRecord>;
-  end;
-
-  AerisWeatherKit.AWFRiverRecord = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: NSDate;
-    property heightFT: CGFloat;
-    property heightM: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFRiverImpact = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property heightFT: CGFloat;
-    property heightM: CGFloat;
-    property text: NSString;
-  end;
-
-  AerisWeatherKit.AWFRivers = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFRiversGauges = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFStormCell = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property timestamp: nullable NSDate;
-    property location: nullable NSString;
-    property code: nullable NSString;
-    property radarId: nullable NSString;
-    property cellId: nullable NSString;
-    property tvs: CGFloat;
-    property mda: CGFloat;
-    property vil: CGFloat;
-    property maxDbz: CGFloat;
-    property topFT: CGFloat;
-    property height: CGFloat;
-    property hailSevereProbability: CGFloat;
-    property hailProbability: CGFloat;
-    property hailMaxSizeIN: CGFloat;
-    property distanceKM: CGFloat;
-    property distanceMI: CGFloat;
-    property bearingDEG: CGFloat;
-    property bearing: nullable NSString;
-    property movingDirection: nullable NSString;
-    property movingDirectionDEG: CGFloat;
-    property movingSpeedKTS: CGFloat;
-    property movingSpeedMPH: CGFloat;
-    property movingSpeedKMH: CGFloat;
-    property forecast: NSArray<AerisWeatherKit.AWFStormCellForecast>;
-    property forecastConeWide: NSArray<AWFGeoPolygonCoordValue>;
-    property forecastConeNarrow: NSArray<AWFGeoPolygonCoordValue>;
-    method affectsPlace(place: not nullable AerisWeatherKit.AWFPlace): BOOL;
-    method isMovingTowardPlace(place: not nullable AerisWeatherKit.AWFPlace): BOOL;
-  end;
-
-  AerisWeatherKit.AWFStormCellForecast = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property coordinate: CLLocationCoordinate2D;
-    property degree: CGFloat;
-    property distance: CGFloat;
-    property timestamp: nullable NSDate;
-  end;
-
-  AerisWeatherKit.AWFStormCellSummary = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property rangeStartDate: nullable NSDate;
-    property rangeEndDate: nullable NSDate;
-    property totalCells: NSInteger;
-    property states: NSArray<NSString>;
-    property polygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property tvs: nullable AerisWeatherKit.AWFRangeSummary;
-    property mda: nullable AerisWeatherKit.AWFRangeSummary;
-    property mdaThreatCount: NSInteger;
-    property vil: nullable AerisWeatherKit.AWFRangeSummary;
-    property maxDbz: nullable AerisWeatherKit.AWFRangeSummary;
-    property topFT: nullable AerisWeatherKit.AWFRangeSummary;
-    property topM: nullable AerisWeatherKit.AWFRangeSummary;
-    property hailProbability: nullable AerisWeatherKit.AWFRangeSummary;
-    property hailProbabilityThreatCount: NSInteger;
-    property severeHailProbability: nullable AerisWeatherKit.AWFRangeSummary;
-    property severeHailProbabilityThreatCount: NSInteger;
-    property hailMaxSizeIN: nullable AerisWeatherKit.AWFRangeSummary;
-    property hailMaxSizeCM: nullable AerisWeatherKit.AWFRangeSummary;
-    property movingSpeedKTS: nullable AerisWeatherKit.AWFRangeSummary;
-    property movingSpeedMPH: nullable AerisWeatherKit.AWFRangeSummary;
-    property movingSpeedKMH: nullable AerisWeatherKit.AWFRangeSummary;
-  end;
-
-  AWFStormCellFilter = NSString;
-
-  AWFStormCellField = NSString;
-
-  AerisWeatherKit.AWFStormCells = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFStormCellsSummaries = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFStormReport = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property timestamp: nullable NSDate;
-    property code: nullable NSString;
-    property &type: nullable NSString;
-    property category: nullable NSString;
-    property name: nullable NSString;
-    property reporter: nullable NSString;
-    property comments: nullable NSString;
-    property wfo: nullable NSString;
-    property value: CGFloat;
-    property windSpeedMPH: CGFloat;
-    property windSpeedKMH: CGFloat;
-    property windSpeedKTS: CGFloat;
-    property rainIN: CGFloat;
-    property rainMM: CGFloat;
-    property snowIN: CGFloat;
-    property snowCM: CGFloat;
-    property hailIN: CGFloat;
-    property hailMM: CGFloat;
-    property sleetIN: CGFloat;
-    property sleetCM: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFStormReportSummary = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property rangeStartDate: nullable NSDate;
-    property rangeEndDate: nullable NSDate;
-    property totalReports: NSInteger;
-    property states: NSArray<NSString>;
-    property polygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-    property types: NSArray<AerisWeatherKit.AWFStormReportSummaryType>;
-  end;
-
-  AerisWeatherKit.AWFStormReportSummaryType = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property rangeStartDate: nullable NSDate;
-    property rangeEndDate: nullable NSDate;
-    property totalReports: NSInteger;
-    property states: NSArray<NSString>;
-    property code: nullable NSString;
-    property valueKTS: nullable AerisWeatherKit.AWFRangeSummary;
-    property valueMPH: nullable AerisWeatherKit.AWFRangeSummary;
-    property valueKMH: nullable AerisWeatherKit.AWFRangeSummary;
-    property valueMM: nullable AerisWeatherKit.AWFRangeSummary;
-    property valueCM: nullable AerisWeatherKit.AWFRangeSummary;
-    property valueIN: nullable AerisWeatherKit.AWFRangeSummary;
-  end;
-
-  AWFStormReportFilter = NSString;
-
-  AWFStormReportField = NSString;
-
-  AerisWeatherKit.AWFStormReports = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFStormReportsSummaries = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFSunMoonPeriod = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property timestamp: nullable NSDate;
-    property sunrise: nullable NSDate;
-    property sunset: nullable NSDate;
-    property sunTransit: nullable NSDate;
-    property twilightCivilBegin: nullable NSDate;
-    property twilightCivilEnd: nullable NSDate;
-    property twilightNauticalBegin: nullable NSDate;
-    property twilightNauticalEnd: nullable NSDate;
-    property twilightAstronomicalBegin: nullable NSDate;
-    property twilightAstronomicalEnd: nullable NSDate;
-    property midnightSun: BOOL;
-    property polarNight: BOOL;
-    property moonrise: nullable NSDate;
-    property moonset: nullable NSDate;
-    property moonTransit: nullable NSDate;
-    property moonUnderfoot: nullable NSDate;
-    property moonPhasePercentage: CGFloat;
-    property moonPhaseName: nullable NSString;
-    property moonIllumination: CGFloat;
-    property moonAge: CGFloat;
-    property moonAngle: CGFloat;
-  end;
-
-  AWFSunMoonFilter = NSString;
-
-  AerisWeatherKit.AWFSunMoon = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFThreat = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property periods: NSArray<AerisWeatherKit.AWFThreatPeriod>;
-  end;
-
-  AerisWeatherKit.AWFThreatPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property stormThreat: nullable AerisWeatherKit.AWFStormThreat;
-  end;
-
-  AerisWeatherKit.AWFThreats = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFTide = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property periods: NSArray<AerisWeatherKit.AWFTidePeriod>;
-  end;
-
-  AerisWeatherKit.AWFTidePeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property &type: nullable NSString;
-    property heightFT: CGFloat;
-    property heightM: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFTideStation = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property stationId: nullable NSString;
-    property latitude: CGFloat;
-    property longitude: CGFloat;
-    property city: nullable NSString;
-    property state: nullable NSString;
-    property country: nullable NSString;
-    property timeZone: nullable NSTimeZone;
-    property &type: CGFloat;
-  end;
-
-  AWFTideFilter = NSString;
-
-  AWFTideField = NSString;
-
-  AerisWeatherKit.AWFTides = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFTidesStations = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AWFTropicalCycloneFilter = NSString;
-
-  AerisWeatherKit.AWFTropicalCyclones = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFTropicalCyclonesArchive = class(AerisWeatherKit.AWFWeatherEndpoint)
-  public
-    method getWithOptions(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    method getFrom(fromString: nullable NSString) &to(toString: nullable NSString) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
-    method getForPlace(place: AerisWeatherKit.AWFPlace) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method apply(otherOptions: AWFWeatherRequestOptions); virtual;
     [NonSwiftOnly]
-    method searchUsingYear(year: NSUInteger) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method optionsByApplyingOptions(otherOptions: AWFWeatherRequestOptions): AWFWeatherRequestOptions; virtual;
     [Alias]
     [SwiftOnly]
-    method search(year: NSUInteger) options(options: nullable AerisWeatherKit.AWFWeatherRequestOptions) completion(completionBlock: method(&result: AerisWeatherKit.AWFWeatherEndpointResult));
+    method applying(otherOptions: AWFWeatherRequestOptions): AWFWeatherRequestOptions; virtual;
+    property &from: nullable Foundation.NSDate read write;
+    property &to: nullable Foundation.NSDate read write;
   end;
 
-  AerisWeatherKit.AWFVenueType = enum ([NonSwiftOnly] AWFVenueTypeUnknown = 1, [NonSwiftOnly] Unknown = 1, [SwiftOnly] unknown = 1, [NonSwiftOnly] AWFVenueTypeGas = 2, [NonSwiftOnly] Gas = 2, [SwiftOnly] gas = 2, [NonSwiftOnly] AWFVenueTypeLodging = 3, [NonSwiftOnly] Lodging = 3, [SwiftOnly] lodging = 3, [NonSwiftOnly] AWFVenueTypeFood = 4, [NonSwiftOnly] Food = 4, [SwiftOnly] food = 4, [NonSwiftOnly] AWFVenueTypeMedical = 5, [NonSwiftOnly] Medical = 5, [SwiftOnly] medical = 5, [NonSwiftOnly] AWFVenueTypeEmergencyRoom = 6, [NonSwiftOnly] EmergencyRoom = 6, [SwiftOnly] emergencyRoom = 6);
+  AWFWeatherResponseKey = public Foundation.NSString;
 
-  AerisWeatherKit.AWFVenue = class(AerisWeatherKit.AWFGeographicObject)
+  AWFWeatherSeriesItem = public class(AerisCoreUI.AWFSeriesItem)
   public
-    property code: nullable NSString;
-    property &type: nullable NSString;
-    property category: nullable NSString;
-    property source: nullable NSString;
-    property name: nullable NSString;
-    property address: nullable NSString;
-    property phone: nullable NSString;
-    property website: nullable NSString;
-    property adPath: nullable NSString;
-    property iconPath: nullable NSString;
-    property markerPath: nullable NSString;
-    property isFoursquareVenue: BOOL;
-    [NonSwiftOnly]
-    class method filterStringForVenueType(venueType: AerisWeatherKit.AWFVenueType): nullable NSString;
-    [Alias]
-    [SwiftOnly]
-    class method filterString(venueType: AerisWeatherKit.AWFVenueType): nullable NSString;
+    property endpoint: AWFWeatherEndpoint read write;
   end;
 
-  AerisWeatherKit.AWFVenues = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFSnowDepth = class(AerisWeatherKit.AWFGeographicObject)
+  AWFWindRangeSummary = public class(AWFRangeSummary)
   public
-    property periods: NSArray<AerisWeatherKit.AWFSnowDepthPeriod>;
-  end;
-
-  AerisWeatherKit.AWFSnowDepthPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property depthIN: CGFloat;
-    property depthCM: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFSnowDepths = class(AerisWeatherKit.AWFWeatherEndpoint)
-  end;
-
-  AerisWeatherKit.AWFAdvisorySummary = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property count: NSUInteger;
-    property countries: NSArray<NSString>;
-    property states: NSArray<NSString>;
-    property typeCodes: NSArray<NSString>;
-    property types: NSArray<AerisWeatherKit.AWFAdvisoryType>;
-  end;
-
-  AerisWeatherKit.AWFAdvisoryType = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property count: NSUInteger;
-    property &type: nullable NSString;
-    property code: nullable NSString;
-    property color: nullable NSString;
-    property priority: NSUInteger;
-    property countries: NSArray<NSString>;
-    property states: NSArray<NSString>;
-    property zones: NSArray<NSString>;
-  end;
-
-  AerisWeatherKit.AWFAirport = class(AerisWeatherKit.AWFPlace)
-  public
-    property airportId: nullable NSString;
-    property city: nullable NSString;
-    property iataCode: nullable NSString;
-    property localId: nullable NSString;
-    property typeCode: nullable NSString;
-    property &type: nullable NSString;
-  end;
-
-  AerisWeatherKit.AWFAirQualityReport = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property stationId: nullable NSString;
-    property periods: NSArray<AerisWeatherKit.AWFAirQualityPeriod>;
-    property sources: NSArray<AerisWeatherKit.AWFAirQualitySource>;
-    property stations: NSArray<NSString>;
-  end;
-
-  AerisWeatherKit.AWFAirQualityPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property category: nullable NSString;
-    property color: nullable NSString;
-    property aqi: CGFloat;
-    property dominant: nullable NSString;
-    property pollutants: NSArray<AerisWeatherKit.AWFAirPollutant>;
-  end;
-
-  AerisWeatherKit.AWFAirPollutant = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property name: nullable NSString;
-    property category: nullable NSString;
-    property &type: nullable NSString;
-    property color: nullable NSString;
-    property aqi: CGFloat;
-    property valuePPB: CGFloat;
-    property valueUGM3: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFAirQualitySource = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property name: nullable NSString;
-  end;
-
-  AerisWeatherKit.AWFCondition = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property periods: NSArray<AerisWeatherKit.AWFConditionPeriod>;
-  end;
-
-  AerisWeatherKit.AWFConditionPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property weather: nullable NSString;
-    property weatherCoded: nullable NSString;
-    property weatherFull: nullable NSString;
-    property weatherFullCoded: nullable NSString;
-    property icon: nullable NSString;
-    property cloudsCoded: nullable NSString;
-    property skyCoverPercentage: CGFloat;
-    property tempF: CGFloat;
-    property tempC: CGFloat;
-    property feelslikeF: CGFloat;
-    property feelslikeC: CGFloat;
-    property dewpointF: CGFloat;
-    property dewpointC: CGFloat;
-    property humidity: CGFloat;
-    property windDirection: nullable NSString;
-    property windDirectionDEG: CGFloat;
-    property windSpeedKTS: CGFloat;
-    property windSpeedMPH: CGFloat;
-    property windSpeedKMH: CGFloat;
-    property windGustKTS: CGFloat;
-    property windGustMPH: CGFloat;
-    property windGustKMH: CGFloat;
-    property pressureIN: CGFloat;
-    property pressureMB: CGFloat;
-    property visibilityKM: CGFloat;
-    property visibilityMI: CGFloat;
-    property precipIN: CGFloat;
-    property precipMM: CGFloat;
-    property precipRateIN: CGFloat;
-    property precipRateMM: CGFloat;
-    property snowIN: CGFloat;
-    property snowCM: CGFloat;
-    property snowRateIN: CGFloat;
-    property snowRateCM: CGFloat;
-    property uvIndex: CGFloat;
-    property solarRadiationWM2: CGFloat;
-    property isDay: BOOL;
-  end;
-
-  AWFConditionWeatherCodedItem = NSDictionary<NSString,id>;
-
-  AerisWeatherKit.AWFConditionSummary = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property periods: NSArray<AerisWeatherKit.AWFConditionSummaryPeriod>;
-  end;
-
-  AerisWeatherKit.AWFConditionSummaryPeriod = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property range: AerisWeatherKit.AWFRangeSummary;
-    property weather: nullable NSString;
-    property weatherCoded: nullable NSString;
-    property weatherFull: nullable NSString;
-    property weatherFullCoded: NSArray<AWFConditionWeatherCodedItem>;
-    property weatherCount: NSInteger;
-    property cloudsCoded: NSArray<NSString>;
-    property icon: nullable NSString;
-    property skyCoverPercentage: AerisWeatherKit.AWFRangeSummary;
-    property tempC: AerisWeatherKit.AWFRangeSummary;
-    property tempF: AerisWeatherKit.AWFRangeSummary;
-    property feelslikeC: AerisWeatherKit.AWFRangeSummary;
-    property feelslikeF: AerisWeatherKit.AWFRangeSummary;
-    property dewpointC: AerisWeatherKit.AWFRangeSummary;
-    property dewpointF: AerisWeatherKit.AWFRangeSummary;
-    property humidity: AerisWeatherKit.AWFRangeSummary;
-    property windSpeedKTS: AerisWeatherKit.AWFWindRangeSummary;
-    property windSpeedMPH: AerisWeatherKit.AWFWindRangeSummary;
-    property windSpeedKMH: AerisWeatherKit.AWFWindRangeSummary;
-    property windGustKTS: AerisWeatherKit.AWFWindRangeSummary;
-    property windGustMPH: AerisWeatherKit.AWFWindRangeSummary;
-    property windGustKMH: AerisWeatherKit.AWFWindRangeSummary;
-    property pressureMB: AerisWeatherKit.AWFRangeSummary;
-    property pressureIN: AerisWeatherKit.AWFRangeSummary;
-    property visibilityKM: AerisWeatherKit.AWFRangeSummary;
-    property visibilityMI: AerisWeatherKit.AWFRangeSummary;
-    property precipIN: AerisWeatherKit.AWFPrecipRangeSummary;
-    property precipMM: AerisWeatherKit.AWFPrecipRangeSummary;
-    property snowIN: AerisWeatherKit.AWFPrecipRangeSummary;
-    property snowCM: AerisWeatherKit.AWFPrecipRangeSummary;
-    property solarRadiationWM2: AerisWeatherKit.AWFRangeSummary;
-    property uvi: AerisWeatherKit.AWFRangeSummary;
-  end;
-
-  AerisWeatherKit.AWFFirePerimeter = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property startedAt: nullable NSDate;
-    property updatedAt: nullable NSDate;
-    property areaKM: CGFloat;
-    property areaMI: CGFloat;
-    property areaAC: CGFloat;
-    property polygons: NSArray<AerisWeatherKit.AWFGeoPolygon>;
-  end;
-
-  AerisWeatherKit.AWFIndex = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property &type: AWFIndexDataType;
-    property timestamp: nullable NSDate;
-    property &index: NSInteger;
-    property indexString: nullable NSString;
-  end;
-
-  AerisWeatherKit.AWFIndexPeriod = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property current: nullable AerisWeatherKit.AWFIndex;
-    property forecast: NSArray<AerisWeatherKit.AWFIndex>;
-    property rangeMin: CGFloat;
-    property rangeMax: CGFloat;
-    property &type: AWFIndexDataType;
-    property isReverse: BOOL;
-  end;
-
-  AerisWeatherKit.AWFPostalCode = class(AerisWeatherKit.AWFPlace)
-  public
-    property isActive: BOOL;
-  end;
-
-  AerisWeatherKit.AWFPrecipitationPeriod = class(AerisWeatherKit.AWFGeographicObject)
-  public
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-    property dailyIN: CGFloat;
-    property dailyMM: CGFloat;
-    property monthlyIN: CGFloat;
-    property monthlyMM: CGFloat;
-    property yearlyIN: CGFloat;
-    property yearlyMM: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFRelativeTo = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property bearing: CGFloat;
-    property bearingENG: nullable NSString;
-    property distanceKM: CGFloat;
-    property distanceMI: CGFloat;
-    property latitude: CGFloat;
-    property longitude: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFStormThreat = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property dbz: AerisWeatherKit.AWFRangeSummary;
-    property directionFrom: nullable NSString;
-    property directionFromDEG: CGFloat;
-    property directionTo: nullable NSString;
-    property directionToDEG: CGFloat;
-    property span: CGFloat;
-    property distanceKM: AerisWeatherKit.AWFRangeSummary;
-    property distanceMI: AerisWeatherKit.AWFRangeSummary;
-    property speedKTS: AerisWeatherKit.AWFRangeSummary;
-    property speedMPH: AerisWeatherKit.AWFRangeSummary;
-    property speedKMH: AerisWeatherKit.AWFRangeSummary;
-    property approaching: CGFloat;
-    property rotation: CGFloat;
-    property tornadic: CGFloat;
-    property hailSevereProbability: CGFloat;
-    property hailProbability: CGFloat;
-    property hailMaxSizeIN: CGFloat;
-    property lightningCountNearby: NSInteger;
-    property lightningCountApproaching: NSInteger;
-    property isApproaching: BOOL;
-    property hasLightning: BOOL;
-    property hasHail: BOOL;
-    property hasRotation: BOOL;
-    property isTornadic: BOOL;
-    property phraseShort: nullable NSString;
-    property phraseLong: nullable NSString;
-  end;
-
-  AWFTropicalBasin = NSString;
-
-  AWFTropicalStormType = NSString;
-
-  AerisWeatherKit.AWFTropicalCyclone = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property systemId: NSString;
-    property profile: AerisWeatherKit.AWFTropicalCycloneProfile;
-    property position: nullable AerisWeatherKit.AWFTropicalCyclonePosition;
-    property track: NSArray<AerisWeatherKit.AWFTropicalCyclonePosition>;
-    property forecast: NSArray<AerisWeatherKit.AWFTropicalCyclonePosition>;
-    property forecastErrorCone: NSArray<AWFGeoPolygonCoordValue>;
-    property advisoryBreakpoints: NSArray<AerisWeatherKit.AWFAdvisoryBreakpoint>;
-    property timeZone: NSTimeZone;
-  end;
-
-  AerisWeatherKit.AWFTropicalCycloneProfile = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property cyclone: AerisWeatherKit.AWFTropicalCyclone;
-    property name: NSString;
-    property year: NSUInteger;
-    property basinOrigin: AWFTropicalBasin;
-    property basinCurrent: AWFTropicalBasin;
-    property basins: NSArray<AWFTropicalBasin>;
-    property &event: NSUInteger;
-    property isActive: BOOL;
-    property lifespanStart: NSDate;
-    property lifespanEnd: NSDate;
-    property maxStormType: AWFTropicalStormType;
-    property maxStormCategory: AWFTropicalStormType;
-    property maxWindSpeedKTS: CGFloat;
-    property maxWindSpeedKMH: CGFloat;
-    property maxWindSpeedMPH: CGFloat;
-    property maxWindSpeedDate: nullable NSDate;
-    property minPressureMB: CGFloat;
-    property minPressureIN: CGFloat;
-    property minPressureDate: nullable NSDate;
-    property bounds: nullable AerisWeatherKit.AWFCoordinateBounds;
-    property timeZone: nullable NSTimeZone;
-  end;
-
-  AerisWeatherKit.AWFTropicalCyclonePosition = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property cyclone: AerisWeatherKit.AWFTropicalCyclone;
-    property advisoryId: NSString;
-    property isCurrent: BOOL;
-    property isForecast: BOOL;
-    property coordinate: CLLocationCoordinate2D;
-    property stormType: AWFTropicalStormType;
-    property category: AWFTropicalStormType;
-    property name: NSString;
-    property shortName: NSString;
-    property basin: AWFTropicalBasin;
-    property movingDirection: CGFloat;
-    property movingDirectionENG: NSString;
-    property movingSpeedKTS: CGFloat;
-    property movingSpeedKMH: CGFloat;
-    property movingSpeedMPH: CGFloat;
-    property windSpeedKTS: CGFloat;
-    property windSpeedKMH: CGFloat;
-    property windSpeedMPH: CGFloat;
-    property windGustKTS: CGFloat;
-    property windGustKMH: CGFloat;
-    property windGustMPH: CGFloat;
-    property pressureMB: CGFloat;
-    property pressureIN: CGFloat;
-    property timestamp: nullable NSDate;
-    property timeZone: nullable NSTimeZone;
-  end;
-
-  AerisWeatherKit.AWFRangeSummary = class(AerisWeatherKit.AWFWeatherObject)
-  public
-    property count: NSInteger;
-    property min: CGFloat;
-    property minTimestamp: nullable NSDate;
-    property max: CGFloat;
-    property maxTimestamp: nullable NSDate;
-    property average: CGFloat;
-    [NonSwiftOnly]
-    method mergeWithSummary(otherSummary: AerisWeatherKit.AWFRangeSummary);
-    [Alias]
-    [SwiftOnly]
-    method merge(otherSummary: AerisWeatherKit.AWFRangeSummary);
-    class method propertyAssignmentMapping: NSArray<NSString>;
-    class method propertyNameAssignmentMapping: NSDictionary<NSString,NSString>;
-    [NonSwiftOnly]
-    class method propertyMappingsFromProperty(sourceProperty: NSString) toProperty(targetProperty: NSString): NSDictionary<id,id>;
-    [Alias]
-    [SwiftOnly]
-    class method propertyMappings(sourceProperty: NSString) toProperty(targetProperty: NSString): NSDictionary<id,id>;
-    [NonSwiftOnly]
-    class method propertyMappingsFromProperty(sourceProperty: NSString) toProperty(targetProperty: NSString) sourceSuffixes(sourceSuffixes: NSArray<NSString>): NSDictionary<id,id>;
-    [Alias]
-    [SwiftOnly]
-    class method propertyMappings(sourceProperty: NSString) toProperty(targetProperty: NSString) sourceSuffixes(sourceSuffixes: NSArray<NSString>): NSDictionary<id,id>;
-    [NonSwiftOnly]
-    class method propertyMappingsFromProperty(sourceProperty: NSString) toProperty(targetProperty: NSString) sourceSuffixes(sourceSuffixes: NSArray<NSString>) targetSuffixes(targetSuffixes: NSArray<NSString>): NSDictionary<id,id>;
-    [Alias]
-    [SwiftOnly]
-    class method propertyMappings(sourceProperty: NSString) toProperty(targetProperty: NSString) sourceSuffixes(sourceSuffixes: NSArray<NSString>) targetSuffixes(targetSuffixes: NSArray<NSString>): NSDictionary<id,id>;
-  end;
-
-  AerisWeatherKit.AWFPrecipRangeSummary = class(AerisWeatherKit.AWFRangeSummary)
-  public
-    property total: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFWindRangeSummary = class(AerisWeatherKit.AWFRangeSummary)
-  public
-    property minDirection: nullable NSString;
-    property minDirectionDEG: CGFloat;
-    property maxDirection: nullable NSString;
-    property maxDirectionDEG: CGFloat;
-  end;
-
-  AerisWeatherKit.AWFWeatherGraphSeries = class(AWFGraphSeries)
-  public
-    property items: NSArray<AerisWeatherKit.AWFWeatherSeriesItem>;
-    property dataRequestOptions: nullable AerisWeatherKit.AWFBatchRequestOptions;
-    property timeZone: nullable NSTimeZone;
-    [NonSwiftOnly]
-    method setEndpointForAllSeriesItems(endpoint: AerisWeatherKit.AWFWeatherEndpoint);
-    [Alias]
-    [SwiftOnly]
-    method setEndpoint(endpoint: AerisWeatherKit.AWFWeatherEndpoint);
-    [NonSwiftOnly]
-    method setPlaceForAllSeriesItemEndpoints(place: AerisWeatherKit.AWFPlace);
-    [Alias]
-    [SwiftOnly]
-    method setPlace(place: AerisWeatherKit.AWFPlace);
-    property endpointForAllSeriesItems: AerisWeatherKit.AWFWeatherEndpoint;
-    property placeForAllSeriesItemEndpoints: AerisWeatherKit.AWFPlace;
-  end;
-
-  AerisWeatherKit.AWFWeatherSeriesItem = class(AWFSeriesItem)
-  public
-    property endpoint: AerisWeatherKit.AWFWeatherEndpoint;
-  end;
-
-  AerisWeatherKit.AerisWeatherKitCategory = extension class(NSBundle)
-  public
-    class method awf_aerisWeatherBundle: NSBundle;
-    class method awf_aerisWeatherResourcesBundle: NSBundle;
-    class method awf_aerisWeatherStringsBundle: NSBundle;
+    property minDirection: nullable Foundation.NSString read write;
+    property minDirectionDEG: CoreFoundation.CGFloat read write;
+    property maxDirection: nullable Foundation.NSString read write;
+    property maxDirectionDEG: CoreFoundation.CGFloat read write;
   end;
 
 end.

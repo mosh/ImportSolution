@@ -9,6 +9,7 @@
 #import <Foundation/Foundation.h>
 #import <AerisMapKit/AWFWeatherLayer.h>
 #import <AerisMapKit/AWFCalloutView.h>
+#import <AerisMapKit/AWFMapContentSource.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -20,9 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
  to updates or changes to the weather map.
  
  This protocol does not receive the standard map view delegate messages that are provided with the specific mapping SDK the 
- associated weather map uses (e.g., `MKMapViewDelegate` for Apple's MapKit). To receive these messages specific to the
- selected mapping SDK, assign your delegate to the {@link AWFWeatherMap#mapViewDelegate mapViewDelegate} property on 
- your `AWFWeatherMap` instance.
+ associated weather map uses (e.g., `MKMapViewDelegate` for Apple's MapKit). 
  */
 @protocol AWFWeatherMapDelegate <NSObject>
 @optional
@@ -46,6 +45,22 @@ NS_ASSUME_NONNULL_BEGIN
 //-----------------------------------------------------------------------------
 // @name Responding to Overlay Changes
 //-----------------------------------------------------------------------------
+
+/**
+ Tells the delegate a map content source was added to the map.
+ 
+ @param weatherMap  The weather map that added the layer type.
+ @param source The map data source that was added to the map.
+ */
+- (void)weatherMap:(AWFWeatherMap *)weatherMap didAddSource:(AWFMapContentSource *)source;
+
+/**
+ Tells the delegate a map content source was removed from the map.
+ 
+ @param weatherMap  The weather map that removed the layer type.
+ @param source The map data source that was removed from the map.
+ */
+- (void)weatherMap:(AWFWeatherMap *)weatherMap didRemoveSource:(AWFMapContentSource *)source;
 
 /**
  Tells the delegate an layer type was added to the map.
@@ -113,6 +128,23 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)weatherMapDidStartLoadingAnimationData:(AWFWeatherMap *)weatherMap;
 
 /**
+ Tells the delegate the weather map failed to perform a data request associated with an animation.
+
+ @param weatherMap The weather map that requested the animation data
+ @param data The data parameters associated with the request
+ @param error The error that occurred
+ */
+- (void)weatherMap:(AWFWeatherMap *)weatherMap didFailToPerformAnimationRequestForData:(NSDictionary *)data error:(NSError *)error;
+
+/**
+ Tells the delegate the weather map failed to load the data associated with an animation.
+ 
+ @param weatherMap The weather map that requested the animation data
+ @param error The error that occurred
+ */
+- (void)weatherMap:(AWFWeatherMap *)weatherMap didFailLoadingAnimationData:(NSError *)error;
+
+/**
  Tells the delegate the weather map finished loading all data required for the animation.
  
  @param weatherMap The weather map that finished loading data.
@@ -133,7 +165,7 @@ NS_ASSUME_NONNULL_BEGIN
  @param totalLoaded The total number of data requests that have completed.
  @param total       The total number of data requests required for the animation.
  */
-- (void)weatherMap:(AWFWeatherMap *)weatherMap didUpdateAnimationDataLoadingProgress:(NSInteger)totalLoaded total:(NSInteger)total;
+- (void)weatherMap:(AWFWeatherMap *)weatherMap didUpdateAnimationDataLoadingProgress:(NSInteger)totalLoaded total:(NSInteger)total error:(nullable NSError *)error;
 
 //-----------------------------------------------------------------------------
 // @name Responding to Gestures

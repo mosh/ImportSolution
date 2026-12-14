@@ -15,10 +15,15 @@ NS_ASSUME_NONNULL_BEGIN
 @class AWFGeoPolygon;
 
 /**
- An `AWFAdvisory` object represents data returned by the [**advisories** endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/advisories/)
+ An `AWFAdvisory` object represents data returned by the [**alerts** endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/alerts/)
  of the Aeris Weather API.
  */
 @interface AWFAdvisory : AWFGeographicObject
+
+/**
+ Data source for the  alert.
+ */
+@property (nonatomic, copy, nullable) NSString *dataSource;
 
 /**
  Valid-time event code (VTEC) for the advisory.
@@ -46,6 +51,22 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy, nullable) NSString *bodyFull;
 
 /**
+ Color used for the alert which corresponds to the AMP Alert types/colors.
+ See https://www.aerisweather.com/support/docs/aeris-maps/reference/alert-types/
+ */
+@property (nonatomic, copy, nullable) UIColor *color;
+
+/**
+ Default category of the alert type. May be null for non common alerts.
+ */
+@property (nonatomic, copy, nullable) NSString *category;
+
+/**
+ A Boolean value that indicates whether this is an emergency-specific alert, such as a tornado emergency.
+ */
+@property (nonatomic, assign) BOOL isEmergency;
+
+/**
  GMT date when the advisory was issued.
  */
 @property (nonatomic, strong, nullable) NSDate *issued;
@@ -64,6 +85,36 @@ NS_ASSUME_NONNULL_BEGIN
  GMT date when the advisory was stored.
  */
 @property (nonatomic, strong, nullable) NSDate *added;
+
+/**
+ GMT date when the advisory was updated.
+ */
+@property (nonatomic, strong, nullable) NSDate *updated;
+
+/**
+ For US alerts, value will be a list of US counties in the XXC### format, where XX is the state abbreviation and ###
+ is the 3-digit county fips number. For non-US alerts, value will be `nil`.
+ */
+@property (nonatomic, strong) NSArray<NSString *> *includedCounties;
+
+/**
+ For US alerts, this value will be a list of US counties in the XX### format, where XX is the state two digit fips
+ number and ### is the 3-digit county fips number. For non-US alerts, value will be `nil`.
+ */
+@property (nonatomic, strong) NSArray<NSString *> *includedFipsCodes;
+
+/**
+ If a US alert will be a list of US public weather zones in the NOAA XXZ### format, where XX is the state
+ abbreviation and ### is the 3-digit public zone identifier. For Canadian alerts, this value will be a list of Canadian
+ location codes (CLCs).
+ */
+@property (nonatomic, strong) NSArray<NSString *> *includedWeatherZones;
+
+/**
+ For US-based alerts, this value is a list of US zip codes that are affected by the alert. Only US zip codes, where the
+ zip code centroid are within the alert, including any small polygon, will be returned.
+ */
+@property (nonatomic, strong) NSArray<NSNumber *> *includedZipCodes;
 
 /**
  A comma-delimited string of coordinates (longitude, latitude) defining the boundary for the advisory.

@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import <AerisWeatherKit/AerisWeatherKit.h>
+#import <AerisMapKit/AWFMapLayersMetadata.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -55,18 +56,28 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, readonly) AWFAmpTileSource *futureTextTileLayer;
 
 /**
- Returns whether higher-quality raster overlay imagery should be requested for retina devices. Note that enabling this will result in sightly longer response
+ Returns whether higher-quality raster overlay imagery should be requested for retina devices. Note that enabling this will result in slightly longer response
  times for raster tiles and animation data requests. The default is `YES`.
  */
 @property (nonatomic, assign) BOOL shouldUseRetinaImagery;
+
+/**
+ Returns whether higher-quality raster overlay imagery should be requested for retina devices for animations. Note that enabling this will result in slightly
+ longer response times for raster tiles and animation data requests. The default is `YES`.
+ */
 @property (nonatomic, assign) BOOL shouldUseRetinaImageryForAnimation;
+
+/**
+ Returns the AMP layer metadata for all supported layers.
+ */
+@property (nonatomic, strong, readonly) AWFMapLayersMetadata *layerMetadata;
 
 /**
  The object that acts as the delegate of the tile source provider.
  
  The delegate must adopt the `AWFAmpTileSourceProviderDelegate` protocol.
  */
-@property (nonatomic, unsafe_unretained, nullable) id<AWFAmpTileSourceProviderDelegate> delegate;
+@property (nonatomic, weak, nullable) id<AWFAmpTileSourceProviderDelegate> delegate;
 
 /**
  Initializes and returns a newly allocated provider with the specified weather map.

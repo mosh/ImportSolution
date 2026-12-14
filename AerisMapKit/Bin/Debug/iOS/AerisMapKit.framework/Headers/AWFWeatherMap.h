@@ -42,6 +42,10 @@ typedef NS_ENUM(NSUInteger, AWFWeatherMapType) {
 @protocol AWFWeatherMapDelegate;
 @protocol AWFWeatherMapDataSource;
 
+@protocol AWFWeatherMapView <NSObject>
+@property (nonatomic, weak) id delegate;
+@end
+
 /**
  An `AWFWeatherMap` object provides a complete interface for displaying weather-related overlays and data on a map view. You
  use this class to display and control weather information and map contents being displayed from your application.
@@ -72,23 +76,26 @@ typedef NS_ENUM(NSUInteger, AWFWeatherMapType) {
 /**
  The map view managed by this weather map instance.
  */
-@property (readonly, nonatomic, strong) UIView *mapView;
+@property (readonly, nonatomic, strong) UIView<AWFWeatherMapView> *mapView;
 
 /**
  An object that needs to receive all delegate messages from the specific mapping SDK being used.
  */
-@property (nullable, nonatomic, unsafe_unretained) id mapViewDelegate;
+@property (nullable, nonatomic, weak) id mapViewDelegate;
 
 /**
  Forecast model type to be used for all active future data layers (when supported).
  */
-@property (nonatomic, assign) AWFForecastModelType forecastModelType;
+@property (nonatomic) AWFForecastModelType forecastModelType;
 
 /**
  The view indicating when the map's timeline is in the future.
  */
 @property (nonatomic, strong) UIView *futureIndicatorView;
 
+/**
+ Map content sources currently active on the map.
+ */
 @property (nonatomic, readonly) NSArray<AWFMapContentSource *> *sources;
 
 /**
@@ -99,8 +106,11 @@ typedef NS_ENUM(NSUInteger, AWFWeatherMapType) {
 /**
  Returns an array of codes corresponding to the active layer types currently active on the map.
  */
-@property (readonly, nonatomic) NSArray<AWFMapLayer> *activeLayerTypeCodes;
+@property (readonly, nonatomic) NSArray<NSString *> *activeLayerTypeCodes;
 
+/**
+ Animation timeline responsible for managing the map's current time and animation playback.
+ */
 @property (nonatomic, strong, readonly) AWFAnimationTimeline *timeline;
 
 /**
@@ -124,14 +134,14 @@ typedef NS_ENUM(NSUInteger, AWFWeatherMapType) {
  A weather map sends messages to its delegate regarding the addition and removal of weather overlays, animation status changes, and forwards
  respective messages from the interval map view object.
  */
-@property (nullable, nonatomic, unsafe_unretained) id<AWFWeatherMapDelegate> delegate;
+@property (nullable, nonatomic, weak) id<AWFWeatherMapDelegate> delegate;
 
 /**
  The receiver's data source.
  
  A weather map requests data from its data source when displaying map elements, such as callouts and annotations.
  */
-@property (nullable, nonatomic, unsafe_unretained) id<AWFWeatherMapDataSource> dataSource;
+@property (nullable, nonatomic, weak) id<AWFWeatherMapDataSource> dataSource;
 
 /**
  Controls the number of times the map animation should repeat after its initial loop. Setting this value to `-1` will loop the animation endlessly 
@@ -318,6 +328,10 @@ typedef NS_ENUM(NSUInteger, AWFWeatherMapType) {
  */
 - (void)startAnimatingFromTime:(NSDate *)time;
 
+/// Starts loading data required by the animation, if any. Loading will be done in the background, meaning map content will not
+/// show the loading process nor start animating once all loading has been completed.
+- (void)loadAnimationIfNeeded;
+
 /**
  Stops animating active overlays.
  */
@@ -327,6 +341,11 @@ typedef NS_ENUM(NSUInteger, AWFWeatherMapType) {
  Pauses all overlay animations if animating.
  */
 - (void)pauseAnimation;
+
+/**
+ Resumes playback of the active animation when paused.
+ */
+- (void)resumeAnimation;
 
 /**
  Moves the map timeline to the specified date and updates overlays as needed.

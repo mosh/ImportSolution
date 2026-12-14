@@ -40,7 +40,7 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  override the methods to manage adding and removing overlays and annotations from the map.
  
  This object must remain the primary delegate of its internal map view regardless of map SDK since it manages all overlays. However,
- the same map delegates for the specific map SDK are also forwarded to the `mapViewDelegate` object when assigned.
+ the same map delegates for the specific map SDK are also proxied to other map view delegates as necessary.
  */
 @protocol AWFMapStrategy <NSObject>
 @required
@@ -108,12 +108,7 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  
  The delegate should implement the methods of the `AWFMapStrategyDelegate` protocol.
  */
-@property (nonatomic, unsafe_unretained, nullable) id<AWFMapStrategyDelegate> delegate;
-
-/**
- The delegate that receives the standard map view delegate messages called by the specific map SDK.
- */
-@property (nonatomic, unsafe_unretained, nullable) id mapViewDelegate;
+@property (nonatomic, weak, nullable) id<AWFMapStrategyDelegate> delegate;
 
 /**
  Initializes and returns a map strategy associated with the specified weather map instance.
@@ -195,7 +190,7 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
 /**
  Adds an annotation to the map.
  */
-- (void)addAnnotation:(id<AWFAnnotation>)annotation;
+- (void)addAnnotation:(id)annotation;
 
 /**
  Adds an array of annotations to the map.
@@ -203,12 +198,12 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  @param annotations The array of annotations to add. These objects should adopt the `AWFAnnotation` protocol and be a subclass instance of the
  annotation object expected by the specific map SDK being used.
  */
-- (void)addAnnotations:(NSArray<id<AWFAnnotation>> *)annotations;
+- (void)addAnnotations:(NSArray *)annotations;
 
 /**
  Removes an annotation from the map.
  */
-- (void)removeAnnotation:(id<AWFAnnotation>)annotation;
+- (void)removeAnnotation:(id)annotation;
 
 /**
  Removes an array of annotation from the map.
@@ -216,14 +211,14 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  @param annotations The array of annotations to remove. These objects should adopt the `AWFAnnotation` protocol and be a subclass instance of the
  annotation object expected by the specific map SDK being used.
  */
-- (void)removeAnnotations:(NSArray<id<AWFAnnotation>> *)annotations;
+- (void)removeAnnotations:(NSArray *)annotations;
 
 /**
  Selects the specified `annotation`.
  
  @param annotation The annotation to select
  */
-- (void)selectAnnotation:(id<AWFAnnotation>)annotation;
+- (void)selectAnnotation:(id)annotation;
 
 /**
  Selects the specified `annotation`.
@@ -231,14 +226,14 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  @param annotation The annotation to select
  @param animated Whether the selection should be animated.
  */
-- (void)selectAnnotation:(id<AWFAnnotation>)annotation animated:(BOOL)animated;
+- (void)selectAnnotation:(id)annotation animated:(BOOL)animated;
 
 /**
  Deselects the specified `annotation`.
 
  @param annotation The annotation to deselect.
  */
-- (void)deselectAnnotation:(id<AWFAnnotation>)annotation;
+- (void)deselectAnnotation:(id)annotation;
 
 /**
  Deselects the specified `annotations`
@@ -246,7 +241,7 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  @param annotation The annotation to deselect.
  @param animated Whether the deselection should be animated.
  */
-- (void)deselectAnnotation:(id<AWFAnnotation>)annotation animated:(BOOL)animated;
+- (void)deselectAnnotation:(id)annotation animated:(BOOL)animated;
 
 /**
  Deselects any currently selected annotation, if any.
@@ -323,6 +318,22 @@ typedef NS_ENUM(NSUInteger, AWFMapStrategyType){
  @param view       The view in which the tap gesture occurred.
  */
 - (void)forwardTouchAtPoint:(CGPoint)touchPoint inView:(UIView *)view;
+
+/**
+ Returns the default annotation view for the specified annotation as configured and styled by the SDK.
+
+ @param annotation Annotation to return the default view for
+ */
+- (id)defaultAnnotationViewForAnnotation:(id)annotation;
+
+/**
+ Returns the default overlay renderer or layer for the specified overlay as configured and styled by the SDK. Note that
+ not all mapping strategies support this method depending on how overlays are created and rendered by the third-party
+ mapping library.
+
+ @param overlay Overlay to return the renderer or layer for
+ */
+- (id)defaultRendererForOverlay:(id)overlay;
 
 @end
 

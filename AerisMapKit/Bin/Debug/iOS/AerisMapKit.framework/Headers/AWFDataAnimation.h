@@ -72,12 +72,12 @@ NS_ASSUME_NONNULL_BEGIN
 @interface AWFDataAnimation : AWFAnimation
 
 @property (nonatomic, assign) AWFDataRepresentableType representableType;
-@property (nonatomic, unsafe_unretained, nullable) id<AWFDataAnimationDataSource> dataSource;
+@property (nonatomic, weak, nullable) id<AWFDataAnimationDataSource> dataSource;
 
 /**
  The object that acts as the data source of the receiving animation.
  */
-@property (nonatomic, unsafe_unretained, nullable) id<AWFDataAnimationDelegate> delegate;
+@property (nonatomic, weak, nullable) id<AWFDataAnimationDelegate> delegate;
 
 @end
 

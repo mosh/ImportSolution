@@ -81,6 +81,8 @@ typedef void (^AWFWeatherEndpointCompletionBlock)(AWFWeatherEndpointResult * _Nu
 - (instancetype)initWithClient:(AWFWeatherApiClient *)client;
 - (instancetype)initWithPath:(NSString *)path objectClass:(Class)objectClass NS_UNAVAILABLE;
 
+- (void)getForId:(NSString *)identifier options:(nullable AWFWeatherRequestOptions *)options completion:(AWFWeatherEndpointCompletionBlock)completionBlock;
+
 /**
  Requests objects for the specific place. The place must be a valid `AWFPlace` instance.
  
@@ -149,7 +151,7 @@ typedef void (^AWFWeatherEndpointCompletionBlock)(AWFWeatherEndpointResult * _Nu
 - (void)getFromDate:(nullable NSDate *)fromDate toDate:(nullable NSDate *)toDate options:(nullable AWFWeatherRequestOptions *)options completion:(AWFWeatherEndpointCompletionBlock)completionBlock NS_SWIFT_NAME(get(from:to:options:completion:));
 
 /**
- Requests objects for the specific place. The place must be a valid `AWFPlace` instance.
+ Requests objects for the provided from and to string values.
  
  @param fromString		The starting date to request data for as a relative string, e.g. `-2days`, otherwise the endpoint's default will be used
  @param toString		The ending date to request data for as a relative string, e.g. `+5days`, otherwise the endpoint's default will be used

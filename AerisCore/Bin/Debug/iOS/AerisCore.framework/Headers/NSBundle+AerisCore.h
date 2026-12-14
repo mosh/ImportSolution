@@ -12,6 +12,7 @@
 
 - (NSString *)awf_appVersion;
 - (NSString *)awf_appBuild;
+- (NSString *)awf_appIdentifier;
 
 + (NSBundle *)aerisBundle;
 + (NSBundle *)aerisStringsBundle;

@@ -168,7 +168,7 @@ typedef NSDictionary<NSString *, id> *AWFObservationWeatherCodedItem;
 @property (nonatomic, assign) CGFloat windSpeedKMH;
 
 /**
- Observed cardianal wind direction.
+ Observed cardinal wind direction.
  */
 @property (nonatomic, copy, nullable) NSString *windDirection;
 
@@ -297,6 +297,25 @@ typedef NSDictionary<NSString *, id> *AWFObservationWeatherCodedItem;
  Whether or not the observation occurred during daylight hours based on sunrise and sunset times.
  */
 @property (nonatomic, assign) BOOL isDay;
+
+/**
+ The trust factor of the observation from `0` to `100`, where `0` is the lowest level of trust and `100` being the highest.
+ 
+ This value combines both the individual observation QC value and the overall confidence in the station and is equivalent
+ to the QC code * station confidence.
+ */
+@property (nonatomic, assign) NSInteger trustFactor;
+
+/**
+ Quality Control Code is the numerical version of QC (quality control):
+ 
+ - 0: Failed QC
+ - 1: Caution (some observation attributes may be invalid)
+ - 3: Probation. A station will be on probation if it's new, has changed location, or is having significant data issues.
+ - 7: Questioned. While the observation passes QC, some elements may be out of characteristic for the station.
+ - 10: OK, passed QC
+ */
+@property (nonatomic, assign) NSInteger QCCode;
 
 @end
 

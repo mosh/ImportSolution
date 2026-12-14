@@ -13,6 +13,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class AWFObservationSummaryPeriod;
 @class AWFRangeSummary;
+@class AWFPrecipRangeSummary;
+@class AWFWindRangeSummary;
 
 /**
  An `AWFObservationSummary` object represents data returned by the [**observations/summary** endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/observations-summary/)
@@ -50,14 +52,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, nullable) NSTimeZone *timeZone;
 
 /**
- Starting date and time for the period.
+ Date range for the period.
  */
-@property (nonatomic, strong, nullable) NSDate *rangeStartDate;
-
-/**
- Ending date and time for the period.
- */
-@property (nonatomic, strong, nullable) NSDate *rangeEndDate;
+@property (nonatomic, strong) AWFRangeSummary *range;
 
 //-----------------------------------------------------------------------------
 // @name Weather & Clouds
@@ -137,19 +134,24 @@ NS_ASSUME_NONNULL_BEGIN
 //-----------------------------------------------------------------------------
 
 /**
- Total precipitation observed for the period in inches.
+ Total precipitation range observed for the period in inches.
  */
-@property (nonatomic, assign) CGFloat precipIN;
+@property (nonatomic, strong) AWFPrecipRangeSummary *precipIN;
 
 /**
- Total precipitation observed for the period in millimeters.
+ Total precipitation range observed for the period in millimeters.
  */
-@property (nonatomic, assign) CGFloat precipMM;
+@property (nonatomic, strong) AWFPrecipRangeSummary *precipMM;
 
 /**
- Total number of preciptiation records for the period.
+ True if at least one observation reported a trace of precipitation.
  */
-@property (nonatomic, assign) NSInteger precipCount;
+@property (nonatomic, assign) BOOL hasPrecipTrace;
+
+/**
+ Total number of observations that reported a trace of precipitation.
+ */
+@property (nonatomic, assign) CGFloat precipTraceCount;
 
 //-----------------------------------------------------------------------------
 // @name Winds
@@ -158,46 +160,66 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  Wind speed range for the period in knots.
  */
-@property (nonatomic, strong) AWFRangeSummary *windSpeedKTS;
+@property (nonatomic, strong) AWFWindRangeSummary *windSpeedKTS;
 
 /**
  Wind speed range for the period in miles per hour.
  */
-@property (nonatomic, strong) AWFRangeSummary *windSpeedMPH;
+@property (nonatomic, strong) AWFWindRangeSummary *windSpeedMPH;
 
 /**
  Wind speed range for the period in kilometers per hour.
  */
-@property (nonatomic, strong) AWFRangeSummary *windSpeedKMH;
+@property (nonatomic, strong) AWFWindRangeSummary *windSpeedKMH;
 
 /**
- Maximum wind gust observed during the period in knots.
+ Maximum wind gust range observed during the period in knots.
  */
-@property (nonatomic, assign) CGFloat windGustKTS;
+@property (nonatomic, assign) AWFWindRangeSummary *windGustKTS;
 
 /**
- Maximum wind gust observed during the period in miles per hour.
+ Maximum wind gust range observed during the period in miles per hour.
  */
-@property (nonatomic, assign) CGFloat windGustMPH;
+@property (nonatomic, assign) AWFWindRangeSummary *windGustMPH;
 
 /**
- Maximum wind gust observed during the period in kilometers per hour.
+ Maximum wind gust range observed during the period in kilometers per hour.
  */
-@property (nonatomic, assign) CGFloat windGustKMH;
+@property (nonatomic, assign) AWFWindRangeSummary *windGustKMH;
 
 //-----------------------------------------------------------------------------
 // @name Barometric Pressure
 //-----------------------------------------------------------------------------
 
 /**
- Barometric pressure range for the period in millibars.
+ Mean sea level pressure (MSLP) range for the period in millibars.
  */
 @property (nonatomic, strong) AWFRangeSummary *pressureMB;
 
 /**
- Barometric pressure range for the period in inches of mercury.
+ Mean sea level pressure (MSLP) range for the period in inches of mercury.
  */
 @property (nonatomic, strong) AWFRangeSummary *pressureIN;
+
+/**
+ Station pressure range for the period in millibars.
+ */
+@property (nonatomic, strong) AWFRangeSummary *stationPressureMB;
+
+/**
+ Station pressure range for the period in inches of mercury.
+ */
+@property (nonatomic, strong) AWFRangeSummary *stationPressureIN;
+
+/**
+ Altimeter pressure range for the period in millibars.
+ */
+@property (nonatomic, strong) AWFRangeSummary *altimeterMB;
+
+/**
+ Altimeter pressurerange for the period in inches of mercury.
+ */
+@property (nonatomic, strong) AWFRangeSummary *altimeterIN;
 
 //-----------------------------------------------------------------------------
 // @name Visibility
@@ -220,7 +242,9 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  Solar radiation range for the period in watts per square meter (not provided by all stations).
  */
-@property (nonatomic, strong) AWFRangeSummary *solarRadiationKM2;
+@property (nonatomic, strong) AWFRangeSummary *solarRadiationWM2;
+
+@property (nonatomic, strong) AWFRangeSummary *trustFactor;
 
 @end
 

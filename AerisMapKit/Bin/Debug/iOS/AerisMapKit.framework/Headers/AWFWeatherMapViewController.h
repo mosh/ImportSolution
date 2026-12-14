@@ -28,7 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  The configuration for the weather map.
  */
-@property (nonatomic, strong, nullable) AWFWeatherMapConfig *config;
+@property (nonatomic, strong) AWFWeatherMapConfig *config;
 
 /**
  The weather map that is displayed.
@@ -54,6 +54,22 @@ NS_ASSUME_NONNULL_BEGIN
  Whether or not the weather map should auto-refresh its active data layers at regular intervals. The default is `YES`.
  */
 @property (nonatomic, assign, getter=isAutorefreshEnabled) BOOL autorefreshEnabled;
+
+/// Options view controller associated with the map.
+@property (nonatomic, strong, readonly) AWFMapOptionsViewController *optionsController;
+
+/**
+ Presents the map options view controller as a modal view.
+ */
+- (void)showOptions;
+
+/**
+ Controls the visibility of the legend view.
+
+ @param show `YES` if the legend view should be shown, otherwise `NO`.
+ @param animated A Boolean value indicating whether the update should be animated.
+ */
+- (void)showLegendView:(BOOL)show animated:(BOOL)animated;
 
 @end
 

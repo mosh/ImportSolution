@@ -12,20 +12,23 @@
 NS_ASSUME_NONNULL_BEGIN
 
 //-----------------------------------------------------------------------------
-// @name Radar & Satellite
+// @name Radar/sat
 //-----------------------------------------------------------------------------
 
 /**
- Current and past preciptiation-type radar.
- 
- Use `AWFMapLayerFutureRadar` for the future/forecast layer associated with this type.
+ Current and past preciptiation-type radar. Use `AWFMapLayerFutureRadar` for the future/forecast layer associated with this type.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerRadar;
 
 /**
- Black and white visible satellite. This layer uses a non-transparent black background.
+ Satellite-derived global radar
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteVisible;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerRadarDerived;
+
+/**
+ Black and white infrared satellite. Use `AWFMapLayerFutureSatellite` for the future/forecast layer associated with this type.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatellite;
 
 /**
  Geocolor satellite.
@@ -33,11 +36,9 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteVisible;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteGeocolor;
 
 /**
- Black and white infrared satellite.
- 
- Use `AWFMapLayerFutureSatellite` for the future/forecast layer associated with this type.
+ Color-enhanced infrared satellite.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatellite;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteInfraredColor;
 
 /**
  Color-enhanced infrared satellite for the Continental US region.
@@ -45,38 +46,49 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatellite;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteInfraredColorUS;
 
 /**
- Color-enhanced infrared satellite.
+ Black and white visible satellite. This layer uses a non-transparent black background.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteInfraredColor;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteVisible;
 
 /**
  Color-enhanced water vapor satellite.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteWaterVapor;
 
-/**
- Black and white visible satellite.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSatelliteVisibleTransparent;
 
 //-----------------------------------------------------------------------------
 // @name Forecasts
 //-----------------------------------------------------------------------------
 
 /**
- Forecast simulated radar.
+ Forecast surface dew points.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRadar;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureDewPoints;
 
 /**
- Forecast simulated satellite and cloud cover.
+ Forecast feels like temperature.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSatellite;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureFeelsLike;
 
 /**
- Forecast surface temperatures.
+ Forecast surface heat index.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureTemperatures;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureHeatIndex;
+
+/**
+ Forecast surface humidity.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureHumidity;
+
+/**
+ Forecast ice accumulation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureIce;
+
+/**
+ Forecast jet stream.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureJetStream;
 
 /**
  Forecast precipitation.
@@ -94,49 +106,59 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFuturePrecip1Hour;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFuturePrecip6Hour;
 
 /**
- Forecast surface dew points.
+ Forecast simulated radar.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureDewPoints;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRadar;
 
 /**
- Forecast surface humidity.
+ Forecast road conditions based on expected precipitation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureHumidity;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditions;
 
 /**
- Forecast surface wind speeds.
+ Forecast road condition index based on expected precipitation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureWindSpeeds;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditionsIndex;
 
 /**
- Forecast jet stream.
+ Forecast midterm road condition index based on expected precipitation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureJetStream;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditionsIndexMidterm;
 
 /**
- Forecast surface wind gusts.
+ Forecast midterm road conditions based on expected precipitation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureWindGusts;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditionsMidterm;
 
 /**
- Forecast feels like temperature.
+ Forecast simulated satellite and cloud cover.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureFeelsLike;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSatellite;
 
 /**
- Forecast surface heat index.
+ Forecast snowfall accumulation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureHeatIndex;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnow;
 
 /**
- Forecast surface wind chill.
+ Forecast snowfall accumulation using the 10:1 method.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureWindChill;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnow10To1;
 
 /**
- Forecast snow accumulation.
+ Forecast snowfall at 1-hour intervals.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnowAccumulation;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnow1Hour;
+
+/**
+ Forecast snowfall at 1-hour intervals using the 10:1 method.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnow1Hour10To1;
+
+/**
+ Forecast snowfall at 1-hour intervals using the Kuchera method.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnow1HourKuchera;
 
 /**
  Forecast ground snow depth.
@@ -144,9 +166,39 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnowAccumulation;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnowDepth;
 
 /**
- Forecast ice accumulation.
+ Forecast snowfall accumulation using the Kuchera method.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureIceAccumulation;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSnowKuchera;
+
+/**
+ Forecast frontal and high/low pressure positions.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfaceAnalysis;
+
+/**
+ Forecast frontal positions.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfaceAnalysisFronts;
+
+/**
+ Forecast high/low pressure positions.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfaceAnalysisPressure;
+
+/**
+ Mean sea level surface pressure.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfacePressure;
+
+/**
+ Mean sea level surface pressure as isobars.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfacePressureIsobars;
+
+/**
+ Forecast surface temperatures.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureTemperatures;
 
 /**
  Forecast surface high temperatures.
@@ -164,68 +216,29 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureTemperaturesMin;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureVisibility;
 
 /**
- Mean sea level surface pressure.
+ Forecast surface wind chill.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfacePressure;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureWindChill;
 
 /**
- Mean sea level surface pressure as isobars.
+ Forecast surface wind gusts.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureSurfacePressureIsobars;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureWindGusts;
 
 /**
- Forecast road conditions based on expected precipitation.
+ Forecast surface wind speeds.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditions;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureWindSpeeds;
 
-/**
- Forecast midterm road conditions based on expected precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditionsMidterm;
-
-/**
- Forecast road condition index based on expected precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditionsIndex;
-
-/**
- Forecast midterm road condition index based on expected precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFutureRoadConditionsIndexMidterm;
 
 //-----------------------------------------------------------------------------
 // @name Tropical
 //-----------------------------------------------------------------------------
 
 /**
- Active tropical cyclone names
+ Coastal areas under cyclone watches or warnings
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesNames;
-
-/**
- Active tropical cyclone positions
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesPositions;
-
-/**
- Active tropical cyclone positions as icons
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesPositionIcons;
-
-/**
- Active tropical cyclone tracks as polylines
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesTrackLines;
-
-/**
- Active tropical cyclone tracks as points
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesTrackPoints;
-
-/**
- Active tropical cyclone tracks as icons
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesTrackPointIcons;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesBreakPoints;
 
 /**
  Forecast error cone for the forecast track of an active tropical cyclone
@@ -238,43 +251,84 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesForecastErrorCone
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesForecastLines;
 
 /**
- Forecast track of a tropical cyclone as points
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesForecastPoints;
-
-/**
  Forecast track of a tropical cyclone as icons
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesForecastPointIcons;
 
 /**
- Coastal areas under cyclone watches or warnings
+ Forecast track of a tropical cyclone as points
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesBreakPoints;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesForecastPoints;
+
+/**
+ Active tropical invests, which are tropical disturbances under investigation for potential development.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesInvests;
+
+/**
+ Active tropical invest names
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesInvestsNames;
+
+/**
+ Active tropical invest positions as icons
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesInvestsPositionIcons;
+
+/**
+ Active tropical invest positions as points
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesInvestsPositions;
+
+/**
+ Active tropical cyclone names
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesNames;
+
+/**
+ Active tropical cyclone positions as icons
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesPositionIcons;
+
+/**
+ Active tropical cyclone positions
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesPositions;
+
+/**
+ Active tropical cyclone tracks as polylines
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesTrackLines;
+
+/**
+ Active tropical cyclone tracks as icons
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesTrackPointIcons;
+
+/**
+ Active tropical cyclone tracks as points
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTropicalCyclonesTrackPoints;
+
 
 //-----------------------------------------------------------------------------
-// @name Severe Weather
+// @name Severe
 //-----------------------------------------------------------------------------
 
 /**
- Cloud-to-ground lightning strikes in the last 5 minutes.
+ 
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes5Minute;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerAdvisories;
 
 /**
- Cloud-to-ground lightning strikes in the last 15 minutes.
+ Active wildfires as icons.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes15Minute;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFiresObsIcons;
 
 /**
- Cloud-to-ground lightning strikes in the last 5 minutes.
+ Active wildfires as points.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes5MinuteIcons;
-
-/**
- Cloud-to-ground lightning strikes in the last 15 minutes.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes15MinuteIcons;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFiresObsPoints;
 
 /**
  Lightning strike density measured as the number of lightning strikes per square meter per second.
@@ -282,18 +336,29 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes15MinuteIcons;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikeDensity;
 
 /**
- Active weather alerts and advisories.
+ Cloud-to-ground lightning strikes in the last 15 minutes.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerAdvisories;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes15Minute;
+
+/**
+ Cloud-to-ground lightning strikes in the last 15 minutes.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes15MinuteIcons;
+
+/**
+ Cloud-to-ground lightning strikes in the last 5 minutes.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes5Minute;
+
+/**
+ Cloud-to-ground lightning strikes in the last 5 minutes.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerLightningStrikes5MinuteIcons;
+
 
 //-----------------------------------------------------------------------------
 // @name Observations
 //-----------------------------------------------------------------------------
-
-/**
- Observed surface temperatures.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTemperatures;
 
 /**
  Observed surface dew points.
@@ -301,29 +366,9 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTemperatures;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerDewPoints;
 
 /**
- Observed surface humidity.
+ Surface feels like temperature. This value is either the actual temperature, wind chill or heat index value depending on conditions.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerHumidity;
-
-/**
- Observed surface wind speeds.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindSpeeds;
-
-/**
- Observed surface wind direction.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindDirection;
-
-/**
- Observed surface wind gusts.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindGusts;
-
-/**
- Surface wind chill. This value is only shown when surface temperatures are below 50 degrees Fahrenheit.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindChill;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFeelsLike;
 
 /**
  Surface heat index. This value is only shown when surface temperatures are at or above 80 degrees Fahrenheit.
@@ -331,14 +376,24 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindChill;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerHeatIndex;
 
 /**
- Surface feels like temperature. This value is either the actual temperature, wind chill or heat index value depending on conditions.
+ Observed surface humidity.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFeelsLike;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerHumidity;
 
 /**
- 1-hour observed precipitation.
+ Observed precipitation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip1Hour;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip;
+
+/**
+ 14-day observed precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip14Day;
+
+/**
+ 180-day observed precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip180Day;
 
 /**
  1-day observed precipitation.
@@ -346,14 +401,9 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip1Hour;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip1Day;
 
 /**
- 7-day observed precipitation.
+ 1-hour observed precipitation.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip7Day;
-
-/**
- 14-day observed precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip14Day;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip1Hour;
 
 /**
  30-day observed precipitation.
@@ -366,104 +416,34 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip30Day;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip60Day;
 
 /**
+ 7-day observed precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip7Day;
+
+/**
  90-day observed precipitation.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip90Day;
 
 /**
- 180-day observed precipitation.
+ Precipitation departure from normal.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip180Day;
-
-/**
- Observed precipitation for the current month to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipMTD;
-
-/**
- Observed precipitation for the current year to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipYTD;
-
-/**
- Observed precipitation for the current water year to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipWYTD;
-
-/**
- Observed precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecip;
-
-/**
- 1-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals1Day;
-
-/**
- 7-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals7Day;
-
-/**
- 14-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals14Day;
-
-/**
- 30-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals30Day;
-
-/**
- 60-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals60Day;
-
-/**
- 90-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals90Day;
-
-/**
- 180-day normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals180Day;
-
-/**
- Normal precipitation for the current month to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormalsMTD;
-
-/**
- Normal precipitation for the current year to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormalsYTD;
-
-/**
- Normal precipitation for the current water year to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormalsWYTD;
-
-/**
- Normal precipitation.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals;
-
-/**
- 1-day precipitation departure from normal.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart1Day;
-
-/**
- 7-day precipitation departure from normal.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart7Day;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart;
 
 /**
  14-day precipitation departure from normal.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart14Day;
+
+/**
+ 180-day precipitation departure from normal.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart180Day;
+
+/**
+ 1-day precipitation departure from normal.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart1Day;
 
 /**
  30-day precipitation departure from normal.
@@ -476,14 +456,14 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart30Day;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart60Day;
 
 /**
+ 7-day precipitation departure from normal.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart7Day;
+
+/**
  90-day precipitation departure from normal.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart90Day;
-
-/**
- 180-day precipitation departure from normal.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart180Day;
 
 /**
  Precipitation departure from normal for the current month to date.
@@ -491,34 +471,24 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart180Day;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartMTD;
 
 /**
- Precipitation departure from normal for the current year to date.
+ Precipitation departure from normal as a percentage.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartYTD;
-
-/**
- Precipitation departure from normal for the current water year to date.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartWYTD;
-
-/**
- Precipitation departure from normal.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepart;
-
-/**
- 1-day precipitation departure from normal as a percentage.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent1Day;
-
-/**
- 7-day precipitation departure from normal as a percentage.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent7Day;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent;
 
 /**
  14-day precipitation departure from normal as a percentage.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent14Day;
+
+/**
+ 180-day precipitation departure from normal as a percentage.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent180Day;
+
+/**
+ 1-day precipitation departure from normal as a percentage.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent1Day;
 
 /**
  30-day precipitation departure from normal as a percentage.
@@ -531,14 +501,14 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent30Day;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent60Day;
 
 /**
+ 7-day precipitation departure from normal as a percentage.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent7Day;
+
+/**
  90-day precipitation departure from normal as a percentage.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent90Day;
-
-/**
- 180-day precipitation departure from normal as a percentage.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent180Day;
 
 /**
  Precipitation departure from normal for the current month to date as a percentage.
@@ -546,24 +516,94 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent180Day;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercentMTD;
 
 /**
- Precipitation departure from normal for the current year to date as a percentage.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercentYTD;
-
-/**
  Precipitation departure from normal for the current water year to date as a percentage.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercentWYTD;
 
 /**
- Precipitation departure from normal as a percentage.
+ Precipitation departure from normal for the current year to date as a percentage.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercent;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartPercentYTD;
 
 /**
- 
+ Precipitation departure from normal for the current water year to date.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerCloudCover;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartWYTD;
+
+/**
+ Precipitation departure from normal for the current year to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipDepartYTD;
+
+/**
+ Observed precipitation for the current month to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipMTD;
+
+/**
+ Normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals;
+
+/**
+ 14-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals14Day;
+
+/**
+ 180-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals180Day;
+
+/**
+ 1-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals1Day;
+
+/**
+ 30-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals30Day;
+
+/**
+ 60-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals60Day;
+
+/**
+ 7-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals7Day;
+
+/**
+ 90-day normal precipitation.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormals90Day;
+
+/**
+ Normal precipitation for the current month to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormalsMTD;
+
+/**
+ Normal precipitation for the current water year to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormalsWYTD;
+
+/**
+ Normal precipitation for the current year to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipNormalsYTD;
+
+/**
+ Observed precipitation for the current water year to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipWYTD;
+
+/**
+ Observed precipitation for the current year to date.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipYTD;
 
 /**
  Estimated ground snow depth.
@@ -576,9 +616,50 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSnowDepth;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSnowDepthGlobal;
 
 /**
+ Observed surface frontal and high/low pressure positions.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSurfaceAnalysis;
+
+/**
+ Observed surface frontal positions.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSurfaceAnalysisFronts;
+
+/**
+ Observed surface high/low pressure positions.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSurfaceAnalysisPressure;
+
+/**
+ Observed surface temperatures.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTemperatures;
+
+/**
  Surface visibility.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerVisibility;
+
+/**
+ Surface wind chill. This value is only shown when surface temperatures are below 50 degrees Fahrenheit.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindChill;
+
+/**
+ Observed surface wind direction.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindDirection;
+
+/**
+ Observed surface wind gusts.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindGusts;
+
+/**
+ Observed surface wind speeds.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerWindSpeeds;
+
 
 //-----------------------------------------------------------------------------
 // @name Outlooks
@@ -590,41 +671,28 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerVisibility;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerFiresDryLightningOutlook;
 
 /**
- CPC 6-10 day outlook for above/below normal temperatures.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTempOutlook6To10Day;
-
-/**
  CPC 6-10 day outlook for above/below normal precipitation.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipOutlook6To10Day;
-
-/**
- CPC 8-14 day outlook for above/below normal temperatures.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTempOutlook8To14Day;
 
 /**
  CPC 8-14 day outlook for above/below normal precipitation.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerPrecipOutlook8To14Day;
 
-//-----------------------------------------------------------------------------
-// @name Ocean Data
-//-----------------------------------------------------------------------------
+/**
+ CPC 6-10 day outlook for above/below normal temperatures.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTempOutlook6To10Day;
 
 /**
- Sea chlorophyll concentrations.
+ CPC 8-14 day outlook for above/below normal temperatures.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerChlorophyll;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerTempOutlook8To14Day;
 
-/**
- Sea surface temperatures.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSeaSurfaceTemps;
 
 //-----------------------------------------------------------------------------
-// @name Road Conditions
+// @name Roads
 //-----------------------------------------------------------------------------
 
 /**
@@ -632,14 +700,15 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSeaSurfaceTemps;
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerRoadConditions;
 
-//-----------------------------------------------------------------------------
-// @name Base Map
-//-----------------------------------------------------------------------------
-
 /**
- Flat base map. Available in light and dark themes.
+ Index used to determine state of roads: wet, snowy, or icy.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerBaseFlat;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerRoadConditionsIndex;
+
+
+//-----------------------------------------------------------------------------
+// @name Base
+//-----------------------------------------------------------------------------
 
 /**
  Base map using NASA Blue Marble surface imagery.
@@ -647,9 +716,15 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerBaseFlat;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerBaseBlueMarble;
 
 /**
+ Flat base map. Available in light and dark themes.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerBaseFlat;
+
+/**
  Shaded terrain base map.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerBaseTerrain;
+
 
 //-----------------------------------------------------------------------------
 // @name Overlays
@@ -666,16 +741,6 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayAdmin;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayAdminCities;
 
 /**
- Overlay consisting of state/province outlines only.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayStatesOutlines;
-
-/**
- Overlay consisting of state/province outlines and text labels.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayStates;
-
-/**
  Overlay consisting of county/parish outlines within the US.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayCounties;
@@ -686,53 +751,29 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayCounties;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayInterstates;
 
 /**
+ Overlay consisting of rivers.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayRivers;
+
+/**
  Overlay consisting of primary and secondary roads.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayRoads;
 
 /**
- Overlay consisting of rivers.
+ Overlay consisting of state/province outlines and text labels.
  */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayRivers;
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayStates;
+
+/**
+ Overlay consisting of state/province outlines only.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerOverlayStatesOutlines;
+
 
 //-----------------------------------------------------------------------------
-// @name Layer Masks
+// @name Masks
 //-----------------------------------------------------------------------------
-
-/**
- Mask using the flat base map theme that renders bodies of water transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandFlat;
-
-/**
- Mask using the Blue Marble base map theme that renders bodies of water transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandBlueMarble;
-
-/**
- Mask using the shaded terrain base map theme that renders bodies of water transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandTerrain;
-
-/**
- Mask using the flat base map theme that renders land transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskWaterFlat;
-
-/**
- Mask using the Bathymetry ocean theme that renders land transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskWaterDepth;
-
-/**
- Mask using the flat base map theme that renders everything other than the US transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandUSFlat;
-
-/**
- Mask using the flat base map theme that only renders the US transparent.
- */
-FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskClipUSFlat;
 
 /**
  Mask using the Blue Marble map theme that only renders the US transparent.
@@ -740,9 +781,54 @@ FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskClipUSFlat;
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskClipUSBlueMarble;
 
 /**
+ Mask using the flat base map theme that only renders the US transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskClipUSFlat;
+
+/**
  Mask using the shaded terrain map theme that only renders the US transparent.
  */
 FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskClipUSTerrain;
+
+/**
+ Mask using the Blue Marble base map theme that renders bodies of water transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandBlueMarble;
+
+/**
+ Mask using the flat base map theme that renders bodies of water transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandFlat;
+
+/**
+ Mask using the shaded terrain base map theme that renders bodies of water transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandTerrain;
+
+/**
+ Mask using the flat base map theme that renders everything other than the US transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskLandUSFlat;
+
+/**
+ Mask using the Bathymetry ocean theme that renders land transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskWaterDepth;
+
+/**
+ Mask using the flat base map theme that renders land transparent.
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerMaskWaterFlat;
+
+
+//-----------------------------------------------------------------------------
+// @name Ocean
+//-----------------------------------------------------------------------------
+
+/**
+ 
+ */
+FOUNDATION_EXPORT AWFMapLayer const AWFMapLayerSeaSurfaceTemps;	
 
 //-----------------------------------------------------------------------------
 // @name AMP Point/Shape Layers

@@ -34,4 +34,6 @@
  */
 @property (nonatomic, readonly) BOOL isLoading;
 
+@property (nonatomic, assign, getter=isMetric) BOOL metric;
+
 @end

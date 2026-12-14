@@ -12,7 +12,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol AWFGraphViewDelegate;
-@class AWFGraphSeries, AWFGraphAxis, AWFGraphCalloutView;
+@class AWFGraphSeries, AWFGraphAxis, AWFGraphCalloutView, AWFGraphLoadingView;
 
 @interface AWFGraphView : UIView
 
@@ -52,9 +52,24 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) UIEdgeInsets seriesInnerEdgeInsets;
 
 /**
+*  The view containing the series items for the graph.
+*/
+@property (nonatomic, readonly) UIView *seriesContainerView;
+
+/**
  *  The callout view used to display point values on graph gesture events.
  */
 @property (nonatomic, readonly) AWFGraphCalloutView *calloutView;
+
+/**
+*  The callout position indicator when the callout is currently visible on the graph view.
+*/
+@property (nonatomic, readonly) CALayer *calloutPositionLine;
+
+/**
+*  The data loading indicator for the graph view.
+*/
+@property (nonatomic, readonly) AWFGraphLoadingView *loadingView;
 
 /**
  *  The view in which the graph's callout view should be constrained to for positioning. The default value is `[UIApplication sharedApplication].keyWindow`.
@@ -77,7 +92,7 @@ NS_ASSUME_NONNULL_BEGIN
  *
  *  A graph view sends messages to its delegate regarding the status of data requests from its series and when data elements on the graph are selected.
  */
-@property (nonatomic, unsafe_unretained, nullable) id<AWFGraphViewDelegate> delegate;
+@property (nonatomic, weak, nullable) id<AWFGraphViewDelegate> delegate;
 
 /**
  *  Reloads data from the object loaders associated with each series item, if any, and redraws the graph with the current series data.

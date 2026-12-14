@@ -31,6 +31,7 @@ NS_ASSUME_NONNULL_BEGIN
  @param propertyName The model object's property name of which to return the mapped property key
  */
 + (nullable NSString *)remotePropertyNameMappedToPropertyName:(NSString *)propertyName;
++ (NSDictionary *)propertyMappings;
 
 @end
 

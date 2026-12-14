@@ -8,6 +8,8 @@
 
 #import <AerisWeatherKit/AWFGeographicObject.h>
 
+@class AWFFirePerimeter;
+
 /**
  An `AWFFire` object represents data returned by the [**fires** endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/fires/)
  of the Aeris Weather API.
@@ -47,6 +49,21 @@
 @property (nonatomic, copy, nullable) NSString *location;
 
 /**
+ Cause of the fire, if provided.
+ */
+@property (nonatomic, copy, nullable) NSString *cause;
+
+/**
+ Fuels involved in the fire, if provided.
+ */
+@property (nonatomic, copy, nullable) NSString *fuels;
+
+/**
+ Information about the terrain involved in the fire, if provided.
+ */
+@property (nonatomic, copy, nullable) NSString *terrain;
+
+/**
  GMT date when the fire started.
  
  This property is usually only provided for critical/large fires (type=`L`), but not always.
@@ -79,6 +96,16 @@
  This property is usually only provided for critical/large fires (type="L"), but not always.
  */
 @property (nonatomic, assign) CGFloat percentContained;
+
+/**
+ GMT date when fire containment is expected.
+ */
+@property (nonatomic, strong, nullable) NSDate *expectedContained;
+
+/**
+ Fire perimeter information.
+ */
+@property (nonatomic, strong, nullable) AWFFirePerimeter *perimeter;
 
 //-----------------------------------------------------------------------------
 // @name Satellite Detection

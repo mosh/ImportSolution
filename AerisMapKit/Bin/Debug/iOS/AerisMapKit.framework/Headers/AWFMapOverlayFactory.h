@@ -78,7 +78,7 @@ NS_ASSUME_NONNULL_BEGIN
  @param polygons An array of polygon objects.
  @return An array of polygon overlay instances that can be added to the map view.
  */
-- (NSArray *)reducePolygonsToMapPolygons:(NSArray<id<AWFPolygon>> *)polygons;
+- (NSArray *)reducePolygonsToMapPolygons:(NSArray *)polygons;
 
 /**
  Returns a tile data layer initialized with the `URLTemplate` to use for tile URLs.

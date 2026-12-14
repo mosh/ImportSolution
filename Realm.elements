@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <PropertyGroup>
-    <ProjectGuid>{3f70b500-83be-4a5e-99b5-ec9ffdb343c8}</ProjectGuid>
+    <ProjectGuid>{3F70B500-83BE-4A5E-99B5-EC9FFDB343C8}</ProjectGuid>
     <OutputType>Import</OutputType>
     <BinaryName>Realm</BinaryName>
     <ImportCodeGen>Oxygene</ImportCodeGen>
@@ -25,11 +25,6 @@
     <Mode>Island</Mode>
     <SubMode>Darwin</SubMode>
     <SDK>macOS</SDK>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Target)' == 'Island.Darwin.watchOS'">
-    <Mode>Island</Mode>
-    <SubMode>Darwin</SubMode>
-    <SDK>watchOS</SDK>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Target)' == 'Toffee.watchOS'">
     <Mode>Toffee</Mode>

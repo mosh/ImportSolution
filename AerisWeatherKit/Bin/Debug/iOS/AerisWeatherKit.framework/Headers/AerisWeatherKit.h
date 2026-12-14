@@ -25,10 +25,12 @@
 
 #import <AerisWeatherKit/AWFActivities.h>
 #import <AerisWeatherKit/AWFAdvisories.h>
+#import <AerisWeatherKit/AWFAirports.h>
 #import <AerisWeatherKit/AWFAirQuality.h>
 #import <AerisWeatherKit/AWFBatchRequest.h>
-#import <AerisWeatherKit/AWFCountries.h>
+#import <AerisWeatherKit/AWFConditions.h>
 #import <AerisWeatherKit/AWFConvectiveOutlooks.h>
+#import <AerisWeatherKit/AWFCountries.h>
 #import <AerisWeatherKit/AWFDroughtIndices.h>
 #import <AerisWeatherKit/AWFEarthquakes.h>
 #import <AerisWeatherKit/AWFFires.h>
@@ -41,6 +43,7 @@
 #import <AerisWeatherKit/AWFObservations.h>
 #import <AerisWeatherKit/AWFPhrases.h>
 #import <AerisWeatherKit/AWFPlaces.h>
+#import <AerisWeatherKit/AWFPostalCodes.h>
 #import <AerisWeatherKit/AWFPrecipitation.h>
 #import <AerisWeatherKit/AWFRecords.h>
 #import <AerisWeatherKit/AWFRivers.h>
@@ -55,13 +58,18 @@
 
 #import <AerisWeatherKit/AWFActivity.h>
 #import <AerisWeatherKit/AWFAdvisory.h>
+#import <AerisWeatherKit/AWFAdvisorySummary.h>
+#import <AerisWeatherKit/AWFAirport.h>
 #import <AerisWeatherKit/AWFAirQualityReport.h>
+#import <AerisWeatherKit/AWFCondition.h>
+#import <AerisWeatherKit/AWFConditionSummary.h>
 #import <AerisWeatherKit/AWFConvectiveOutlook.h>
 #import <AerisWeatherKit/AWFCountry.h>
 #import <AerisWeatherKit/AWFDroughtIndex.h>
 #import <AerisWeatherKit/AWFEarthquake.h>
 #import <AerisWeatherKit/AWFFire.h>
 #import <AerisWeatherKit/AWFFireOutlook.h>
+#import <AerisWeatherKit/AWFFirePerimeter.h>
 #import <AerisWeatherKit/AWFForecast.h>
 #import <AerisWeatherKit/AWFIndexPeriod.h>
 #import <AerisWeatherKit/AWFIndex.h>
@@ -73,9 +81,9 @@
 #import <AerisWeatherKit/AWFObservationSummary.h>
 #import <AerisWeatherKit/AWFPhrase.h>
 #import <AerisWeatherKit/AWFPlace.h>
+#import <AerisWeatherKit/AWFPostalCode.h>
 #import <AerisWeatherKit/AWFPrecipitationEstimate.h>
 #import <AerisWeatherKit/AWFPrecipitationPeriod.h>
-#import <AerisWeatherKit/AWFRangeSummary.h>
 #import <AerisWeatherKit/AWFRecord.h>
 #import <AerisWeatherKit/AWFRelativeTo.h>
 #import <AerisWeatherKit/AWFRiver.h>
@@ -92,6 +100,10 @@
 #import <AerisWeatherKit/AWFTideStation.h>
 #import <AerisWeatherKit/AWFTropicalCyclone.h>
 #import <AerisWeatherKit/AWFVenue.h>
+
+#import <AerisWeatherKit/AWFRangeSummary.h>
+#import <AerisWeatherKit/AWFPrecipRangeSummary.h>
+#import <AerisWeatherKit/AWFWindRangeSummary.h>
 
 #import <AerisWeatherKit/AWFWeatherGraphSeries.h>
 #import <AerisWeatherKit/AWFWeatherSeriesItem.h>

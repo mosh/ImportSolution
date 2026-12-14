@@ -40,6 +40,11 @@ extern AWFWeatherRequestAction const AWFWeatherRequestActionAffects;
  */
 extern AWFWeatherRequestAction const AWFWeatherRequestActionContains;
 
+/**
+Returns all results for the request. Not supported for most endpoints.
+ */
+extern AWFWeatherRequestAction const AWFWeatherRequestActionAll;
+
 
 typedef NSString *AWFWeatherParamKey NS_TYPED_EXTENSIBLE_ENUM;
 extern AWFWeatherParamKey const AWFWeatherParamKeyClientKey;
@@ -52,6 +57,7 @@ extern AWFWeatherParamKey const AWFWeatherParamKeyQuery;
 extern AWFWeatherParamKey const AWFWeatherParamKeyLimit;
 extern AWFWeatherParamKey const AWFWeatherParamKeySkip;
 extern AWFWeatherParamKey const AWFWeatherParamKeySort;
+extern AWFWeatherParamKey const AWFWeatherParamKeyLanguage;
 extern AWFWeatherParamKey const AWFWeatherParamKeyDateFrom;
 extern AWFWeatherParamKey const AWFWeatherParamKeyDateTo;
 extern AWFWeatherParamKey const AWFWeatherParamKeyObject;

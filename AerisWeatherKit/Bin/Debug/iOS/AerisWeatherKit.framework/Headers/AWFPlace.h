@@ -131,6 +131,26 @@ typedef void (^AWFPlaceGeolocateCompletionBlock)(AWFPlace * _Nullable place, NSE
 @property (nonatomic, assign) CGFloat population;
 
 /**
+ Array of public weather zones (US) or Canadian Location Codes (CLCs for Canada) that the location is within.
+ */
+@property (nonatomic, strong, nullable) NSArray<NSString *> *weatherZones;
+
+/**
+ Array of public fire zones (US only) that the location is within.
+ */
+@property (nonatomic, strong, nullable) NSArray<NSString *> *fireZones;
+
+/**
+ Array of county FIPs codes (US only) that the location is within.
+ */
+@property (nonatomic, strong, nullable) NSArray<NSString *> *fips;
+
+/**
+ Array of county codes (US only) that the location is within.
+ */
+@property (nonatomic, strong, nullable) NSArray<NSString *> *countyIds;
+
+/**
  Initializes and returns a newly allocated place object with the specified city, state, and/or country strings.
  
  @return An initialized place object.

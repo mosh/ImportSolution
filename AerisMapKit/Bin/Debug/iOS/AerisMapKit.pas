@@ -1,3874 +1,3584 @@
 namespace AerisMapKit;
 
+// This code file is automatically generated to show the contents of 
+// AerisMapKit.fx, and is not meant to be compiled.
+// 
 // Import of AerisMapKit (1.0)
 // Frameworks: AerisMapKit
 // Targets: arm64
-// Dep fx:rtl, AerisWeatherKit, Foundation, MapKit, UIKit, AerisCoreUI, CoreLocation, AerisCore, CoreGraphics, QuartzCore
-// Dep libs:
 // Platform: iOS
+// Dependencies (.fx): rtl, AerisWeatherKit, Foundation, MapKit, UIKit, AerisCoreUI, CoreLocation, AerisCore, CoreGraphics, _LocationEssentials, CoreFoundation, QuartzCore
 // 
 
 type
-  AerisMapKit.__Global = class
-  private
-
-    class var AerisMapCenteredURL: NSString; public;
-    class var AerisMapBoundingBoxURL: NSString; public;
-    class var AerisMapTileURL: NSString; public;
-    class method AWFMapZoomLevelFromZoomScale(zoomScale: MKZoomScale): NSUInteger; public;
-    class method AWFMapTilePointToCoordinate(point: CGPoint; zoomLevel: NSUInteger): CLLocationCoordinate2D; public;
-    class method AWFMapPointToTilePoint(mapPoint: MKMapPoint; zoomLevel: NSUInteger): CGPoint; public;
-    class method AWFMapTilePointFromCoordinate(coord: CLLocationCoordinate2D; zoomLevel: NSUInteger): CGPoint; public;
-    class var AWFLayerGroupRaster: AWFLayerGroup; public;
-    class var AWFLayerGroupPoint: AWFLayerGroup; public;
-    class var AWFLayerGroupShape: AWFLayerGroup; public;
-    class var AWFLayerGroupFuture: AWFLayerGroup; public;
-    class var AWFLayerGroupText: AWFLayerGroup; public;
-    class var AWFLayerGroupBase: AWFLayerGroup; public;
-    class var AWFLayerGroupOverlay: AWFLayerGroup; public;
-    class var AWFLayerGroupMask: AWFLayerGroup; public;
-    class var kAWFCalloutViewRepositionDelayForUIScrollView: NSTimeInterval; public;
-    class var AWFWeatherMapWillStartAnimating: NSString; public;
-    class var AWFWeatherMapDidStartAnimating: NSString; public;
-    class var AWFWeatherMapDidStopAnimating: NSString; public;
-    class var AWFLayerModifierTypeModel: AWFLayerModifierType; public;
-    class var AWFLayerModifierTypeCategory: AWFLayerModifierType; public;
-    class var AWFLayerModifierTypeTheme: AWFLayerModifierType; public;
-    class var AWFLayerModifierTypeFontSize: AWFLayerModifierType; public;
-    class var AWFMapLayerRadar: AWFMapLayer; public;
-    class var AWFMapLayerSatelliteVisible: AWFMapLayer; public;
-    class var AWFMapLayerSatelliteGeocolor: AWFMapLayer; public;
-    class var AWFMapLayerSatellite: AWFMapLayer; public;
-    class var AWFMapLayerSatelliteInfraredColorUS: AWFMapLayer; public;
-    class var AWFMapLayerSatelliteInfraredColor: AWFMapLayer; public;
-    class var AWFMapLayerSatelliteWaterVapor: AWFMapLayer; public;
-    class var AWFMapLayerSatelliteVisibleTransparent: AWFMapLayer; public;
-    class var AWFMapLayerFutureRadar: AWFMapLayer; public;
-    class var AWFMapLayerFutureSatellite: AWFMapLayer; public;
-    class var AWFMapLayerFutureTemperatures: AWFMapLayer; public;
-    class var AWFMapLayerFuturePrecip: AWFMapLayer; public;
-    class var AWFMapLayerFuturePrecip1Hour: AWFMapLayer; public;
-    class var AWFMapLayerFuturePrecip6Hour: AWFMapLayer; public;
-    class var AWFMapLayerFutureDewPoints: AWFMapLayer; public;
-    class var AWFMapLayerFutureHumidity: AWFMapLayer; public;
-    class var AWFMapLayerFutureWindSpeeds: AWFMapLayer; public;
-    class var AWFMapLayerFutureJetStream: AWFMapLayer; public;
-    class var AWFMapLayerFutureWindGusts: AWFMapLayer; public;
-    class var AWFMapLayerFutureFeelsLike: AWFMapLayer; public;
-    class var AWFMapLayerFutureHeatIndex: AWFMapLayer; public;
-    class var AWFMapLayerFutureWindChill: AWFMapLayer; public;
-    class var AWFMapLayerFutureSnowAccumulation: AWFMapLayer; public;
-    class var AWFMapLayerFutureSnowDepth: AWFMapLayer; public;
-    class var AWFMapLayerFutureIceAccumulation: AWFMapLayer; public;
-    class var AWFMapLayerFutureTemperaturesMax: AWFMapLayer; public;
-    class var AWFMapLayerFutureTemperaturesMin: AWFMapLayer; public;
-    class var AWFMapLayerFutureVisibility: AWFMapLayer; public;
-    class var AWFMapLayerFutureSurfacePressure: AWFMapLayer; public;
-    class var AWFMapLayerFutureSurfacePressureIsobars: AWFMapLayer; public;
-    class var AWFMapLayerFutureRoadConditions: AWFMapLayer; public;
-    class var AWFMapLayerFutureRoadConditionsMidterm: AWFMapLayer; public;
-    class var AWFMapLayerFutureRoadConditionsIndex: AWFMapLayer; public;
-    class var AWFMapLayerFutureRoadConditionsIndexMidterm: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesNames: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesPositions: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesPositionIcons: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesTrackLines: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesTrackPoints: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesTrackPointIcons: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesForecastErrorCones: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesForecastLines: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesForecastPoints: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesForecastPointIcons: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclonesBreakPoints: AWFMapLayer; public;
-    class var AWFMapLayerLightningStrikes5Minute: AWFMapLayer; public;
-    class var AWFMapLayerLightningStrikes15Minute: AWFMapLayer; public;
-    class var AWFMapLayerLightningStrikes5MinuteIcons: AWFMapLayer; public;
-    class var AWFMapLayerLightningStrikes15MinuteIcons: AWFMapLayer; public;
-    class var AWFMapLayerLightningStrikeDensity: AWFMapLayer; public;
-    class var AWFMapLayerAdvisories: AWFMapLayer; public;
-    class var AWFMapLayerTemperatures: AWFMapLayer; public;
-    class var AWFMapLayerDewPoints: AWFMapLayer; public;
-    class var AWFMapLayerHumidity: AWFMapLayer; public;
-    class var AWFMapLayerWindSpeeds: AWFMapLayer; public;
-    class var AWFMapLayerWindDirection: AWFMapLayer; public;
-    class var AWFMapLayerWindGusts: AWFMapLayer; public;
-    class var AWFMapLayerWindChill: AWFMapLayer; public;
-    class var AWFMapLayerHeatIndex: AWFMapLayer; public;
-    class var AWFMapLayerFeelsLike: AWFMapLayer; public;
-    class var AWFMapLayerPrecip1Hour: AWFMapLayer; public;
-    class var AWFMapLayerPrecip1Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecip7Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecip14Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecip30Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecip60Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecip90Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecip180Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipMTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipWYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecip: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals1Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals7Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals14Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals30Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals60Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals90Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals180Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormalsMTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormalsYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormalsWYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipNormals: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart1Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart7Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart14Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart30Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart60Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart90Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart180Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartMTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartWYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepart: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent1Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent7Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent14Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent30Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent60Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent90Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent180Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercentMTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercentYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercentWYTD: AWFMapLayer; public;
-    class var AWFMapLayerPrecipDepartPercent: AWFMapLayer; public;
-    class var AWFMapLayerCloudCover: AWFMapLayer; public;
-    class var AWFMapLayerSnowDepth: AWFMapLayer; public;
-    class var AWFMapLayerSnowDepthGlobal: AWFMapLayer; public;
-    class var AWFMapLayerVisibility: AWFMapLayer; public;
-    class var AWFMapLayerFiresDryLightningOutlook: AWFMapLayer; public;
-    class var AWFMapLayerTempOutlook6To10Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipOutlook6To10Day: AWFMapLayer; public;
-    class var AWFMapLayerTempOutlook8To14Day: AWFMapLayer; public;
-    class var AWFMapLayerPrecipOutlook8To14Day: AWFMapLayer; public;
-    class var AWFMapLayerChlorophyll: AWFMapLayer; public;
-    class var AWFMapLayerSeaSurfaceTemps: AWFMapLayer; public;
-    class var AWFMapLayerRoadConditions: AWFMapLayer; public;
-    class var AWFMapLayerBaseFlat: AWFMapLayer; public;
-    class var AWFMapLayerBaseBlueMarble: AWFMapLayer; public;
-    class var AWFMapLayerBaseTerrain: AWFMapLayer; public;
-    class var AWFMapLayerOverlayAdmin: AWFMapLayer; public;
-    class var AWFMapLayerOverlayAdminCities: AWFMapLayer; public;
-    class var AWFMapLayerOverlayStatesOutlines: AWFMapLayer; public;
-    class var AWFMapLayerOverlayStates: AWFMapLayer; public;
-    class var AWFMapLayerOverlayCounties: AWFMapLayer; public;
-    class var AWFMapLayerOverlayInterstates: AWFMapLayer; public;
-    class var AWFMapLayerOverlayRoads: AWFMapLayer; public;
-    class var AWFMapLayerOverlayRivers: AWFMapLayer; public;
-    class var AWFMapLayerMaskLandFlat: AWFMapLayer; public;
-    class var AWFMapLayerMaskLandBlueMarble: AWFMapLayer; public;
-    class var AWFMapLayerMaskLandTerrain: AWFMapLayer; public;
-    class var AWFMapLayerMaskWaterFlat: AWFMapLayer; public;
-    class var AWFMapLayerMaskWaterDepth: AWFMapLayer; public;
-    class var AWFMapLayerMaskLandUSFlat: AWFMapLayer; public;
-    class var AWFMapLayerMaskClipUSFlat: AWFMapLayer; public;
-    class var AWFMapLayerMaskClipUSBlueMarble: AWFMapLayer; public;
-    class var AWFMapLayerMaskClipUSTerrain: AWFMapLayer; public;
-    class var AWFMapLayerAmpConvectiveOutlook: AWFMapLayer; public;
-    class var AWFMapLayerAmpDroughtIndex: AWFMapLayer; public;
-    class var AWFMapLayerAmpFireOutlook: AWFMapLayer; public;
-    class var AWFMapLayerAmpLightningStrikes: AWFMapLayer; public;
-    class var AWFMapLayerAmpStormCells: AWFMapLayer; public;
-    class var AWFMapLayerAmpStormReports: AWFMapLayer; public;
-    class var AWFMapLayerAmpTropicalCyclones: AWFMapLayer; public;
-    class var AWFMapLayerAmpWarnings: AWFMapLayer; public;
-    class var AWFFutureLayerPrefix: NSString; public;
-    class var AWFMapLayerAirQuality: AWFMapLayer; public;
-    class var AWFMapLayerEarthquakes: AWFMapLayer; public;
-    class var AWFMapLayerFires: AWFMapLayer; public;
-    class var AWFMapLayerLightningStrikes: AWFMapLayer; public;
-    class var AWFMapLayerRecords: AWFMapLayer; public;
-    class var AWFMapLayerRivers: AWFMapLayer; public;
-    class var AWFMapLayerStormCells: AWFMapLayer; public;
-    class var AWFMapLayerStormReports: AWFMapLayer; public;
-    class var AWFMapLayerTropicalCyclones: AWFMapLayer; public;
-    class var AWFMapLayerWarnings: AWFMapLayer; public;
-    class var AWFMapLayerConvectiveOutlook: AWFMapLayer; public;
-    class var AWFMapLayerDroughtIndex: AWFMapLayer; public;
-    class var AWFMapLayerFireOutlook: AWFMapLayer; public;
-    class var AWFMapLayerTropicalBreakpoints: AWFMapLayer; public;
-    class var AWFRasterBlendModeNone: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSource: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDest: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSourceOver: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDestOver: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSourceIn: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDestIn: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSourceOut: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDestOut: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSourceAtop: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDestAtop: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModePlus: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeMinus: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeMultiply: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeScreen: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeOverlay: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDarken: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeLighten: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeColorDodge: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeColorBurn: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeHardLight: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSoftLight: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDifference: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeExclusion: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeContrast: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeInvert: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeInvertRGB: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeGrainMerge: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeGrainExtract: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeHue: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeSaturation: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeLinearDodge: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeLinearBurn: AWFRasterBlendMode; public;
-    class var AWFRasterBlendModeDivide: AWFRasterBlendMode; public;
-    class var AWFRasterMaskNone: AWFRasterMask; public;
-    class var AWFRasterMaskLandFlat: AWFRasterMask; public;
-    class var AWFRasterMaskLandBlueMarble: AWFRasterMask; public;
-    class var AWFRasterMaskLandTerrain: AWFRasterMask; public;
-    class var AWFRasterMaskWaterFlat: AWFRasterMask; public;
-    class var AWFRasterMaskWaterDepth: AWFRasterMask; public;
-    class var AWFRasterMaskLandUSFlat: AWFRasterMask; public;
-    class var AWFRasterMaskClipUSFlat: AWFRasterMask; public;
-    class var AWFRasterMaskClipUSBlueMarble: AWFRasterMask; public;
-    class var AWFRasterMaskClipUSTerrain: AWFRasterMask; public;
-    class var AWFRasterMaskRemoveWater: AWFRasterMask; public;
-    class var AWFRasterMaskRemoveLand: AWFRasterMask; public;
-    class var AWFRasterMaskRemoveLandNonUS: AWFRasterMask; public;
-    class method AWFMapLayerForWeatherDataType(weatherDataType: AWFWeatherDataType): AWFMapLayer; public;
-    class method AWFWeatherDataTypeForRasterLayerType(layerType: AWFMapLayer): AWFWeatherDataType; public;
-    class var AWFAirQualityAnnotationTypeGood: AWFAirQualityAnnotationType; public;
-    class var AWFAirQualityAnnotationTypeModerate: AWFAirQualityAnnotationType; public;
-    class var AWFAirQualityAnnotationTypeSensitive: AWFAirQualityAnnotationType; public;
-    class var AWFAirQualityAnnotationTypeUnhealthy: AWFAirQualityAnnotationType; public;
-    class var AWFAirQualityAnnotationTypeVeryUnhealthy: AWFAirQualityAnnotationType; public;
-    class var AWFAirQualityAnnotationTypeHazardous: AWFAirQualityAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeMini: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeMinor: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeLight: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeModerate: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeStrong: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeMajor: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeGreat: AWFEarthquakeAnnotationType; public;
-    class var AWFEarthquakeAnnotationTypeCatastrophic: AWFEarthquakeAnnotationType; public;
-    class var AWFFireAnnotationTypeSmall: AWFFireAnnotationType; public;
-    class var AWFFireAnnotationTypeMedium: AWFFireAnnotationType; public;
-    class var AWFFireAnnotationTypeLarge: AWFFireAnnotationType; public;
-    class var AWFFireAnnotationTypeCritical: AWFFireAnnotationType; public;
-    class var AWFLightningStrikeAnnotationTypeAge15: AWFLightningStrikeAnnotationType; public;
-    class var AWFLightningStrikeAnnotationTypeAge15To30: AWFLightningStrikeAnnotationType; public;
-    class var AWFLightningStrikeAnnotationTypeAge30To45: AWFLightningStrikeAnnotationType; public;
-    class var AWFLightningStrikeAnnotationTypeAge45To60: AWFLightningStrikeAnnotationType; public;
-    class var AWFLightningStrikeAnnotationTypeAge60: AWFLightningStrikeAnnotationType; public;
-    class var AWFRecordAnnotationTypePrecip: AWFRecordAnnotationType; public;
-    class var AWFRecordAnnotationTypeSnow: AWFRecordAnnotationType; public;
-    class var AWFRecordAnnotationTypeMaxTemp: AWFRecordAnnotationType; public;
-    class var AWFRecordAnnotationTypeMinTemp: AWFRecordAnnotationType; public;
-    class var AWFRecordAnnotationTypeHighMinTemp: AWFRecordAnnotationType; public;
-    class var AWFRecordAnnotationTypeLowMaxTemp: AWFRecordAnnotationType; public;
-    class var AWFRiverAnnotationTypeMajor: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeModerate: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeMinor: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeNearFlood: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeNoFlood: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeNotDefined: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeLowWater: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeOldData: AWFRiverAnnotationType; public;
-    class var AWFRiverAnnotationTypeOutOfService: AWFRiverAnnotationType; public;
-    class var AWFStormCellAnnotationTypeGeneral: AWFStormCellAnnotationType; public;
-    class var AWFStormCellAnnotationTypeHail: AWFStormCellAnnotationType; public;
-    class var AWFStormCellAnnotationTypeRotating: AWFStormCellAnnotationType; public;
-    class var AWFStormCellAnnotationTypeTornadic: AWFStormCellAnnotationType; public;
-    class var AWFStormReportAnnotationTypeAvalanche: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeBlizzard: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeFire: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeFlood: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeFog: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeIce: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeHail: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeLightning: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeRain: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeSnow: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeTides: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeTornado: AWFStormReportAnnotationType; public;
-    class var AWFStormReportAnnotationTypeWind: AWFStormReportAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeLow: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeDepression: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeStorm: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeCat1: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeCat2: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeCat3: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeCat4: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeCat5: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeTyphoon: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalCycloneAnnotationTypeSuperTyphoon: AWFTropicalCycloneAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeLow: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeDepression: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeStorm: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeCat1: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeCat2: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeCat3: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeCat4: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeCat5: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeTyphoon: AWFTropicalSystemAnnotationType; public;
-    class var AWFTropicalSystemAnnotationTypeSuperTyphoon: AWFTropicalSystemAnnotationType; public;
-    class var AWFWarningPolygonTypeFlood: AWFWarningPolygonType; public;
-    class var AWFWarningPolygonTypeSevereStorm: AWFWarningPolygonType; public;
-    class var AWFWarningPolygonTypeTornado: AWFWarningPolygonType; public;
-    class method AWFLegendRangeMake(min: CGFloat; max: CGFloat): AerisMapKit.AWFLegendRange; public;
-    class method AWFDataScaleMake(min: CGFloat; max: CGFloat; interval: CGFloat): AerisMapKit.AWFDataScale; public;
-    class var AWFDataScaleZero: AerisMapKit.AWFDataScale; public;
-    class var AWFLegendCode1HourPrecip: AWFLegendCode; public;
-    class var AWFLegendCode1HourRain: AWFLegendCode; public;
-    class var AWFLegendCodeAccumulatedPrecipDeparturePercent: AWFLegendCode; public;
-    class var AWFLegendCodeAccumulatedPrecipDeparture: AWFLegendCode; public;
-    class var AWFLegendCodeAccumulatedPrecipDepartureYear: AWFLegendCode; public;
-    class var AWFLegendCodeAccumulatedPrecip: AWFLegendCode; public;
-    class var AWFLegendCodeAccumulatedPrecip180Day: AWFLegendCode; public;
-    class var AWFLegendCodeAccumulatedPrecipYear: AWFLegendCode; public;
-    class var AWFLegendCodeAdvisories: AWFLegendCode; public;
-    class var AWFLegendCodeAirQualityIndex: AWFLegendCode; public;
-    class var AWFLegendCodeChlorophyll: AWFLegendCode; public;
-    class var AWFLegendCodeConvectiveOutlook: AWFLegendCode; public;
-    class var AWFLegendCodeConvectiveHail: AWFLegendCode; public;
-    class var AWFLegendCodeConvectiveTornadic: AWFLegendCode; public;
-    class var AWFLegendCodeConvectiveWind: AWFLegendCode; public;
-    class var AWFLegendCodeDewPoints: AWFLegendCode; public;
-    class var AWFLegendCodeDroughtMonitor: AWFLegendCode; public;
-    class var AWFLegendCodeFireOutlook: AWFLegendCode; public;
-    class var AWFLegendCodeFuturePrecip: AWFLegendCode; public;
-    class var AWFLegendCodeFutureSnow: AWFLegendCode; public;
-    class var AWFLegendCodeHeatIndex: AWFLegendCode; public;
-    class var AWFLegendCodeHeatIndexDeparture: AWFLegendCode; public;
-    class var AWFLegendCodeHumidity: AWFLegendCode; public;
-    class var AWFLegendCodeJetStream: AWFLegendCode; public;
-    class var AWFLegendCodeLightningStrikes15Min: AWFLegendCode; public;
-    class var AWFLegendCodeLightningStrikeDensity: AWFLegendCode; public;
-    class var AWFLegendCodePOP: AWFLegendCode; public;
-    class var AWFLegendCodePrecipOutlook: AWFLegendCode; public;
-    class var AWFLegendCodePressure: AWFLegendCode; public;
-    class var AWFLegendCodeRadar: AWFLegendCode; public;
-    class var AWFLegendCodeRadarIce: AWFLegendCode; public;
-    class var AWFLegendCodeRadarRain: AWFLegendCode; public;
-    class var AWFLegendCodeRadarSnow: AWFLegendCode; public;
-    class var AWFLegendCodeRivers: AWFLegendCode; public;
-    class var AWFLegendCodeRoadConditions: AWFLegendCode; public;
-    class var AWFLegendCodeRoadConditionsIndex: AWFLegendCode; public;
-    class var AWFLegendCodeSatelliteInfrared: AWFLegendCode; public;
-    class var AWFLegendCodeSatelliteWaterVapor: AWFLegendCode; public;
-    class var AWFLegendCodeSnowDepth: AWFLegendCode; public;
-    class var AWFLegendCodeStormCells: AWFLegendCode; public;
-    class var AWFLegendCodeStormReports: AWFLegendCode; public;
-    class var AWFLegendCodeTempOutlook: AWFLegendCode; public;
-    class var AWFLegendCodeTemperatures: AWFLegendCode; public;
-    class var AWFLegendCodeTropical: AWFLegendCode; public;
-    class var AWFLegendCodeTropicalBreakpoints: AWFLegendCode; public;
-    class var AWFLegendCodeTropicalOutlook: AWFLegendCode; public;
-    class var AWFLegendCodeVisibility: AWFLegendCode; public;
-    class var AWFLegendCodeWaveHeights: AWFLegendCode; public;
-    class var AWFLegendCodeWindChill: AWFLegendCode; public;
-    class var AWFLegendCodeWinds: AWFLegendCode; public;
-    class var AWFLegendMetadataLoaded: NSString; public;
-
-  end;
-
-  AerisMapKit.AWFMapCoordinateBounds = class(AWFCoordinateBounds)
-  private
-
-    property region: MKCoordinateRegion; public;
-
-    property zoomLevel: NSUInteger; public;
-
-    property zoomLevelForScreenScale: NSUInteger; public;
-
-    method northwestTile(adjustForRetina: BOOL): CGPoint; public;
-    method southwestTile(adjustForRetina: BOOL): CGPoint; public;
-    method northeastTile(adjustForRetina: BOOL): CGPoint; public;
-    method southeastTile(adjustForRetina: BOOL): CGPoint; public;
-
-  end;
-
-  AWFMapLayer = NSString;
-
-  AerisMapKit.AWFOverlayMetadata = class(NSObject)
-  private
-
-    property layerType: AWFMapLayer; public;
-
-    property times: NSArray<NSString>; public;
-
-    property dates: NSArray<NSDate>; public;
-
-    property timeIntervals: NSArray<NSNumber>; public;
-
-    [NonSwiftOnly]
-    method initWithLayerType(layerType: AWFMapLayer): id; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer): id; public;
-    method getMetadataWithSuccess(success: method(times: NSArray<NSNumber>; dates: NSArray<NSDate>)) failure(failure: method(error: NSError)); public;
-    method latestDate: nullable NSDate; public;
-    method latestTimeString: nullable NSString; public;
-    [NonSwiftOnly]
-    method dateClosestToDate(date: NSDate): nullable NSDate; public;
-    [Alias]
-    [SwiftOnly]
-    method dateClosest(date: NSDate): nullable NSDate; public;
-    [NonSwiftOnly]
-    method timeStringClosestToDate(date: NSDate): nullable NSString; public;
-    [Alias]
-    [SwiftOnly]
-    method timeStringClosest(date: NSDate): nullable NSString; public;
-    [NonSwiftOnly]
-    method timeStringForInterval(interval: NSInteger): nullable NSString; public;
-    [Alias]
-    [SwiftOnly]
-    method timeString(interval: NSInteger): nullable NSString; public;
-
-  end;
-
-  AerisMapKit.AWFMapContentType = enum ([NonSwiftOnly] AWFMapContentTypeRaster = 0, [NonSwiftOnly] Raster = 0, [SwiftOnly] raster = 0, [NonSwiftOnly] AWFMapContentTypeTile = 1, [NonSwiftOnly] Tile = 1, [SwiftOnly] tile = 1, [NonSwiftOnly] AWFMapContentTypePoint = 2, [NonSwiftOnly] Point = 2, [SwiftOnly] point = 2, [NonSwiftOnly] AWFMapContentTypeShape = 3, [NonSwiftOnly] Shape = 3, [SwiftOnly] shape = 3, [NonSwiftOnly] AWFMapContentTypeLabel = 4, [NonSwiftOnly] Label = 4, [SwiftOnly] label = 4);
-
-  AWFLayerGroup = NSString;
-
-  AerisMapKit.AWFWeatherLayer = class(NSObject)
-  private
-
-    class method names: NSDictionary<id,id>; public;
-    [NonSwiftOnly]
-    class method nameForLayerType(layerType: AWFMapLayer): NSString; public;
-    [Alias]
-    [SwiftOnly]
-    class method name(layerType: AWFMapLayer): NSString; public;
-    [NonSwiftOnly]
-    class method contentTypeForLayerType(layerType: AWFMapLayer): AerisMapKit.AWFMapContentType; public;
-    [Alias]
-    [SwiftOnly]
-    class method contentType(layerType: AWFMapLayer): AerisMapKit.AWFMapContentType; public;
-    [NonSwiftOnly]
-    class method modifierLayersForLayerType(layerType: AWFMapLayer): NSArray<AWFMapLayer>; public;
-    [Alias]
-    [SwiftOnly]
-    class method modifierLayers(layerType: AWFMapLayer): NSArray<AWFMapLayer>; public;
-    [NonSwiftOnly]
-    class method layersByGroup: NSDictionary<id,id>; public;
-    [Alias]
-    [SwiftOnly]
-    class method layers: NSDictionary<id,id>; public;
-    class method isRaster(layerType: AWFMapLayer): BOOL; public;
-    class method isTile(layerType: AWFMapLayer): BOOL; public;
-    class method isPoint(layerType: AWFMapLayer): BOOL; public;
-    class method isShape(layerType: AWFMapLayer): BOOL; public;
-    class method isLabel(layerType: AWFMapLayer): BOOL; public;
-    class method isBase(layerType: AWFMapLayer): BOOL; public;
-    class method isOverlay(layerType: AWFMapLayer): BOOL; public;
-    class method isSurfaceData(layerType: AWFMapLayer): BOOL; public;
-    class method isMask(layerType: AWFMapLayer): BOOL; public;
-    class method isAmp(layerType: AWFMapLayer): BOOL; public;
-    class method isPast(layerType: AWFMapLayer): BOOL; public;
-    class method hasPast(layerType: AWFMapLayer): BOOL; public;
-    class method isFuture(layerType: AWFMapLayer): BOOL; public;
-    class method hasFuture(layerType: AWFMapLayer): BOOL; public;
-    class method hasModifiers(layerType: AWFMapLayer): BOOL; public;
-    [NonSwiftOnly]
-    class method futureLayerForLayer(layerType: AWFMapLayer): AWFMapLayer; public;
-    [Alias]
-    [SwiftOnly]
-    class method futureLayer(layerType: AWFMapLayer): AWFMapLayer; public;
-    method init: instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFWeatherMapConfig = class(NSObject)
-  private
-
-    class method config: instancetype; public;
-    property refreshInterval: NSTimeInterval; public;
-
-    property tileOverlayLevel: MKOverlayLevel; public;
-
-    property shouldUseRetinaImagery: BOOL; public;
-
-    property showsStateProvinceLines: BOOL; public;
-
-    property showsCountyLines: BOOL; public;
-
-    property shouldApplyWaterMaskToSurfaceLayers: BOOL; public;
-
-    property shouldReloadDataOnRegionChange: BOOL; public;
-
-    property shouldUseRetinaImageryForAnimation: BOOL; public;
-
-    property distanceRequiredToReloadData: CGFloat; public;
-
-    property animationEnabled: BOOL; public;
-
-    property animationDuration: NSTimeInterval; public;
-
-    property animationEndDelay: NSTimeInterval; public;
-
-    property animationCrossfadeEnabled: BOOL; public;
-
-    property maximumIntervalsForAnimation: NSInteger; public;
-
-    property timelineStartOffsetFromNow: NSTimeInterval; public;
-
-    property timelineEndOffsetFromNow: NSTimeInterval; public;
-
-    property timelineScrubbingEnabled: BOOL; public;
-
-    property showTextDataWhileAnimating: BOOL; public;
-
-    property showsAnnotationDuringLongPress: BOOL; public;
-
-    property showsAnnotationForLongPress: BOOL; public;
-
-    property longPressAnnotationStyle: nullable AerisMapKit.AWFAnnotationStyle; public;
-
-    property mapboxOverlayInsertionLayerIdentifier: nullable NSString; public;
-
-    property mapboxStyleUrl: nullable NSURL; public;
-
-
+  __AWFCalloutBackgroundView = public class(UIKit.UIView)
+  public
+    property arrowPoint: CoreFoundation.CGPoint read write;
+    property highlighted: rtl.BOOL read write;
+    property contentMask: QuartzCore.CALayer read write;
+  end;
+
+  __AWFCalloutMaskedBackgroundView = public class(__AWFCalloutBackgroundView)
+  end;
+
+  __enum_AWFAnnotationPriority = public enum ([NonSwiftOnly] AWFAnnotationPriorityDefault = 0, 
+                                              [NonSwiftOnly] &Default = 0, 
+                                              [SwiftOnly] &default = 0, 
+                                              [NonSwiftOnly] AWFAnnotationPriorityHigh = 1, 
+                                              [NonSwiftOnly] High = 1, 
+                                              [SwiftOnly] high = 1);
+
+  __enum_AWFArrowheadType = public enum ([NonSwiftOnly] AWFArrowheadTypeNone = 0, 
+                                        [NonSwiftOnly] None = 0, 
+                                        [SwiftOnly] none = 0, 
+                                        [NonSwiftOnly] AWFArrowheadTypeHead = 1, 
+                                        [NonSwiftOnly] Head = 1, 
+                                        [SwiftOnly] head = 1, 
+                                        [NonSwiftOnly] AWFArrowheadTypeTail = 2, 
+                                        [NonSwiftOnly] Tail = 2, 
+                                        [SwiftOnly] tail = 2);
+
+  __enum_AWFBaseMapStyle = public enum ([NonSwiftOnly] AWFBaseMapStyleNone = 0, 
+                                        [NonSwiftOnly] None = 0, 
+                                        [SwiftOnly] none = 0, 
+                                        [NonSwiftOnly] AWFBaseMapStyleFlat = 1, 
+                                        [NonSwiftOnly] Flat = 1, 
+                                        [SwiftOnly] flat = 1, 
+                                        [NonSwiftOnly] AWFBaseMapStyleFlatDark = 2, 
+                                        [NonSwiftOnly] FlatDark = 2, 
+                                        [SwiftOnly] flatDark = 2, 
+                                        [NonSwiftOnly] AWFBaseMapStyleTerrain = 3, 
+                                        [NonSwiftOnly] Terrain = 3, 
+                                        [SwiftOnly] terrain = 3);
+
+  __enum_AWFCalloutAnimation = public enum ([NonSwiftOnly] AWFCalloutAnimationBounce = 0, 
+                                            [NonSwiftOnly] Bounce = 0, 
+                                            [SwiftOnly] bounce = 0, 
+                                            [NonSwiftOnly] AWFCalloutAnimationFade = 1, 
+                                            [NonSwiftOnly] Fade = 1, 
+                                            [SwiftOnly] fade = 1, 
+                                            [NonSwiftOnly] AWFCalloutAnimationStretch = 2, 
+                                            [NonSwiftOnly] Stretch = 2, 
+                                            [SwiftOnly] stretch = 2);
+
+  __enum_AWFCalloutArrowDirection = public enum ([NonSwiftOnly] AWFCalloutArrowDirectionUp = 1, 
+                                                [NonSwiftOnly] Up = 1, 
+                                                [SwiftOnly] up = 1, 
+                                                [NonSwiftOnly] AWFCalloutArrowDirectionDown = 2, 
+                                                [NonSwiftOnly] Down = 2, 
+                                                [SwiftOnly] down = 2, 
+                                                [NonSwiftOnly] AWFCalloutArrowDirectionAny = 3, 
+                                                [NonSwiftOnly] Any = 3, 
+                                                [SwiftOnly] any = 3);
+
+  __enum_AWFDataRepresentableType = public enum ([NonSwiftOnly] AWFDataRepresentableTypeOverlay = 0, 
+                                                [NonSwiftOnly] Overlay = 0, 
+                                                [SwiftOnly] overlay = 0, 
+                                                [NonSwiftOnly] AWFDataRepresentableTypeAnnotation = 1, 
+                                                [NonSwiftOnly] Annotation = 1, 
+                                                [SwiftOnly] annotation = 1, 
+                                                [NonSwiftOnly] AWFDataRepresentableTypePolygon = 2, 
+                                                [NonSwiftOnly] Polygon = 2, 
+                                                [SwiftOnly] polygon = 2, 
+                                                [NonSwiftOnly] AWFDataRepresentableTypePolyline = 3, 
+                                                [NonSwiftOnly] Polyline = 3, 
+                                                [SwiftOnly] polyline = 3);
+
+  __enum_AWFLabelPosition = public enum ([NonSwiftOnly] AWFLabelPositionBottom = 0, 
+                                        [NonSwiftOnly] Bottom = 0, 
+                                        [SwiftOnly] bottom = 0, 
+                                        [NonSwiftOnly] AWFLabelPositionTop = 1, 
+                                        [NonSwiftOnly] Top = 1, 
+                                        [SwiftOnly] top = 1, 
+                                        [NonSwiftOnly] AWFLabelPositionLeft = 2, 
+                                        [NonSwiftOnly] Left = 2, 
+                                        [SwiftOnly] left = 2, 
+                                        [NonSwiftOnly] AWFLabelPositionRight = 3, 
+                                        [NonSwiftOnly] Right = 3, 
+                                        [SwiftOnly] right = 3);
+
+  __enum_AWFLegendOrientation = public enum ([NonSwiftOnly] AWFLegendOrientationHorizontal = 0, 
+                                            [NonSwiftOnly] Horizontal = 0, 
+                                            [SwiftOnly] horizontal = 0, 
+                                            [NonSwiftOnly] AWFLegendOrientationVertical = 1, 
+                                            [NonSwiftOnly] Vertical = 1, 
+                                            [SwiftOnly] vertical = 1);
+
+  __enum_AWFLegendType = public enum ([NonSwiftOnly] AWFLegendTypeBar = 0, 
+                                      [NonSwiftOnly] Bar = 0, 
+                                      [SwiftOnly] bar = 0, 
+                                      [NonSwiftOnly] AWFLegendTypePoint = 1, 
+                                      [NonSwiftOnly] Point = 1, 
+                                      [SwiftOnly] point = 1);
+
+  __enum_AWFMapContentType = public enum ([NonSwiftOnly] AWFMapContentTypeRaster = 0, 
+                                          [NonSwiftOnly] Raster = 0, 
+                                          [SwiftOnly] raster = 0, 
+                                          [NonSwiftOnly] AWFMapContentTypeTile = 1, 
+                                          [NonSwiftOnly] Tile = 1, 
+                                          [SwiftOnly] tile = 1, 
+                                          [NonSwiftOnly] AWFMapContentTypePoint = 2, 
+                                          [NonSwiftOnly] Point = 2, 
+                                          [SwiftOnly] point = 2, 
+                                          [NonSwiftOnly] AWFMapContentTypeShape = 3, 
+                                          [NonSwiftOnly] Shape = 3, 
+                                          [SwiftOnly] shape = 3, 
+                                          [NonSwiftOnly] AWFMapContentTypeLabel = 4, 
+                                          [NonSwiftOnly] Label = 4, 
+                                          [SwiftOnly] label = 4);
+
+  __enum_AWFMapOption = public enum ([NonSwiftOnly] AWFMapOptionForecastModel = 0, 
+                                    [NonSwiftOnly] ForecastModel = 0, 
+                                    [SwiftOnly] forecastModel = 0, 
+                                    [NonSwiftOnly] AWFMapOptionTimelineStart = 1, 
+                                    [NonSwiftOnly] TimelineStart = 1, 
+                                    [SwiftOnly] timelineStart = 1, 
+                                    [NonSwiftOnly] AWFMapOptionTimelineEnd = 2, 
+                                    [NonSwiftOnly] TimelineEnd = 2, 
+                                    [SwiftOnly] timelineEnd = 2, 
+                                    [NonSwiftOnly] AWFMapOptionUnits = 3, 
+                                    [NonSwiftOnly] Units = 3, 
+                                    [SwiftOnly] units = 3);
+
+  __enum_AWFMapStrategyType = public enum ([NonSwiftOnly] AWFMapStrategyTypeApple = 0, 
+                                          [NonSwiftOnly] Apple = 0, 
+                                          [SwiftOnly] apple = 0, 
+                                          [NonSwiftOnly] AWFMapStrategyTypeGoogle = 1, 
+                                          [NonSwiftOnly] Google = 1, 
+                                          [SwiftOnly] google = 1, 
+                                          [NonSwiftOnly] AWFMapStrategyTypeMapBox = 2, 
+                                          [NonSwiftOnly] MapBox = 2, 
+                                          [SwiftOnly] mapBox = 2);
+
+  __enum_AWFPointType = public enum ([NonSwiftOnly] AWFPointTypeCircle = 0, 
+                                    [NonSwiftOnly] Circle = 0, 
+                                    [SwiftOnly] circle = 0, 
+                                    [NonSwiftOnly] AWFPointTypeSquare = 1, 
+                                    [NonSwiftOnly] Square = 1, 
+                                    [SwiftOnly] square = 1);
+
+  __enum_AWFWeatherMapLegendPosition = public enum ([NonSwiftOnly] AWFWeatherMapLegendPositionTop = 0, 
+                                                    [NonSwiftOnly] Top = 0, 
+                                                    [SwiftOnly] top = 0, 
+                                                    [NonSwiftOnly] AWFWeatherMapLegendPositionBottom = 1, 
+                                                    [NonSwiftOnly] Bottom = 1, 
+                                                    [SwiftOnly] bottom = 1);
+
+  __enum_AWFWeatherMapType = public enum ([NonSwiftOnly] AWFWeatherMapTypeApple = 0, 
+                                          [NonSwiftOnly] Apple = 0, 
+                                          [SwiftOnly] apple = 0, 
+                                          [NonSwiftOnly] AWFWeatherMapTypeGoogle = 1, 
+                                          [NonSwiftOnly] Google = 1, 
+                                          [SwiftOnly] google = 1, 
+                                          [NonSwiftOnly] AWFWeatherMapTypeMapbox = 2, 
+                                          [NonSwiftOnly] Mapbox = 2, 
+                                          [SwiftOnly] mapbox = 2, 
+                                          [NonSwiftOnly] AWFWeatherMapTypeDefault = 0, 
+                                          [NonSwiftOnly] &Default = 0, 
+                                          [SwiftOnly] &default = 0);
+
+  __Global = public class
+  public
+    class var AerisMapCenteredURL: Foundation.NSString;
+    class var AerisMapBoundingBoxURL: Foundation.NSString;
+    class var AerisMapTileURL: Foundation.NSString;
+    class method AWFMapZoomLevelFromZoomScale(zoomScale: MapKit.MKZoomScale): Foundation.NSUInteger;
+    class method AWFMapTilePointToCoordinate(point: CoreFoundation.CGPoint; zoomLevel: Foundation.NSUInteger): _LocationEssentials.CLLocationCoordinate2D;
+    class method AWFMapPointToTilePoint(mapPoint: MapKit.MKMapPoint; zoomLevel: Foundation.NSUInteger): CoreFoundation.CGPoint;
+    class method AWFMapTilePointFromCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D; zoomLevel: Foundation.NSUInteger): CoreFoundation.CGPoint;
+    class method AWFMapWorldTileWidthForZoomLevel(zoomLevel: Foundation.NSUInteger): Foundation.NSUInteger;
+    class method AWFMapRectForTilePath(path: MapKit.MKTileOverlayPath): MapKit.MKMapRect;
+    class method AWFMapRectForCoordinateBounds(northwest: _LocationEssentials.CLLocationCoordinate2D; southeast: _LocationEssentials.CLLocationCoordinate2D; zoomLevel: Foundation.NSUInteger): MapKit.MKMapRect;
+    class method AWFMapTilePathForMapRect(mapRect: MapKit.MKMapRect; zoomLevel: Foundation.NSUInteger): MapKit.MKTileOverlayPath;
+    class method AWFMapTilePathForCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D; zoomLevel: Foundation.NSUInteger): MapKit.MKTileOverlayPath;
+    class method AWFZoomLevelForZoomScale(zoomScale: MapKit.MKZoomScale): Foundation.NSUInteger;
+    class method AWFMapZoomScale(mapView: MapKit.MKMapView): MapKit.MKZoomScale;
+    class method AWFMapMercatorTileOriginForMapRect(mapRect: MapKit.MKMapRect): CoreFoundation.CGPoint;
+    class method AWFMapTilePathToCoordinate(path: MapKit.MKTileOverlayPath; zoomLevel: Foundation.NSUInteger): _LocationEssentials.CLLocationCoordinate2D;
+    class method AWFTopLeftCoordinateForMapRect(mapRect: MapKit.MKMapRect): _LocationEssentials.CLLocationCoordinate2D;
+    class method AWFBottomRightCoordinateForMapRect(mapRect: MapKit.MKMapRect): _LocationEssentials.CLLocationCoordinate2D;
+    class method AWFCenterCoordinateForMapRect(mapRect: MapKit.MKMapRect): _LocationEssentials.CLLocationCoordinate2D;
+    class method AWFSizeForCoordinateBounds(northwest: _LocationEssentials.CLLocationCoordinate2D; southeast: _LocationEssentials.CLLocationCoordinate2D; zoomScale: MapKit.MKZoomScale): CoreFoundation.CGSize;
+    class var AWFLayerGroupRaster: AWFLayerGroup;
+    class var AWFLayerGroupPoint: AWFLayerGroup;
+    class var AWFLayerGroupShape: AWFLayerGroup;
+    class var AWFLayerGroupFuture: AWFLayerGroup;
+    class var AWFLayerGroupText: AWFLayerGroup;
+    class var AWFLayerGroupBase: AWFLayerGroup;
+    class var AWFLayerGroupOverlay: AWFLayerGroup;
+    class var AWFLayerGroupMask: AWFLayerGroup;
+    class var kAWFCalloutViewRepositionDelayForUIScrollView: Foundation.NSTimeInterval;
+    class var AWFWeatherMapWillStartAnimating: Foundation.NSString;
+    class var AWFWeatherMapDidStartAnimating: Foundation.NSString;
+    class var AWFWeatherMapDidStopAnimating: Foundation.NSString;
+    class var AWFMapLayerRadar: AWFMapLayer;
+    class var AWFMapLayerRadarDerived: AWFMapLayer;
+    class var AWFMapLayerSatellite: AWFMapLayer;
+    class var AWFMapLayerSatelliteGeocolor: AWFMapLayer;
+    class var AWFMapLayerSatelliteInfraredColor: AWFMapLayer;
+    class var AWFMapLayerSatelliteInfraredColorUS: AWFMapLayer;
+    class var AWFMapLayerSatelliteVisible: AWFMapLayer;
+    class var AWFMapLayerSatelliteWaterVapor: AWFMapLayer;
+    class var AWFMapLayerFutureDewPoints: AWFMapLayer;
+    class var AWFMapLayerFutureFeelsLike: AWFMapLayer;
+    class var AWFMapLayerFutureHeatIndex: AWFMapLayer;
+    class var AWFMapLayerFutureHumidity: AWFMapLayer;
+    class var AWFMapLayerFutureIce: AWFMapLayer;
+    class var AWFMapLayerFutureJetStream: AWFMapLayer;
+    class var AWFMapLayerFuturePrecip: AWFMapLayer;
+    class var AWFMapLayerFuturePrecip1Hour: AWFMapLayer;
+    class var AWFMapLayerFuturePrecip6Hour: AWFMapLayer;
+    class var AWFMapLayerFutureRadar: AWFMapLayer;
+    class var AWFMapLayerFutureRoadConditions: AWFMapLayer;
+    class var AWFMapLayerFutureRoadConditionsIndex: AWFMapLayer;
+    class var AWFMapLayerFutureRoadConditionsIndexMidterm: AWFMapLayer;
+    class var AWFMapLayerFutureRoadConditionsMidterm: AWFMapLayer;
+    class var AWFMapLayerFutureSatellite: AWFMapLayer;
+    class var AWFMapLayerFutureSnow: AWFMapLayer;
+    class var AWFMapLayerFutureSnow10To1: AWFMapLayer;
+    class var AWFMapLayerFutureSnow1Hour: AWFMapLayer;
+    class var AWFMapLayerFutureSnow1Hour10To1: AWFMapLayer;
+    class var AWFMapLayerFutureSnow1HourKuchera: AWFMapLayer;
+    class var AWFMapLayerFutureSnowDepth: AWFMapLayer;
+    class var AWFMapLayerFutureSnowKuchera: AWFMapLayer;
+    class var AWFMapLayerFutureSurfaceAnalysis: AWFMapLayer;
+    class var AWFMapLayerFutureSurfaceAnalysisFronts: AWFMapLayer;
+    class var AWFMapLayerFutureSurfaceAnalysisPressure: AWFMapLayer;
+    class var AWFMapLayerFutureSurfacePressure: AWFMapLayer;
+    class var AWFMapLayerFutureSurfacePressureIsobars: AWFMapLayer;
+    class var AWFMapLayerFutureTemperatures: AWFMapLayer;
+    class var AWFMapLayerFutureTemperaturesMax: AWFMapLayer;
+    class var AWFMapLayerFutureTemperaturesMin: AWFMapLayer;
+    class var AWFMapLayerFutureVisibility: AWFMapLayer;
+    class var AWFMapLayerFutureWindChill: AWFMapLayer;
+    class var AWFMapLayerFutureWindGusts: AWFMapLayer;
+    class var AWFMapLayerFutureWindSpeeds: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesBreakPoints: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesForecastErrorCones: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesForecastLines: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesForecastPointIcons: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesForecastPoints: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesInvests: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesInvestsNames: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesInvestsPositionIcons: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesInvestsPositions: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesNames: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesPositionIcons: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesPositions: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesTrackLines: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesTrackPointIcons: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclonesTrackPoints: AWFMapLayer;
+    class var AWFMapLayerAdvisories: AWFMapLayer;
+    class var AWFMapLayerFiresObsIcons: AWFMapLayer;
+    class var AWFMapLayerFiresObsPoints: AWFMapLayer;
+    class var AWFMapLayerLightningStrikeDensity: AWFMapLayer;
+    class var AWFMapLayerLightningStrikes15Minute: AWFMapLayer;
+    class var AWFMapLayerLightningStrikes15MinuteIcons: AWFMapLayer;
+    class var AWFMapLayerLightningStrikes5Minute: AWFMapLayer;
+    class var AWFMapLayerLightningStrikes5MinuteIcons: AWFMapLayer;
+    class var AWFMapLayerDewPoints: AWFMapLayer;
+    class var AWFMapLayerFeelsLike: AWFMapLayer;
+    class var AWFMapLayerHeatIndex: AWFMapLayer;
+    class var AWFMapLayerHumidity: AWFMapLayer;
+    class var AWFMapLayerPrecip: AWFMapLayer;
+    class var AWFMapLayerPrecip14Day: AWFMapLayer;
+    class var AWFMapLayerPrecip180Day: AWFMapLayer;
+    class var AWFMapLayerPrecip1Day: AWFMapLayer;
+    class var AWFMapLayerPrecip1Hour: AWFMapLayer;
+    class var AWFMapLayerPrecip30Day: AWFMapLayer;
+    class var AWFMapLayerPrecip60Day: AWFMapLayer;
+    class var AWFMapLayerPrecip7Day: AWFMapLayer;
+    class var AWFMapLayerPrecip90Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart14Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart180Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart1Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart30Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart60Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart7Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepart90Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartMTD: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent14Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent180Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent1Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent30Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent60Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent7Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercent90Day: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercentMTD: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercentWYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartPercentYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartWYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipDepartYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipMTD: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals14Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals180Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals1Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals30Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals60Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals7Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormals90Day: AWFMapLayer;
+    class var AWFMapLayerPrecipNormalsMTD: AWFMapLayer;
+    class var AWFMapLayerPrecipNormalsWYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipNormalsYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipWYTD: AWFMapLayer;
+    class var AWFMapLayerPrecipYTD: AWFMapLayer;
+    class var AWFMapLayerSnowDepth: AWFMapLayer;
+    class var AWFMapLayerSnowDepthGlobal: AWFMapLayer;
+    class var AWFMapLayerSurfaceAnalysis: AWFMapLayer;
+    class var AWFMapLayerSurfaceAnalysisFronts: AWFMapLayer;
+    class var AWFMapLayerSurfaceAnalysisPressure: AWFMapLayer;
+    class var AWFMapLayerTemperatures: AWFMapLayer;
+    class var AWFMapLayerVisibility: AWFMapLayer;
+    class var AWFMapLayerWindChill: AWFMapLayer;
+    class var AWFMapLayerWindDirection: AWFMapLayer;
+    class var AWFMapLayerWindGusts: AWFMapLayer;
+    class var AWFMapLayerWindSpeeds: AWFMapLayer;
+    class var AWFMapLayerFiresDryLightningOutlook: AWFMapLayer;
+    class var AWFMapLayerPrecipOutlook6To10Day: AWFMapLayer;
+    class var AWFMapLayerPrecipOutlook8To14Day: AWFMapLayer;
+    class var AWFMapLayerTempOutlook6To10Day: AWFMapLayer;
+    class var AWFMapLayerTempOutlook8To14Day: AWFMapLayer;
+    class var AWFMapLayerRoadConditions: AWFMapLayer;
+    class var AWFMapLayerRoadConditionsIndex: AWFMapLayer;
+    class var AWFMapLayerBaseBlueMarble: AWFMapLayer;
+    class var AWFMapLayerBaseFlat: AWFMapLayer;
+    class var AWFMapLayerBaseTerrain: AWFMapLayer;
+    class var AWFMapLayerOverlayAdmin: AWFMapLayer;
+    class var AWFMapLayerOverlayAdminCities: AWFMapLayer;
+    class var AWFMapLayerOverlayCounties: AWFMapLayer;
+    class var AWFMapLayerOverlayInterstates: AWFMapLayer;
+    class var AWFMapLayerOverlayRivers: AWFMapLayer;
+    class var AWFMapLayerOverlayRoads: AWFMapLayer;
+    class var AWFMapLayerOverlayStates: AWFMapLayer;
+    class var AWFMapLayerOverlayStatesOutlines: AWFMapLayer;
+    class var AWFMapLayerMaskClipUSBlueMarble: AWFMapLayer;
+    class var AWFMapLayerMaskClipUSFlat: AWFMapLayer;
+    class var AWFMapLayerMaskClipUSTerrain: AWFMapLayer;
+    class var AWFMapLayerMaskLandBlueMarble: AWFMapLayer;
+    class var AWFMapLayerMaskLandFlat: AWFMapLayer;
+    class var AWFMapLayerMaskLandTerrain: AWFMapLayer;
+    class var AWFMapLayerMaskLandUSFlat: AWFMapLayer;
+    class var AWFMapLayerMaskWaterDepth: AWFMapLayer;
+    class var AWFMapLayerMaskWaterFlat: AWFMapLayer;
+    class var AWFMapLayerSeaSurfaceTemps: AWFMapLayer;
+    class var AWFMapLayerAmpConvectiveOutlook: AWFMapLayer;
+    class var AWFMapLayerAmpDroughtIndex: AWFMapLayer;
+    class var AWFMapLayerAmpFireOutlook: AWFMapLayer;
+    class var AWFMapLayerAmpLightningStrikes: AWFMapLayer;
+    class var AWFMapLayerAmpStormCells: AWFMapLayer;
+    class var AWFMapLayerAmpStormReports: AWFMapLayer;
+    class var AWFMapLayerAmpTropicalCyclones: AWFMapLayer;
+    class var AWFMapLayerAmpWarnings: AWFMapLayer;
+    class var AWFFutureLayerPrefix: Foundation.NSString;
+    class var AWFMapLayerAirQuality: AWFMapLayer;
+    class var AWFMapLayerEarthquakes: AWFMapLayer;
+    class var AWFMapLayerFires: AWFMapLayer;
+    class var AWFMapLayerLightningStrikes: AWFMapLayer;
+    class var AWFMapLayerRecords: AWFMapLayer;
+    class var AWFMapLayerRivers: AWFMapLayer;
+    class var AWFMapLayerStormCells: AWFMapLayer;
+    class var AWFMapLayerStormReports: AWFMapLayer;
+    class var AWFMapLayerTropicalCyclones: AWFMapLayer;
+    class var AWFMapLayerWarnings: AWFMapLayer;
+    class var AWFMapLayerConvectiveOutlook: AWFMapLayer;
+    class var AWFMapLayerDroughtIndex: AWFMapLayer;
+    class var AWFMapLayerFireOutlook: AWFMapLayer;
+    class var AWFMapLayerTropicalBreakpoints: AWFMapLayer;
+    class var AWFTileDidFailLoading: Foundation.NSString;
+    class var AWFRasterBlendModeNone: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSource: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDest: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSourceOver: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDestOver: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSourceIn: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDestIn: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSourceOut: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDestOut: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSourceAtop: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDestAtop: AWFRasterBlendMode;
+    class var AWFRasterBlendModePlus: AWFRasterBlendMode;
+    class var AWFRasterBlendModeMinus: AWFRasterBlendMode;
+    class var AWFRasterBlendModeMultiply: AWFRasterBlendMode;
+    class var AWFRasterBlendModeScreen: AWFRasterBlendMode;
+    class var AWFRasterBlendModeOverlay: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDarken: AWFRasterBlendMode;
+    class var AWFRasterBlendModeLighten: AWFRasterBlendMode;
+    class var AWFRasterBlendModeColorDodge: AWFRasterBlendMode;
+    class var AWFRasterBlendModeColorBurn: AWFRasterBlendMode;
+    class var AWFRasterBlendModeHardLight: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSoftLight: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDifference: AWFRasterBlendMode;
+    class var AWFRasterBlendModeExclusion: AWFRasterBlendMode;
+    class var AWFRasterBlendModeContrast: AWFRasterBlendMode;
+    class var AWFRasterBlendModeInvert: AWFRasterBlendMode;
+    class var AWFRasterBlendModeInvertRGB: AWFRasterBlendMode;
+    class var AWFRasterBlendModeGrainMerge: AWFRasterBlendMode;
+    class var AWFRasterBlendModeGrainExtract: AWFRasterBlendMode;
+    class var AWFRasterBlendModeHue: AWFRasterBlendMode;
+    class var AWFRasterBlendModeSaturation: AWFRasterBlendMode;
+    class var AWFRasterBlendModeLinearDodge: AWFRasterBlendMode;
+    class var AWFRasterBlendModeLinearBurn: AWFRasterBlendMode;
+    class var AWFRasterBlendModeDivide: AWFRasterBlendMode;
+    class var AWFRasterMaskNone: AWFRasterMask;
+    class var AWFRasterMaskLandFlat: AWFRasterMask;
+    class var AWFRasterMaskLandBlueMarble: AWFRasterMask;
+    class var AWFRasterMaskLandTerrain: AWFRasterMask;
+    class var AWFRasterMaskWaterFlat: AWFRasterMask;
+    class var AWFRasterMaskWaterDepth: AWFRasterMask;
+    class var AWFRasterMaskLandUSFlat: AWFRasterMask;
+    class var AWFRasterMaskClipUSFlat: AWFRasterMask;
+    class var AWFRasterMaskClipUSBlueMarble: AWFRasterMask;
+    class var AWFRasterMaskClipUSTerrain: AWFRasterMask;
+    class var AWFRasterMaskRemoveWater: AWFRasterMask;
+    class var AWFRasterMaskRemoveLand: AWFRasterMask;
+    class var AWFRasterMaskRemoveLandNonUS: AWFRasterMask;
+    class var AWFRasterMapLayerWillChange: Foundation.NSString;
+    class var AWFRasterMapLayerDidChange: Foundation.NSString;
+    class method AWFMapLayerForWeatherDataType(weatherDataType: AerisWeatherKit.AWFWeatherDataType): AWFMapLayer;
+    class method AWFWeatherDataTypeForRasterLayerType(layerType: AWFMapLayer): AerisWeatherKit.AWFWeatherDataType;
+    class var AWFMapURLLayersWillChange: Foundation.NSString;
+    class var AWFMapURLLayersDidChange: Foundation.NSString;
+    class var AWFMapURLDateWillChange: Foundation.NSString;
+    class var AWFMapURLDateDidChange: Foundation.NSString;
+    class var AWFAirQualityAnnotationTypeGood: AWFAirQualityAnnotationType;
+    class var AWFAirQualityAnnotationTypeModerate: AWFAirQualityAnnotationType;
+    class var AWFAirQualityAnnotationTypeSensitive: AWFAirQualityAnnotationType;
+    class var AWFAirQualityAnnotationTypeUnhealthy: AWFAirQualityAnnotationType;
+    class var AWFAirQualityAnnotationTypeVeryUnhealthy: AWFAirQualityAnnotationType;
+    class var AWFAirQualityAnnotationTypeHazardous: AWFAirQualityAnnotationType;
+    class var AWFEarthquakeAnnotationTypeMini: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeMinor: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeLight: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeModerate: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeStrong: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeMajor: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeGreat: AWFEarthquakeAnnotationType;
+    class var AWFEarthquakeAnnotationTypeCatastrophic: AWFEarthquakeAnnotationType;
+    class var AWFFireAnnotationTypeSmall: AWFFireAnnotationType;
+    class var AWFFireAnnotationTypeMedium: AWFFireAnnotationType;
+    class var AWFFireAnnotationTypeLarge: AWFFireAnnotationType;
+    class var AWFFireAnnotationTypeCritical: AWFFireAnnotationType;
+    class var AWFLightningStrikeAnnotationTypeAge15: AWFLightningStrikeAnnotationType;
+    class var AWFLightningStrikeAnnotationTypeAge15To30: AWFLightningStrikeAnnotationType;
+    class var AWFLightningStrikeAnnotationTypeAge30To45: AWFLightningStrikeAnnotationType;
+    class var AWFLightningStrikeAnnotationTypeAge45To60: AWFLightningStrikeAnnotationType;
+    class var AWFLightningStrikeAnnotationTypeAge60: AWFLightningStrikeAnnotationType;
+    class var AWFRecordAnnotationTypePrecip: AWFRecordAnnotationType;
+    class var AWFRecordAnnotationTypeSnow: AWFRecordAnnotationType;
+    class var AWFRecordAnnotationTypeMaxTemp: AWFRecordAnnotationType;
+    class var AWFRecordAnnotationTypeMinTemp: AWFRecordAnnotationType;
+    class var AWFRecordAnnotationTypeHighMinTemp: AWFRecordAnnotationType;
+    class var AWFRecordAnnotationTypeLowMaxTemp: AWFRecordAnnotationType;
+    class var AWFRiverAnnotationTypeMajor: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeModerate: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeMinor: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeNearFlood: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeNoFlood: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeNotDefined: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeLowWater: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeOldData: AWFRiverAnnotationType;
+    class var AWFRiverAnnotationTypeOutOfService: AWFRiverAnnotationType;
+    class var AWFStormCellAnnotationTypeGeneral: AWFStormCellAnnotationType;
+    class var AWFStormCellAnnotationTypeHail: AWFStormCellAnnotationType;
+    class var AWFStormCellAnnotationTypeRotating: AWFStormCellAnnotationType;
+    class var AWFStormCellAnnotationTypeTornadic: AWFStormCellAnnotationType;
+    class var AWFStormReportAnnotationTypeAvalanche: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeBlizzard: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeFire: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeFlood: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeFog: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeIce: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeHail: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeLightning: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeRain: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeSnow: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeTides: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeTornado: AWFStormReportAnnotationType;
+    class var AWFStormReportAnnotationTypeWind: AWFStormReportAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeLow: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeDepression: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeStorm: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeCat1: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeCat2: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeCat3: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeCat4: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeCat5: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeTyphoon: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalCycloneAnnotationTypeSuperTyphoon: AWFTropicalCycloneAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeLow: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeDepression: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeStorm: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeCat1: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeCat2: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeCat3: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeCat4: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeCat5: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeTyphoon: AWFTropicalSystemAnnotationType;
+    class var AWFTropicalSystemAnnotationTypeSuperTyphoon: AWFTropicalSystemAnnotationType;
+    class var AWFWarningPolygonTypeFlood: AWFWarningPolygonType;
+    class var AWFWarningPolygonTypeSevereStorm: AWFWarningPolygonType;
+    class var AWFWarningPolygonTypeTornado: AWFWarningPolygonType;
+    class var AWFTropicalBreakpointPolygonTypeTropicalStormWatch: AWFTropicalBreakpointPolygonType;
+    class var AWFTropicalBreakpointPolygonTypeTropicalStormWarning: AWFTropicalBreakpointPolygonType;
+    class var AWFTropicalBreakpointPolygonTypeHurricaneWatch: AWFTropicalBreakpointPolygonType;
+    class var AWFTropicalBreakpointPolygonTypeHurricaneWarning: AWFTropicalBreakpointPolygonType;
+    class method AWFLegendRangeMake(min: CoreFoundation.CGFloat; max: CoreFoundation.CGFloat): AWFLegendRange;
+    class method AWFDataScaleMake(min: CoreFoundation.CGFloat; max: CoreFoundation.CGFloat; interval: CoreFoundation.CGFloat): AWFDataScale;
+    class var AWFDataScaleZero: AWFDataScale;
+    class var AWFLegendCode1HourPrecip: AWFLegendCode;
+    class var AWFLegendCode1HourRain: AWFLegendCode;
+    class var AWFLegendCodeAccumulatedPrecipDeparturePercent: AWFLegendCode;
+    class var AWFLegendCodeAccumulatedPrecipDeparture: AWFLegendCode;
+    class var AWFLegendCodeAccumulatedPrecipDepartureYear: AWFLegendCode;
+    class var AWFLegendCodeAccumulatedPrecip: AWFLegendCode;
+    class var AWFLegendCodeAccumulatedPrecip180Day: AWFLegendCode;
+    class var AWFLegendCodeAccumulatedPrecipYear: AWFLegendCode;
+    class var AWFLegendCodeAdvisories: AWFLegendCode;
+    class var AWFLegendCodeAirQualityIndex: AWFLegendCode;
+    class var AWFLegendCodeChlorophyll: AWFLegendCode;
+    class var AWFLegendCodeConvectiveOutlook: AWFLegendCode;
+    class var AWFLegendCodeConvectiveHail: AWFLegendCode;
+    class var AWFLegendCodeConvectiveTornadic: AWFLegendCode;
+    class var AWFLegendCodeConvectiveWind: AWFLegendCode;
+    class var AWFLegendCodeDewPoints: AWFLegendCode;
+    class var AWFLegendCodeDroughtMonitor: AWFLegendCode;
+    class var AWFLegendCodeFireOutlook: AWFLegendCode;
+    class var AWFLegendCodeFuturePrecip: AWFLegendCode;
+    class var AWFLegendCodeFutureSnow: AWFLegendCode;
+    class var AWFLegendCodeHeatIndex: AWFLegendCode;
+    class var AWFLegendCodeHeatIndexDeparture: AWFLegendCode;
+    class var AWFLegendCodeHumidity: AWFLegendCode;
+    class var AWFLegendCodeJetStream: AWFLegendCode;
+    class var AWFLegendCodeLightningStrikes15Min: AWFLegendCode;
+    class var AWFLegendCodeLightningStrikeDensity: AWFLegendCode;
+    class var AWFLegendCodePOP: AWFLegendCode;
+    class var AWFLegendCodePrecipOutlook: AWFLegendCode;
+    class var AWFLegendCodePressure: AWFLegendCode;
+    class var AWFLegendCodeRadar: AWFLegendCode;
+    class var AWFLegendCodeRadarIce: AWFLegendCode;
+    class var AWFLegendCodeRadarRain: AWFLegendCode;
+    class var AWFLegendCodeRadarSnow: AWFLegendCode;
+    class var AWFLegendCodeRivers: AWFLegendCode;
+    class var AWFLegendCodeRoadConditions: AWFLegendCode;
+    class var AWFLegendCodeRoadConditionsIndex: AWFLegendCode;
+    class var AWFLegendCodeSatelliteInfrared: AWFLegendCode;
+    class var AWFLegendCodeSatelliteWaterVapor: AWFLegendCode;
+    class var AWFLegendCodeSnowDepth: AWFLegendCode;
+    class var AWFLegendCodeStormCells: AWFLegendCode;
+    class var AWFLegendCodeStormReports: AWFLegendCode;
+    class var AWFLegendCodeTempOutlook: AWFLegendCode;
+    class var AWFLegendCodeTemperatures: AWFLegendCode;
+    class var AWFLegendCodeTropical: AWFLegendCode;
+    class var AWFLegendCodeTropicalBreakpoints: AWFLegendCode;
+    class var AWFLegendCodeTropicalOutlook: AWFLegendCode;
+    class var AWFLegendCodeVisibility: AWFLegendCode;
+    class var AWFLegendCodeWaveHeights: AWFLegendCode;
+    class var AWFLegendCodeWindChill: AWFLegendCode;
+    class var AWFLegendCodeWinds: AWFLegendCode;
+    class var AWFLegendMetadataLoaded: Foundation.NSString;
+    class var AWFMKTileSourceNeedsRedraw: Foundation.NSString;
+  end;
+
+  AerisMapKitCategory = public extension class(MapKit.MKMapView)
+  public
+    method awf_zoomLevel: Foundation.NSUInteger; virtual;
+    method awf_zoomScale: MapKit.MKZoomScale; virtual;
+    [NonSwiftOnly]
+    method awf_setCenterCoordinate(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) zoomLevel(zoomLevel: Foundation.NSUInteger) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_setCenter(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) zoomLevel(zoomLevel: Foundation.NSUInteger) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method awf_coordinateByOffsettingCenterCoordinate(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) offset(offset: UIKit.UIOffset) zoomLevel(zoomLevel: Foundation.NSUInteger): _LocationEssentials.CLLocationCoordinate2D; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_coordinate(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) offset(offset: UIKit.UIOffset) zoomLevel(zoomLevel: Foundation.NSUInteger): _LocationEssentials.CLLocationCoordinate2D; virtual;
+    method awf_northwestCoordinate: _LocationEssentials.CLLocationCoordinate2D; virtual;
+    method awf_southwestCoordinate: _LocationEssentials.CLLocationCoordinate2D; virtual;
+    method awf_northeastCoordinate: _LocationEssentials.CLLocationCoordinate2D; virtual;
+    method awf_southeastCoordinate: _LocationEssentials.CLLocationCoordinate2D; virtual;
+    [NonSwiftOnly]
+    method awf_tileXYForCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D) zoomLevel(zoomLevel: Foundation.NSUInteger): CoreFoundation.CGPoint; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_tileXY(coord: _LocationEssentials.CLLocationCoordinate2D) zoomLevel(zoomLevel: Foundation.NSUInteger): CoreFoundation.CGPoint; virtual;
+    [NonSwiftOnly]
+    method af_coordinateBoundsForTileAtX(x: Foundation.NSUInteger) y(y: Foundation.NSUInteger): AWFMapCoordinateBounds; virtual;
+    [Alias]
+    [SwiftOnly]
+    method af_coordinateBoundsForTile(x: Foundation.NSUInteger) y(y: Foundation.NSUInteger): AWFMapCoordinateBounds; virtual;
+  end;
+
+  AWFAirQualityAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  end;
+
+  AWFAirQualityAnnotationType = public Foundation.NSString;
+
+  AWFAmpTileSource = public class(AWFTileSource)
+  public
+    property tileURL: AWFMapTileURL read write;
+  end;
+
+  AWFAmpTileSourceProvider = public class(Foundation.NSObject)
+  public
+    property timestamp: Foundation.NSDate read write;
+    property forecastModelType: AerisWeatherKit.AWFForecastModelType read write;
+    property maximumIntervalsForAnimation: Foundation.NSUInteger read write;
+    property tileLayer: AWFAmpTileSource read;
+    property textTileLayer: AWFAmpTileSource read;
+    property futureTileLayer: AWFAmpTileSource read;
+    property futureTextTileLayer: AWFAmpTileSource read;
+    property shouldUseRetinaImagery: rtl.BOOL read write;
+    property shouldUseRetinaImageryForAnimation: rtl.BOOL read write;
+    property layerMetadata: AWFMapLayersMetadata read;
+    property &delegate: nullable IAWFAmpTileSourceProviderDelegate read write;
+    [NonSwiftOnly]
+    method initWithWeatherMap(weatherMap: AWFWeatherMap): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withWeatherMap(weatherMap: AWFWeatherMap): RemObjects.Oxygene.System.instancetype;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
+    method addRasterLayer(layer: AWFRasterMapLayer); virtual;
+    method addRasterLayers(layers: Foundation.NSArray<AWFRasterMapLayer>); virtual;
+    method addRasterLayer(layer: AWFRasterMapLayer) atIndex(&index: Foundation.NSInteger); virtual;
+    [NonSwiftOnly]
+    method addRasterLayer(layer: AWFRasterMapLayer) aboveLayer(otherLayer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method addRasterLayer(layer: AWFRasterMapLayer) above(otherLayer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method addRasterLayer(layer: AWFRasterMapLayer) belowLayer(otherLayer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method addRasterLayer(layer: AWFRasterMapLayer) below(otherLayer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method addRasterLayerBelowAllLayers(layer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method addRasterLayer(layer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method bringRasterLayerToTop(layer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method bringRasterLayer(layer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method pushRasterLayerToBottom(layer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method pushRasterLayer(layer: AWFRasterMapLayer); virtual;
+    method moveRasterLayer(layer: AWFRasterMapLayer) toIndex(&index: Foundation.NSInteger); virtual;
+    [NonSwiftOnly]
+    method moveRasterLayer(layer: AWFRasterMapLayer) aboveLayer(otherLayer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method moveRasterLayer(layer: AWFRasterMapLayer) above(otherLayer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method moveRasterLayer(layer: AWFRasterMapLayer) belowLayer(otherLayer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method moveRasterLayer(layer: AWFRasterMapLayer) below(otherLayer: AWFRasterMapLayer); virtual;
+    method removeRasterLayer(layer: AWFRasterMapLayer); virtual;
+    method removeRasterLayers(layers: Foundation.NSArray<AWFRasterMapLayer>); virtual;
+    method containsLayerType(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    method containsRasterLayer(layer: AWFRasterMapLayer): rtl.BOOL; virtual;
+    [NonSwiftOnly]
+    method rasterLayerForLayerType(layerType: AWFMapLayer): nullable AWFRasterMapLayer; virtual;
+    [Alias]
+    [SwiftOnly]
+    method rasterLayer(layerType: AWFMapLayer): nullable AWFRasterMapLayer; virtual;
+    method addTextLayer(layer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method addTextLayerForRasterLayer(layer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method addTextLayer(layer: AWFRasterMapLayer); virtual;
+    method removeTextLayer(layer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method removeTextLayerForRasterLayer(layer: AWFRasterMapLayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method removeTextLayer(layer: AWFRasterMapLayer); virtual;
+    [NonSwiftOnly]
+    method textLayerForLayerType(layerType: AWFMapLayer): nullable AWFRasterMapLayer; virtual;
+    [Alias]
+    [SwiftOnly]
+    method textLayer(layerType: AWFMapLayer): nullable AWFRasterMapLayer; virtual;
+    [NonSwiftOnly]
+    method updateLayersForDate(date: Foundation.NSDate); virtual;
+    [Alias]
+    [SwiftOnly]
+    method updateLayers(date: Foundation.NSDate); virtual;
+    method setNeedsAnimationIntervalUpdate; virtual;
+  end;
+
+  AWFAmpTileSourceProviderDelegate = public IAWFAmpTileSourceProviderDelegate;
+
+  AWFAnimatableOverlay = public IAWFAnimatableOverlay;
+
+  AWFAnimation = public class(Foundation.NSObject)
+  public
+    property startDate: nullable Foundation.NSDate read write;
+    property fromTime: nullable Foundation.NSDate read write;
+    property endDate: nullable Foundation.NSDate read write;
+    property toTime: nullable Foundation.NSDate read write;
+    property duration: CoreFoundation.CGFloat read write;
+    property endDelay: CoreFoundation.CGFloat read write;
+    property repeatCount: Foundation.NSInteger read write;
+    property totalTime: Foundation.NSTimeInterval read;
+    property currentTime: nullable Foundation.NSDate read;
+    property containsFutureTime: rtl.BOOL read;
+    property timeline: nullable AWFAnimationTimeline read write;
+    property currentBoundsForData: AWFMapCoordinateBounds read write;
+    property animating: rtl.BOOL read;
+    property loading: rtl.BOOL read;
+    property ready: rtl.BOOL read;
+    property played: rtl.BOOL read;
+    property enabled: rtl.BOOL read write;
+    property dataSource: nullable IAWFAnimationDataSource read write;
+    property &delegate: nullable IAWFAnimationDelegate read write;
+    [NonSwiftOnly]
+    method initWithStartDate(startDate: Foundation.NSDate) endDate(endDate: Foundation.NSDate): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withStartDate(startDate: Foundation.NSDate) endDate(endDate: Foundation.NSDate): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithTimeIntervalBeforeNow(intervalBeforeNow: Foundation.NSTimeInterval): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withTimeIntervalBeforeNow(intervalBeforeNow: Foundation.NSTimeInterval): RemObjects.Oxygene.System.instancetype;
+    method start; virtual;
+    method stop; virtual;
+    method pause; virtual;
+    method restart; virtual;
+    [NonSwiftOnly]
+    method goToPosition(position: CoreFoundation.CGFloat); virtual;
+    [Alias]
+    [SwiftOnly]
+    method go(position: CoreFoundation.CGFloat); virtual;
+    [NonSwiftOnly]
+    method goToTime(date: Foundation.NSDate); virtual;
+    [Alias]
+    [SwiftOnly]
+    method go(date: Foundation.NSDate); virtual;
+    [NonSwiftOnly]
+    method goToTime(date: Foundation.NSDate) stop(stop: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method go(date: Foundation.NSDate) stop(stop: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method goToTimeIntervalWithOffset(timeOffset: Foundation.NSTimeInterval); virtual;
+    [Alias]
+    [SwiftOnly]
+    method goToTimeInterval(timeOffset: Foundation.NSTimeInterval); virtual;
+    method reloadData; virtual;
+    method reset; virtual;
+  end;
+
+  AWFAnimationDataSource = public IAWFAnimationDataSource;
+
+  AWFAnimationDelegate = public IAWFAnimationDelegate;
+
+  AWFAnimationTimeline = public class(AWFAnimation)
+  public
+    property animations: Foundation.NSArray<AWFAnimation> read;
+    method addAnimations(animations: Foundation.NSArray<AWFAnimation>); virtual;
+    method removeAnimations(animations: Foundation.NSArray<AWFAnimation>); virtual;
+  end;
+
+  AWFAnnotation = public IAWFAnnotation;
+
+  AWFAnnotationPriority = public enum ([NonSwiftOnly] AWFAnnotationPriorityDefault = 0, 
+                                      [NonSwiftOnly] &Default = 0, 
+                                      [SwiftOnly] &default = 0, 
+                                      [NonSwiftOnly] AWFAnnotationPriorityHigh = 1, 
+                                      [NonSwiftOnly] High = 1, 
+                                      [SwiftOnly] high = 1);
+
+  AWFAnnotationStyle = public class(AWFMapItemStyle)
+  public
+    property radius: CoreFoundation.CGFloat read write;
+    property image: nullable UIKit.UIImage read write;
+    property imageEdgeInsets: UIKit.UIEdgeInsets read write;
+    property resizesImageToBounds: rtl.BOOL read write;
+    property showsPoint: rtl.BOOL read write;
+    property filled: rtl.BOOL read write;
+    property centerOffset: CoreFoundation.CGPoint read write;
+    property enabled: rtl.BOOL read write;
+    property priority: AWFAnnotationPriority read write;
+    property calloutFormatter: method(annotation: IAWFAnnotation) read;
+    property canShowCallout: rtl.BOOL read write;
+    property animatable: rtl.BOOL read write;
+    property shouldAnimate: rtl.BOOL read write;
+    property animationSecondsToHideAfterDisplaying: Foundation.NSTimeInterval read write;
+    property transform: QuartzCore.CATransform3D read write;
+    property inAnimation: nullable QuartzCore.CAAnimation read write;
+    property outAnimation: nullable QuartzCore.CAAnimation read write;
+    property icon: nullable UIKit.UIImage read write;
+    [NonSwiftOnly]
+    class method styleWithRadius(radius: CoreFoundation.CGFloat) fillColor(fillColor: UIKit.UIColor) strokeColor(strokeColor: UIKit.UIColor) strokeWidth(strokeWidth: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method style(radius: CoreFoundation.CGFloat) fillColor(fillColor: UIKit.UIColor) strokeColor(strokeColor: UIKit.UIColor) strokeWidth(strokeWidth: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withRadius(radius: CoreFoundation.CGFloat) fillColor(fillColor: UIKit.UIColor) strokeColor(strokeColor: UIKit.UIColor) strokeWidth(strokeWidth: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    class method styleWithImage(image: UIKit.UIImage): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method style(image: UIKit.UIImage): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withImage(image: UIKit.UIImage): RemObjects.Oxygene.System.instancetype;
+    method imageFromStyle: nullable UIKit.UIImage; virtual;
+    method setCalloutFormatter(calloutFormatter: method(annotation: IAWFAnnotation)); virtual;
+    [NonSwiftOnly]
+    method applyPresentationAnimationToLayer(layer: QuartzCore.CALayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method applyPresentationAnimation(layer: QuartzCore.CALayer); virtual;
+    [NonSwiftOnly]
+    method applyDismissAnimationToLayer(layer: QuartzCore.CALayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method applyDismissAnimation(layer: QuartzCore.CALayer); virtual;
+    [NonSwiftOnly]
+    class method defaultStyleForLayerType(layerType: AWFMapLayer): nullable rtl.id; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method defaultStyle(layerType: AWFMapLayer): nullable rtl.id; virtual;
+    property &in: nullable QuartzCore.CAAnimation read write;
+  end;
+
+  AWFAnnotationView = public IAWFAnnotationView;
+
+  AWFAppleMapStrategy = public class(Foundation.NSObject, IAWFMapStrategy, MapKit.IMKMapViewDelegate)
+  public
+    property strategyType: AWFMapStrategyType read;
+    property mapView: MapKit.MKMapView read write;
+    property config: AWFWeatherMapConfig read;
+    property overlayFactory: IAWFMapOverlayFactory read;
+    property callout: AWFMapCallout read;
+    property overlays: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property annotations: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property coordinateBounds: AWFMapCoordinateBounds read;
+    property centerCoordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property zoomLevel: Foundation.NSInteger read;
+    property animationContainerView: RemObjects.Oxygene.System.id read;
+    property &delegate: nullable IAWFMapStrategyDelegate read write;
+    [NonSwiftOnly]
+    method defaultAnnotationViewForAnnotation(annotation: MapKit.IMKAnnotation): MapKit.MKAnnotationView; virtual;
+    [Alias]
+    [SwiftOnly]
+    method defaultAnnotationView(annotation: MapKit.IMKAnnotation): MapKit.MKAnnotationView; virtual;
+    [NonSwiftOnly]
+    method defaultRendererForOverlay(overlay: MapKit.IMKOverlay): MapKit.MKOverlayRenderer; virtual;
+    [Alias]
+    [SwiftOnly]
+    method defaultRenderer(overlay: MapKit.IMKOverlay): MapKit.MKOverlayRenderer; virtual;
+    property center: _LocationEssentials.CLLocationCoordinate2D read;
+  end;
+
+  AWFArrowheadType = public enum ([NonSwiftOnly] AWFArrowheadTypeNone = 0, 
+                                  [NonSwiftOnly] None = 0, 
+                                  [SwiftOnly] none = 0, 
+                                  [NonSwiftOnly] AWFArrowheadTypeHead = 1, 
+                                  [NonSwiftOnly] Head = 1, 
+                                  [SwiftOnly] head = 1, 
+                                  [NonSwiftOnly] AWFArrowheadTypeTail = 2, 
+                                  [NonSwiftOnly] Tail = 2, 
+                                  [SwiftOnly] tail = 2);
+
+  AWFBarLegend = public class(Foundation.NSObject, IAWFLegendRenderer)
+  public
+    property config: AWFLegendConfig read write;
+    property orientation: AWFLegendOrientation read write;
+    property colorStops: Foundation.NSArray<AerisCoreUI.AWFColorStop> read write;
+    property scale: AWFDataScale read write;
+    property range: AWFLegendRange read write;
+    property style: AWFLegendStyle read write;
+    property metric: rtl.BOOL read write;
+    [NonSwiftOnly]
+    method initWithConfig(config: AWFLegendConfig): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withConfig(config: AWFLegendConfig): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method imageForSize(size: CoreFoundation.CGSize) insets(insets: UIKit.UIEdgeInsets): nullable UIKit.UIImage; virtual;
+    [Alias]
+    [SwiftOnly]
+    method image(size: CoreFoundation.CGSize) insets(insets: UIKit.UIEdgeInsets): nullable UIKit.UIImage; virtual;
+    method sizeThatFits: CoreFoundation.CGSize; virtual;
+    [NonSwiftOnly]
+    method sizeThatFitsConstrainedToWidth(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
+    [Alias]
+    [SwiftOnly]
+    method sizeThatFitsConstrained(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
+  end;
+
+  AWFBaseMapStyle = public enum ([NonSwiftOnly] AWFBaseMapStyleNone = 0, 
+                                [NonSwiftOnly] None = 0, 
+                                [SwiftOnly] none = 0, 
+                                [NonSwiftOnly] AWFBaseMapStyleFlat = 1, 
+                                [NonSwiftOnly] Flat = 1, 
+                                [SwiftOnly] flat = 1, 
+                                [NonSwiftOnly] AWFBaseMapStyleFlatDark = 2, 
+                                [NonSwiftOnly] FlatDark = 2, 
+                                [SwiftOnly] flatDark = 2, 
+                                [NonSwiftOnly] AWFBaseMapStyleTerrain = 3, 
+                                [NonSwiftOnly] Terrain = 3, 
+                                [SwiftOnly] terrain = 3);
+
+  AWFBasicControlView = public class(UIKit.UIView)
+  public
+    property playButton: UIKit.UIButton read;
+    property progressView: AerisCoreUI.AWFCircularProgressView read;
+    property dayLabel: UIKit.UILabel read;
+    property timeLabel: UIKit.UILabel read;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
+    property currentTime: Foundation.NSDate read write;
+    class method defaultFrame: CoreFoundation.CGRect; virtual;
+    method setProgress(progress: CoreFoundation.CGFloat) animated(animated: rtl.BOOL); virtual;
+    method showLoading(loading: rtl.BOOL); virtual;
+    property play: UIKit.UIButton read;
+  end;
+
+  AWFCalloutAnimation = public enum ([NonSwiftOnly] AWFCalloutAnimationBounce = 0, 
+                                    [NonSwiftOnly] Bounce = 0, 
+                                    [SwiftOnly] bounce = 0, 
+                                    [NonSwiftOnly] AWFCalloutAnimationFade = 1, 
+                                    [NonSwiftOnly] Fade = 1, 
+                                    [SwiftOnly] fade = 1, 
+                                    [NonSwiftOnly] AWFCalloutAnimationStretch = 2, 
+                                    [NonSwiftOnly] Stretch = 2, 
+                                    [SwiftOnly] stretch = 2);
+
+  AWFCalloutAnnotation = public IAWFCalloutAnnotation;
+
+  AWFCalloutArrowDirection = public enum ([NonSwiftOnly] AWFCalloutArrowDirectionUp = 1, 
+                                          [NonSwiftOnly] Up = 1, 
+                                          [SwiftOnly] up = 1, 
+                                          [NonSwiftOnly] AWFCalloutArrowDirectionDown = 2, 
+                                          [NonSwiftOnly] Down = 2, 
+                                          [SwiftOnly] down = 2, 
+                                          [NonSwiftOnly] AWFCalloutArrowDirectionAny = 3, 
+                                          [NonSwiftOnly] Any = 3, 
+                                          [SwiftOnly] any = 3);
+
+  AWFCalloutFormatter = public block(annotation: IAWFAnnotation);
+
+  AWFCalloutView = public class(UIKit.UIView)
+  public
+    property title: Foundation.NSString read write;
+    property subtitle: Foundation.NSString read write;
+    property leftAccessoryView: UIKit.UIView read write;
+    property rightAccessoryView: UIKit.UIView read write;
+    property permittedArrowDirection: AWFCalloutArrowDirection read write;
+    property currentArrowDirection: AWFCalloutArrowDirection read;
+    property constrainedInsets: UIKit.UIEdgeInsets read write;
+    property backgroundView: __AWFCalloutBackgroundView read write;
+    property &delegate: IAWFCalloutViewDelegate read write;
+    property titleView: UIKit.UIView read write;
+    property subtitleView: UIKit.UIView read write;
+    property contentView: UIKit.UIView read write;
+    property contentViewInset: UIKit.UIEdgeInsets read write;
+    property calloutOffset: CoreFoundation.CGPoint read write;
+    property presentAnimation: AWFCalloutAnimation read write;
+    property dismissAnimation: AWFCalloutAnimation read write;
+    class method platformCalloutView: AWFCalloutView; virtual;
+    [NonSwiftOnly]
+    method presentCalloutFromRect(rect: CoreFoundation.CGRect) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method presentCallout(rect: CoreFoundation.CGRect) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method presentCalloutFromRect(rect: CoreFoundation.CGRect) inLayer(layer: QuartzCore.CALayer) constrainedToLayer(constrainedLayer: QuartzCore.CALayer) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method presentCallout(rect: CoreFoundation.CGRect) &in(layer: QuartzCore.CALayer) constrainedTo(constrainedLayer: QuartzCore.CALayer) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method moveCalloutToRect(rect: CoreFoundation.CGRect) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView); virtual;
+    [Alias]
+    [SwiftOnly]
+    method moveCallout(rect: CoreFoundation.CGRect) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView); virtual;
+    [NonSwiftOnly]
+    method moveCalloutToRect(rect: CoreFoundation.CGRect) inLayer(layer: QuartzCore.CALayer) constrainedToLayer(constrainedLayer: QuartzCore.CALayer); virtual;
+    [Alias]
+    [SwiftOnly]
+    method moveCallout(rect: CoreFoundation.CGRect) &in(layer: QuartzCore.CALayer) constrainedTo(constrainedLayer: QuartzCore.CALayer); virtual;
+    method dismissCalloutAnimated(animated: rtl.BOOL); virtual;
+    method updateLayoutAnimated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method animationWithType(&type: AWFCalloutAnimation) presenting(presenting: rtl.BOOL): QuartzCore.CAAnimation; virtual;
+    [Alias]
+    [SwiftOnly]
+    method animation(&type: AWFCalloutAnimation) presenting(presenting: rtl.BOOL): QuartzCore.CAAnimation; virtual;
+    property current: AWFCalloutArrowDirection read;
+    property present: AWFCalloutAnimation read write;
+    property dismiss: AWFCalloutAnimation read write;
+  end;
+
+  AWFCalloutViewDelegate = public IAWFCalloutViewDelegate;
+
+  AWFCombinedSource = public class(AWFPointSource)
+  public
+    property overlays: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property polygons: Foundation.NSArray<IAWFPolygon> read;
+    property polylines: Foundation.NSArray<IAWFPolyline> read;
+    property overlayStyle: nullable rtl.id read write;
+    property styleProvider: nullable AWFDataRepresentableStyle read write;
+    property animations: Foundation.NSArray<AWFAnimation> read write;
+    property showAnnotationsDuringAnimation: rtl.BOOL read write;
+    property showOverlaysDuringAnimation: rtl.BOOL read write;
+    property showPolygonsDuringAnimation: rtl.BOOL read write;
+    property showPolylinesDuringAnimation: rtl.BOOL read write;
+    method overlayForIdentifier(identifier: Foundation.NSString): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    method polygonsForIdentifier(identifier: Foundation.NSString): Foundation.NSArray<IAWFPolygon>; virtual;
+    method polylinesForIdentifier(identifier: Foundation.NSString): Foundation.NSArray<IAWFPolyline>; virtual;
+  end;
+
+  AWFConvectiveOutlookPolygonStyle = public class(AWFPolygonStyle, IAWFGroupedStyle)
+  end;
+
+  AWFDataAnimation = public class(AWFAnimation)
+  public
+    property representableType: AWFDataRepresentableType read write;
+    property dataSource: nullable IAWFDataAnimationDataSource read write;
+    property &delegate: nullable IAWFDataAnimationDelegate read write;
+  end;
+
+  AWFDataAnimationDataSource = public IAWFDataAnimationDataSource;
+
+  AWFDataAnimationDelegate = public IAWFDataAnimationDelegate;
+
+  AWFDataLoading = public IAWFDataLoading;
+
+  AWFDataLoadingCompletion = public block();
+
+  AWFDataRepresentable = public IAWFDataRepresentable;
+
+  AWFDataRepresentableStyle = public class(Foundation.NSObject, IAWFStyleProvider)
+  public
+    property annotations: AWFMapItemStyle read write;
+    property overlays: AWFMapItemStyle read write;
+    property polygons: AWFMapItemStyle read write;
+    property polylines: AWFMapItemStyle read write;
+  end;
+
+  AWFDataRepresentableStyleProvider = public IAWFDataRepresentableStyleProvider;
+
+  AWFDataRepresentableType = public enum ([NonSwiftOnly] AWFDataRepresentableTypeOverlay = 0, 
+                                          [NonSwiftOnly] Overlay = 0, 
+                                          [SwiftOnly] overlay = 0, 
+                                          [NonSwiftOnly] AWFDataRepresentableTypeAnnotation = 1, 
+                                          [NonSwiftOnly] Annotation = 1, 
+                                          [SwiftOnly] annotation = 1, 
+                                          [NonSwiftOnly] AWFDataRepresentableTypePolygon = 2, 
+                                          [NonSwiftOnly] Polygon = 2, 
+                                          [SwiftOnly] polygon = 2, 
+                                          [NonSwiftOnly] AWFDataRepresentableTypePolyline = 3, 
+                                          [NonSwiftOnly] Polyline = 3, 
+                                          [SwiftOnly] polyline = 3);
+
+  AWFDataScale = public record
+  public
+    var min: CoreFoundation.CGFloat;
+    var max: CoreFoundation.CGFloat;
+    var interval: CoreFoundation.CGFloat;
+  end;
+
+  AWFDelegateProxy<T> = public class(Foundation.NSObject)
+  public
+    property silentWhenEmpty: rtl.BOOL read write;
+    method addDelegate(&delegate: T); virtual;
+    method removeDelegate(&delegate: T); virtual;
+    method removeAllDelegates; virtual;
+  end;
+
+  AWFDroughtIndexPolygonStyle = public class(AWFPolygonStyle, IAWFGroupedStyle)
+  end;
+
+  AWFEarthquakeAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  public
+    property ringColor: nullable UIKit.UIColor read write;
+    property ringWidth: CoreFoundation.CGFloat read write;
+    property showsRing: rtl.BOOL read write;
+    property ringAnimationDuration: CoreFoundation.CGFloat read write;
+    property ringAnimationRepeatCount: CoreFoundation.CGFloat read write;
+    property ring: nullable UIKit.UIColor read write;
+  end;
+
+  AWFEarthquakeAnnotationType = public Foundation.NSString;
+
+  AWFFireAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  end;
+
+  AWFFireAnnotationType = public Foundation.NSString;
+
+  AWFFireOutlookPolygonStyle = public class(AWFPolygonStyle, IAWFGroupedStyle)
+  end;
+
+  AWFGroupedLegendConfig = public class(Foundation.NSObject)
+  public
+    property key: nullable Foundation.NSString read write;
+    property configs: Foundation.NSArray<AWFLegendConfig> read write;
+    [NonSwiftOnly]
+    method initWithLegendConfigs(configs: Foundation.NSArray<AWFLegendConfig>): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLegendConfigs(configs: Foundation.NSArray<AWFLegendConfig>): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFGroupedLegendView = public class(UIKit.UIView)
+  public
+    property renderers: Foundation.NSArray<IAWFLegendRenderer> read;
+    property interitemSpacing: CoreFoundation.CGFloat read write;
+    property labelStyle: nullable AerisCoreUI.AWFTextStyleSpec read write;
+    property legendInsets: UIKit.UIEdgeInsets read write;
+    [NonSwiftOnly]
+    method initWithLegendRenderers(renderers: Foundation.NSArray<IAWFLegendRenderer>) title(titles: Foundation.NSArray<Foundation.NSString>) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLegendRenderers(renderers: Foundation.NSArray<IAWFLegendRenderer>) title(titles: Foundation.NSArray<Foundation.NSString>) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFGroupedStyle<T, U> = public class(Foundation.NSObject, IAWFStyleProvider)
+  public
+    property styles: Foundation.NSDictionary<Foundation.NSString,T> read;
+    property labels: Foundation.NSDictionary<Foundation.NSString,Foundation.NSString> read;
+    property &order: Foundation.NSArray<Foundation.NSString> read write;
+    property evaluators: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id> read;
+    [NonSwiftOnly]
+    method initWithStyles(styles: Foundation.NSDictionary<Foundation.NSString,T>): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withStyles(styles: Foundation.NSDictionary<Foundation.NSString,T>): RemObjects.Oxygene.System.instancetype;
+    method styleForIdentifier(identifier: Foundation.NSString): T; virtual;
+    method setStyle(style: T) forIdentifier(identifier: Foundation.NSString); virtual;
+    method labelForIdentifier(identifier: Foundation.NSString): nullable Foundation.NSString; virtual;
+    method setLabel(label: nullable Foundation.NSString) forIdentifier(identifier: Foundation.NSString); virtual;
+    [NonSwiftOnly]
+    method identifierForModel(model: AerisWeatherKit.AWFWeatherObject): nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    method identifier(model: AerisWeatherKit.AWFWeatherObject): nullable Foundation.NSString; virtual;
+    method styleForModel(model: AerisWeatherKit.AWFWeatherObject): T; virtual;
+    method setModelEvaluatorBlocks(blocks: Foundation.NSDictionary<Foundation.NSString,method(model: U): rtl.BOOL>); virtual;
+    property modelEvaluatorBlocks: Foundation.NSDictionary<Foundation.NSString,method(model: U): rtl.BOOL> write;
+  end;
+
+  AWFImageAnimation = public class(AWFAnimation)
+  public
+    property imageView: UIKit.UIImageView read;
+    property currentImage: nullable UIKit.UIImage read;
+    property isFutureAnimation: rtl.BOOL read write;
+    property shouldAlwaysShow: rtl.BOOL read write;
+    property crossfade: rtl.BOOL read write;
+    property &delegate: IAWFImageAnimationDelegate read write;
+    [NonSwiftOnly]
+    method imageClosestToTime(time: Foundation.NSDate): nullable UIKit.UIImage; virtual;
+    [Alias]
+    [SwiftOnly]
+    method imageClosest(time: Foundation.NSDate): nullable UIKit.UIImage; virtual;
+    method setHasNoAnimationData; virtual;
+    property current: nullable UIKit.UIImage read;
+  end;
+
+  AWFImageAnimationDataSource = public IAWFImageAnimationDataSource;
+
+  AWFImageAnimationDelegate = public IAWFImageAnimationDelegate;
+
+  AWFImageAnimationLoader = public class(Foundation.NSObject)
+  public
+    property requests: Foundation.NSArray<AerisCore.AWFRequest> read;
+    [NonSwiftOnly]
+    method initWithSessionManager(sessionManager: AerisCore.AWFURLSessionManager): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withSessionManager(sessionManager: AerisCore.AWFURLSessionManager): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method loadImagesFromURLs(URLs: Foundation.NSArray<Foundation.NSURL>) progress(progressBlock: method(idx: Foundation.NSUInteger; task: Foundation.NSURLSessionDataTask; image: UIKit.UIImage; error: Foundation.NSError)) completion(completionBlock: method(images: Foundation.NSArray<UIKit.UIImage>)); virtual;
+    [Alias]
+    [SwiftOnly]
+    method loadImages(URLs: Foundation.NSArray<Foundation.NSURL>) progress(progressBlock: method(idx: Foundation.NSUInteger; task: Foundation.NSURLSessionDataTask; image: UIKit.UIImage; error: Foundation.NSError)) completion(completionBlock: method(images: Foundation.NSArray<UIKit.UIImage>)); virtual;
+    method cancel; virtual;
+  end;
+
+  AWFImageAnimationProvider = public class(Foundation.NSObject, IAWFImageAnimationDataSource)
+  public
+    property animation: AWFImageAnimation read;
+    [NonSwiftOnly]
+    method initWithAnimation(animation: AWFImageAnimation): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withAnimation(animation: AWFImageAnimation): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFLabelDataFormatter = public block(object: AerisWeatherKit.AWFWeatherObject): Foundation.NSString;
+
+  AWFLabelPosition = public enum ([NonSwiftOnly] AWFLabelPositionBottom = 0, 
+                                  [NonSwiftOnly] Bottom = 0, 
+                                  [SwiftOnly] bottom = 0, 
+                                  [NonSwiftOnly] AWFLabelPositionTop = 1, 
+                                  [NonSwiftOnly] Top = 1, 
+                                  [SwiftOnly] top = 1, 
+                                  [NonSwiftOnly] AWFLabelPositionLeft = 2, 
+                                  [NonSwiftOnly] Left = 2, 
+                                  [SwiftOnly] left = 2, 
+                                  [NonSwiftOnly] AWFLabelPositionRight = 3, 
+                                  [NonSwiftOnly] Right = 3, 
+                                  [SwiftOnly] right = 3);
+
+  AWFLabelSource = public class(AWFPointSource)
+  public
+    property formatter: method(object: AerisWeatherKit.AWFWeatherObject): Foundation.NSString read;
+    method setValueFormatter(formatter: method(object: AerisWeatherKit.AWFWeatherObject): Foundation.NSString); virtual;
+    property valueFormatter: method(object: AerisWeatherKit.AWFWeatherObject): Foundation.NSString write;
+  end;
+
+  AWFLayerBlurFilter = public class(AWFRasterMapLayerFilter)
+  public
+    property amount: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFLayerColorBlindDeuteranopeFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerColorBlindProtanopeFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerColorBlindTritanopeFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerColorizeAlphaFilter = public class(AWFRasterMapLayerFilter)
+  public
+    [NonSwiftOnly]
+    method initWithBlue(blue: CoreFoundation.CGFloat) yellow(yellow: CoreFoundation.CGFloat) red(red: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withBlue(blue: CoreFoundation.CGFloat) yellow(yellow: CoreFoundation.CGFloat) red(red: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFLayerColorToHueFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerEdgeDetectFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerEmbossFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerGrayFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerGroup = public Foundation.NSString;
+
+  AWFLayerInvertFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerMetadataLoadCallback = public block();
+
+  AWFLayerScaleHSLAFilter = public class(AWFRasterMapLayerFilter)
+  public
+    [NonSwiftOnly]
+    method initWithH0(h0: CoreFoundation.CGFloat) h1(h1: CoreFoundation.CGFloat) s0(s0: CoreFoundation.CGFloat) s1(s1: CoreFoundation.CGFloat) l0(l0: CoreFoundation.CGFloat) l1(l1: CoreFoundation.CGFloat) a0(a0: CoreFoundation.CGFloat) a1(a1: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withH0(h0: CoreFoundation.CGFloat) h1(h1: CoreFoundation.CGFloat) s0(s0: CoreFoundation.CGFloat) s1(s1: CoreFoundation.CGFloat) l0(l0: CoreFoundation.CGFloat) l1(l1: CoreFoundation.CGFloat) a0(a0: CoreFoundation.CGFloat) a1(a1: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFLayerSharpenFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerSobelFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLayerXGradientFilter = public class(AWFRasterMapLayerFilter)
   end;
-
-  AerisMapKit.AWFArrowheadType = enum ([NonSwiftOnly] AWFArrowheadTypeNone = 0, [NonSwiftOnly] None = 0, [SwiftOnly] none = 0, [NonSwiftOnly] AWFArrowheadTypeHead = 1, [NonSwiftOnly] Head = 1, [SwiftOnly] head = 1, [NonSwiftOnly] AWFArrowheadTypeTail = 2, [NonSwiftOnly] Tail = 2, [SwiftOnly] tail = 2);
 
-  AerisMapKit.IAWFStyleProvider = interface(INSObject)
+  AWFLayerYGradientFilter = public class(AWFRasterMapLayerFilter)
+  end;
+
+  AWFLegendCode = public Foundation.NSString;
+
+  AWFLegendConfig = public class(Foundation.NSObject, Foundation.INSCopying)
+  public
+    property key: nullable Foundation.NSString read write;
+    property &type: AWFLegendType read write;
+    property measurement: AerisWeatherKit.AWFMeasurement read write;
+    property units: AerisWeatherKit.AWFUnit read;
+    property colorStops: Foundation.NSArray<AerisCoreUI.AWFColorStop> read write;
+    property pointItems: Foundation.NSArray<AWFPointLegendItem> read write;
+    property pointOrder: Foundation.NSArray<Foundation.NSString> read write;
+    property scale: AWFLegendRange read write;
+    property interval: CoreFoundation.CGFloat read write;
+    [NonSwiftOnly]
+    method initWithDictionary(data: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withDictionary(data: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithGroupedStyle(groupedStyle: AWFGroupedStyle<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withGroupedStyle(groupedStyle: AWFGroupedStyle<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
+    method pointItemsForKeys(keys: Foundation.NSArray<Foundation.NSString>): Foundation.NSArray<AWFPointLegendItem>; virtual;
+  end;
+
+  AWFLegendItemView = public class(UIKit.UIView)
+  public
+    property key: Foundation.NSString read write;
+    property config: AWFLegendConfig read;
+    property style: AWFLegendStyle read write;
+    property legend: IAWFLegendRenderer read;
+    property metric: rtl.BOOL read write;
+    [NonSwiftOnly]
+    method initWithLegendConfig(config: AWFLegendConfig) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLegendConfig(config: AWFLegendConfig) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithLegendConfig(config: AWFLegendConfig) style(style: nullable AWFLegendStyle) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLegendConfig(config: AWFLegendConfig) style(style: nullable AWFLegendStyle) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithFrame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withFrame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method updateByFilteringItemKeys(keys: Foundation.NSArray<Foundation.NSString>); virtual;
+    [Alias]
+    [SwiftOnly]
+    method update(keys: Foundation.NSArray<Foundation.NSString>); virtual;
+  end;
+
+  AWFLegendMetadata = public class(Foundation.NSObject)
+  public
+    property config: Foundation.NSDictionary<Foundation.NSString,AWFLegendConfig> read;
+    property hasLoaded: rtl.BOOL read;
+    method getWithCompletion(completionBlock: method()); virtual;
+    method configForKey(key: Foundation.NSString): nullable AWFLegendConfig; virtual;
+    method configForLayerType(code: AWFMapLayer): nullable AWFLegendConfig; virtual;
+    [NonSwiftOnly]
+    method styleForLayerType(code: AWFMapLayer): nullable AWFLegendStyle; virtual;
+    [Alias]
+    [SwiftOnly]
+    method style(code: AWFMapLayer): nullable AWFLegendStyle; virtual;
+    [NonSwiftOnly]
+    method titleForKey(key: Foundation.NSString): nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    method title(key: Foundation.NSString): nullable Foundation.NSString; virtual;
+    class method sharedInstance: RemObjects.Oxygene.System.instancetype; virtual;
   end;
-
-  AerisMapKit.AWFMapItemStyle = class(NSObject, AerisMapKit.IAWFStyleProvider)
-  private
-
-    property identifier: nullable NSString; public;
-
-    property label: nullable NSString; public;
-
-    property fillColor: nullable UIColor; public;
-
-    property strokeColor: nullable UIColor; public;
-
-    property strokeWidth: CGFloat; public;
-
-    property arrowheadType: AerisMapKit.AWFArrowheadType; public;
 
-    class method defaultStyle: nullable id; public;
-    class method style: instancetype; public;
-    class method labelsByIdentifier: NSDictionary<NSString,NSString>; public;
-    property fill: nullable UIColor; public;
+  AWFLegendOrientation = public enum ([NonSwiftOnly] AWFLegendOrientationHorizontal = 0, 
+                                      [NonSwiftOnly] Horizontal = 0, 
+                                      [SwiftOnly] horizontal = 0, 
+                                      [NonSwiftOnly] AWFLegendOrientationVertical = 1, 
+                                      [NonSwiftOnly] Vertical = 1, 
+                                      [SwiftOnly] vertical = 1);
 
-    property stroke: nullable UIColor; public;
-
-
+  AWFLegendRange = public record
+  public
+    var min: CoreFoundation.CGFloat;
+    var max: CoreFoundation.CGFloat;
   end;
-
-  AerisMapKit.AWFWeatherMapStyle = class(NSObject)
-  private
-
-    property overlays: NSDictionary<AWFMapLayer,AerisMapKit.IAWFStyleProvider>; public;
 
-    property annotations: NSDictionary<AWFMapLayer,AerisMapKit.IAWFStyleProvider>; public;
+  AWFLegendRenderer = public IAWFLegendRenderer;
 
-    property polygons: NSDictionary<AWFMapLayer,AerisMapKit.IAWFStyleProvider>; public;
-
-    property legends: NSDictionary<id,id>; public;
-
+  AWFLegendStyle = public class(Foundation.NSObject, Foundation.INSCopying)
+  public
+    property name: Foundation.NSString read write;
+    property layerTypes: Foundation.NSArray<AWFMapLayer> read write;
+    property labelStyle: nullable AerisCoreUI.AWFTextStyleSpec read write;
+    property labelOffset: UIKit.UIOffset read write;
+    property interitemSpacing: CoreFoundation.CGFloat read write;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
+    property adjustsLayoutToFitWidth: rtl.BOOL read write;
+    property shouldCenter: rtl.BOOL read write;
+    property cellInterval: CoreFoundation.CGFloat read write;
+    property cellIntervalRanges: Foundation.NSArray<AerisCoreUI.AWFColorRampIntervalRange> read write;
+    property cellSize: CoreFoundation.CGSize read write;
+    property labelInterval: CoreFoundation.CGFloat read write;
+    property labelIntervalRanges: Foundation.NSArray<AerisCoreUI.AWFColorRampIntervalRange> read write;
+    property isLabelIntervalByCounter: rtl.BOOL read write;
+    property labels: Foundation.NSDictionary<Foundation.NSNumber,Foundation.NSString> read write;
+    property labelPosition: AWFLabelPosition read write;
+    property automaticallyGenerateLabels: rtl.BOOL read write;
+    property totalColumns: Foundation.NSUInteger read write;
+    property lineSpacing: CoreFoundation.CGFloat read write;
+    property shouldUseEqualSpacingForSingleRow: rtl.BOOL read write;
+    property pointType: AWFPointType read write;
+    property pointSize: CoreFoundation.CGSize read write;
+    property pointStrokeWidth: CoreFoundation.CGFloat read write;
+    property pointStrokeColor: nullable UIKit.UIColor read write;
+    property displayOrderForItemGroups: Foundation.NSArray<Foundation.NSString> read write;
+    property displayOrderForItems: Foundation.NSArray<Foundation.NSString> read write;
     [NonSwiftOnly]
-    method styleForLayerType(layerType: AWFMapLayer): nullable AerisMapKit.IAWFStyleProvider; public;
+    method initWithDictionary(dict: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method style(layerType: AWFMapLayer): nullable AerisMapKit.IAWFStyleProvider; public;
-    method setStyle(style: AerisMapKit.IAWFStyleProvider) forLayerType(layerType: AWFMapLayer); public;
-
+    class constructor withDictionary(dict: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
+    method cellIntervalForValue(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat; virtual;
+    method labelIntervalForValue(value: CoreFoundation.CGFloat): CoreFoundation.CGFloat; virtual;
+    property pointStroke: nullable UIKit.UIColor read write;
   end;
-
-  AerisMapKit.AWFDataRepresentableType = enum ([NonSwiftOnly] AWFDataRepresentableTypeOverlay = 0, [NonSwiftOnly] Overlay = 0, [SwiftOnly] overlay = 0, [NonSwiftOnly] AWFDataRepresentableTypeAnnotation = 1, [NonSwiftOnly] Annotation = 1, [SwiftOnly] annotation = 1, [NonSwiftOnly] AWFDataRepresentableTypePolygon = 2, [NonSwiftOnly] Polygon = 2, [SwiftOnly] polygon = 2, [NonSwiftOnly] AWFDataRepresentableTypePolyline = 3, [NonSwiftOnly] Polyline = 3, [SwiftOnly] polyline = 3);
-
-  AerisMapKit.IAWFDataRepresentable = interface(INSObject)
-    property modelObject: nullable AWFWeatherObject read write; public;
-
-
-  end;
-
-  AerisMapKit.IAWFAnnotation = interface(AerisMapKit.IAWFDataRepresentable)
-    property title: nullable NSString read write; public;
-
-    property subtitle: nullable NSString read write; public;
-
-    property coordinate: CLLocationCoordinate2D read write; public;
 
-    property belongsToTimelineAnimation: BOOL read write; public;
+  AWFLegendType = public enum ([NonSwiftOnly] AWFLegendTypeBar = 0, 
+                              [NonSwiftOnly] Bar = 0, 
+                              [SwiftOnly] bar = 0, 
+                              [NonSwiftOnly] AWFLegendTypePoint = 1, 
+                              [NonSwiftOnly] Point = 1, 
+                              [SwiftOnly] point = 1);
 
+  AWFLegendView = public class(UIKit.UIView)
+  public
+    property legends: Foundation.NSArray<AWFLegendItemView> read;
+    property titleTextStyle: AerisCoreUI.AWFTextStyleSpec read write;
+    property legendTextStyle: AerisCoreUI.AWFTextStyleSpec read write;
+    property metric: rtl.BOOL read write;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
+    property outerEdgeInsets: UIKit.UIEdgeInsets read write;
+    property position: AWFWeatherMapLegendPosition read write;
+    property toggleButton: UIKit.UIButton read;
+    property showsCloseIndicator: rtl.BOOL read write;
+    property &delegate: IAWFLegendViewDelegate read write;
     [NonSwiftOnly]
-    method initWithCoordinate(coordinate: CLLocationCoordinate2D): instancetype; public;
+    method initWithMapStyle(style: AWFWeatherMapStyle) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withCoordinate(coordinate: CLLocationCoordinate2D): instancetype; public;
+    class constructor withMapStyle(style: AWFWeatherMapStyle) frame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithCoordinate(coordinate: CLLocationCoordinate2D) modelObject(object: nullable AWFWeatherObject): instancetype; public;
+    method initWithFrame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withCoordinate(coordinate: CLLocationCoordinate2D) modelObject(object: nullable AWFWeatherObject): instancetype; public;
-
-  end;
-
-  AerisMapKit.IAWFWeatherMapDataSource = interface(INSObject)
+    class constructor withFrame(frame: CoreFoundation.CGRect): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) requestOptionsForLayer(layerType: AWFMapLayer): nullable AWFWeatherRequestOptions; public;
+    method addLegendForLayerType(layerType: AWFMapLayer); virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) requestOptionsFor(layerType: AWFMapLayer): nullable AWFWeatherRequestOptions; public;
+    method addLegend(layerType: AWFMapLayer); virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) calloutViewForAnnotation(annotation: AerisMapKit.IAWFAnnotation): nullable UIView; public;
+    method removeLegendForLayerType(layerType: AWFMapLayer); virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) calloutViewFor(annotation: AerisMapKit.IAWFAnnotation): nullable UIView; public;
+    method removeLegend(layerType: AWFMapLayer); virtual;
     [NonSwiftOnly]
-    method weatherMapCalloutContentViewForLongPress(weatherMap: AerisMapKit.AWFWeatherMap): nullable UIView; public;
+    method hasLegendForLayerType(layerType: AWFMapLayer): rtl.BOOL; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMapCalloutContentView(weatherMap: AerisMapKit.AWFWeatherMap): nullable UIView; public;
-
+    method hasLegend(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    method show(show: rtl.BOOL) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method updateItemsForMapBoundsIfNeeded(bounds: AWFMapCoordinateBounds); virtual;
+    [Alias]
+    [SwiftOnly]
+    method updateItems(bounds: AWFMapCoordinateBounds); virtual;
+    property toggle: UIKit.UIButton read;
   end;
-
-  AerisMapKit.AWFCalloutArrowDirection = enum ([NonSwiftOnly] AWFCalloutArrowDirectionUp = 1, [NonSwiftOnly] Up = 1, [SwiftOnly] up = 1, [NonSwiftOnly] AWFCalloutArrowDirectionDown = 2, [NonSwiftOnly] Down = 2, [SwiftOnly] down = 2, [NonSwiftOnly] AWFCalloutArrowDirectionAny = 3, [NonSwiftOnly] Any = 3, [SwiftOnly] any = 3);
-
-  AerisMapKit.AWFCalloutAnimation = enum ([NonSwiftOnly] AWFCalloutAnimationBounce = 0, [NonSwiftOnly] Bounce = 0, [SwiftOnly] bounce = 0, [NonSwiftOnly] AWFCalloutAnimationFade = 1, [NonSwiftOnly] Fade = 1, [SwiftOnly] fade = 1, [NonSwiftOnly] AWFCalloutAnimationStretch = 2, [NonSwiftOnly] Stretch = 2, [SwiftOnly] stretch = 2);
-
-  AerisMapKit.AWFCalloutView = class(UIView)
-  private
-
-    property title: NSString; public;
-
-    property subtitle: NSString; public;
-
-    property leftAccessoryView: UIView; public;
-
-    property rightAccessoryView: UIView; public;
-
-    property permittedArrowDirection: AerisMapKit.AWFCalloutArrowDirection; public;
-
-    property currentArrowDirection: AerisMapKit.AWFCalloutArrowDirection; public;
 
-    property constrainedInsets: UIEdgeInsets; public;
+  AWFLegendViewDelegate = public IAWFLegendViewDelegate;
 
-    property backgroundView: AerisMapKit.__AWFCalloutBackgroundView; public;
-
-    property &delegate: AerisMapKit.IAWFCalloutViewDelegate; public;
-
-    property titleView: UIView; public;
-
-    property subtitleView: UIView; public;
-
-    property contentView: UIView; public;
-
-    property contentViewInset: UIEdgeInsets; public;
+  AWFLightningStrikeAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  end;
 
-    property calloutOffset: CGPoint; public;
+  AWFLightningStrikeAnnotationType = public Foundation.NSString;
 
-    property presentAnimation: AerisMapKit.AWFCalloutAnimation; public;
+  AWFLongPressAnnotationStyle = public class(AWFAnnotationStyle)
+  end;
 
-    property dismissAnimation: AerisMapKit.AWFCalloutAnimation; public;
+  AWFMapArrow = public IAWFMapArrow;
 
-    class method platformCalloutView: AerisMapKit.AWFCalloutView; public;
+  AWFMapCallout = public class(Foundation.NSObject)
+  public
+    property calloutView: AWFCalloutView read;
+    property strategy: IAWFMapStrategy read;
+    property dataSource: nullable IAWFMapCalloutDataSource read write;
+    property &delegate: nullable IAWFMapCalloutDelegate read write;
+    property currentAnnotationForCallout: nullable IAWFAnnotation read;
+    property currentCalloutInfo: AWFMapCalloutInfo read;
+    [NonSwiftOnly]
+    method initWithMapStrategy(mapStrategy: IAWFMapStrategy): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withMapStrategy(mapStrategy: IAWFMapStrategy): RemObjects.Oxygene.System.instancetype;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
     [NonSwiftOnly]
-    method presentCalloutFromRect(rect: CGRect) inView(view: UIView) constrainedToView(constrainedView: UIView) animated(animated: BOOL); public;
+    method showFromAnnotation(annotation: rtl.id) withTitle(title: Foundation.NSString) subtitle(subtitle: nullable Foundation.NSString); virtual;
     [Alias]
     [SwiftOnly]
-    method presentCallout(rect: CGRect) &in(view: UIView) constrainedTo(constrainedView: UIView) animated(animated: BOOL); public;
+    method show(annotation: rtl.id) withTitle(title: Foundation.NSString) subtitle(subtitle: nullable Foundation.NSString); virtual;
     [NonSwiftOnly]
-    method presentCalloutFromRect(rect: CGRect) inLayer(layer: CALayer) constrainedToLayer(constrainedLayer: CALayer) animated(animated: BOOL); public;
+    method showFromAnnotation(annotation: rtl.id) withContentView(contentView: UIKit.UIView); virtual;
     [Alias]
     [SwiftOnly]
-    method presentCallout(rect: CGRect) &in(layer: CALayer) constrainedTo(constrainedLayer: CALayer) animated(animated: BOOL); public;
+    method show(annotation: rtl.id) withContentView(contentView: UIKit.UIView); virtual;
     [NonSwiftOnly]
-    method moveCalloutToRect(rect: CGRect) inView(view: UIView) constrainedToView(constrainedView: UIView); public;
+    method showAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) withTitle(title: Foundation.NSString) subtitle(subtitle: nullable Foundation.NSString); virtual;
     [Alias]
     [SwiftOnly]
-    method moveCallout(rect: CGRect) &in(view: UIView) constrainedTo(constrainedView: UIView); public;
+    method show(coordinate: _LocationEssentials.CLLocationCoordinate2D) withTitle(title: Foundation.NSString) subtitle(subtitle: nullable Foundation.NSString); virtual;
     [NonSwiftOnly]
-    method moveCalloutToRect(rect: CGRect) inLayer(layer: CALayer) constrainedToLayer(constrainedLayer: CALayer); public;
+    method showAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) withTitle(title: Foundation.NSString) subtitle(subtitle: nullable Foundation.NSString) leftAccessoryView(leftAccessoryView: nullable UIKit.UIView) rightAccessoryView(rightAccessoryView: nullable UIKit.UIView); virtual;
     [Alias]
     [SwiftOnly]
-    method moveCallout(rect: CGRect) &in(layer: CALayer) constrainedTo(constrainedLayer: CALayer); public;
-    method dismissCalloutAnimated(animated: BOOL); public;
-    method updateLayoutAnimated(animated: BOOL); public;
+    method show(coordinate: _LocationEssentials.CLLocationCoordinate2D) withTitle(title: Foundation.NSString) subtitle(subtitle: nullable Foundation.NSString) leftAccessoryView(leftAccessoryView: nullable UIKit.UIView) rightAccessoryView(rightAccessoryView: nullable UIKit.UIView); virtual;
     [NonSwiftOnly]
-    method animationWithType(&type: AerisMapKit.AWFCalloutAnimation) presenting(presenting: BOOL): CAAnimation; public;
+    method showAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) withContentView(contentView: UIKit.UIView); virtual;
     [Alias]
     [SwiftOnly]
-    method animation(&type: AerisMapKit.AWFCalloutAnimation) presenting(presenting: BOOL): CAAnimation; public;
-    property current: AerisMapKit.AWFCalloutArrowDirection; public;
-
-    property present: AerisMapKit.AWFCalloutAnimation; public;
+    method show(coordinate: _LocationEssentials.CLLocationCoordinate2D) withContentView(contentView: UIKit.UIView); virtual;
+    [NonSwiftOnly]
+    method showAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) withContentView(contentView: UIKit.UIView) leftAccessoryView(leftAccessoryView: nullable UIKit.UIView) rightAccessoryView(rightAccessoryView: nullable UIKit.UIView); virtual;
+    [Alias]
+    [SwiftOnly]
+    method show(coordinate: _LocationEssentials.CLLocationCoordinate2D) withContentView(contentView: UIKit.UIView) leftAccessoryView(leftAccessoryView: nullable UIKit.UIView) rightAccessoryView(rightAccessoryView: nullable UIKit.UIView); virtual;
+    [NonSwiftOnly]
+    method showFromRect(rect: CoreFoundation.CGRect) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method show(rect: CoreFoundation.CGRect) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method showFromView(fromView: UIKit.UIView) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method show(fromView: UIKit.UIView) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    method dismiss(animated: rtl.BOOL); virtual;
+    property current: AWFMapCalloutInfo read;
+  end;
 
-    property dismiss: AerisMapKit.AWFCalloutAnimation; public;
+  AWFMapCalloutDataSource = public IAWFMapCalloutDataSource;
 
+  AWFMapCalloutDelegate = public IAWFMapCalloutDelegate;
 
+  AWFMapCalloutInfo = public class(Foundation.NSObject)
+  public
+    property title: Foundation.NSString read write;
+    property subtitle: Foundation.NSString read write;
+    property contentView: UIKit.UIView read write;
+    property leftAccessoryView: UIKit.UIView read write;
+    property rightAccessoryView: UIKit.UIView read write;
+    [NonSwiftOnly]
+    method initWithTitle(title: Foundation.NSString) subtitle(subtitle: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withTitle(title: Foundation.NSString) subtitle(subtitle: Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithContentView(contentView: UIKit.UIView): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withContentView(contentView: UIKit.UIView): RemObjects.Oxygene.System.instancetype;
   end;
-
-  AerisMapKit.__AWFCalloutBackgroundView = class(UIView)
-  private
-
-    property arrowPoint: CGPoint; public;
 
-    property highlighted: BOOL; public;
+  AWFMapContentDelegate = public IAWFMapContentDelegate;
 
-    property contentMask: CALayer; public;
+  AWFMapContentSource = public class(Foundation.NSObject)
+  public
+    property identifier: Foundation.NSString read write;
+    property layerType: AWFMapLayer read;
+    property strategy: nullable IAWFMapStrategy read write;
+    property visibleBounds: nullable AWFMapCoordinateBounds read write;
+    property &delegate: nullable IAWFMapContentDelegate read write;
+    [NonSwiftOnly]
+    method initWithLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method initWithLayerType(layerType: AWFMapLayer) mapStrategy(strategy: nullable IAWFMapStrategy): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLayerType(layerType: AWFMapLayer) mapStrategy(strategy: nullable IAWFMapStrategy): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    class method weatherDataTypeForLayerType(layerType: AWFMapLayer): AerisWeatherKit.AWFWeatherDataType; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method weatherDataType(layerType: AWFMapLayer): AerisWeatherKit.AWFWeatherDataType; virtual;
+  end;
 
+  AWFMapContentType = public enum ([NonSwiftOnly] AWFMapContentTypeRaster = 0, 
+                                  [NonSwiftOnly] Raster = 0, 
+                                  [SwiftOnly] raster = 0, 
+                                  [NonSwiftOnly] AWFMapContentTypeTile = 1, 
+                                  [NonSwiftOnly] Tile = 1, 
+                                  [SwiftOnly] tile = 1, 
+                                  [NonSwiftOnly] AWFMapContentTypePoint = 2, 
+                                  [NonSwiftOnly] Point = 2, 
+                                  [SwiftOnly] point = 2, 
+                                  [NonSwiftOnly] AWFMapContentTypeShape = 3, 
+                                  [NonSwiftOnly] Shape = 3, 
+                                  [SwiftOnly] shape = 3, 
+                                  [NonSwiftOnly] AWFMapContentTypeLabel = 4, 
+                                  [NonSwiftOnly] Label = 4, 
+                                  [SwiftOnly] label = 4);
 
+  AWFMapControlStyle = public class(Foundation.NSObject)
+  public
+    property backgroundColor: UIKit.UIColor read write;
+    property progressFillColor: UIKit.UIColor read write;
+    property progressStrokeColor: UIKit.UIColor read write;
+    property defaultTextStyle: AerisCoreUI.AWFTextStyleSpec read write;
+    property detailTextStyle: AerisCoreUI.AWFTextStyleSpec read write;
+    property progressFill: UIKit.UIColor read write;
+    property progressStroke: UIKit.UIColor read write;
   end;
 
-  AerisMapKit.__AWFCalloutMaskedBackgroundView = class(AerisMapKit.__AWFCalloutBackgroundView)
+  AWFMapCoordinateBounds = public class(AerisWeatherKit.AWFCoordinateBounds)
+  public
+    property region: MapKit.MKCoordinateRegion read;
+    property zoomLevel: Foundation.NSUInteger read write;
+    property zoomLevelForScreenScale: Foundation.NSUInteger read;
+    method northwestTile(adjustForRetina: rtl.BOOL): CoreFoundation.CGPoint; virtual;
+    method southwestTile(adjustForRetina: rtl.BOOL): CoreFoundation.CGPoint; virtual;
+    method northeastTile(adjustForRetina: rtl.BOOL): CoreFoundation.CGPoint; virtual;
+    method southeastTile(adjustForRetina: rtl.BOOL): CoreFoundation.CGPoint; virtual;
   end;
 
-  AerisMapKit.IAWFCalloutViewDelegate = interface(INSObject)
-    method calloutViewClicked(calloutView: AerisMapKit.AWFCalloutView); public;
+  AWFMapImageURL = public class(AWFMapURL)
+  public
+    property centerCoordinate: _LocationEssentials.CLLocationCoordinate2D read write;
+    property boundingBox: AerisCore.AWFCoordinateRect read write;
+    property zoomLevel: Foundation.NSUInteger read write;
+    property mapSize: CoreFoundation.CGSize read write;
+    property imageFormat: Foundation.NSInteger read write;
     [NonSwiftOnly]
-    method calloutView(calloutView: AerisMapKit.AWFCalloutView) delayForRepositionWithSize(offset: CGSize): NSTimeInterval; public;
+    method centerOnPlace(place: AerisWeatherKit.AWFPlace); virtual;
     [Alias]
     [SwiftOnly]
-    method calloutView(calloutView: AerisMapKit.AWFCalloutView) delayForRepositionWith(offset: CGSize): NSTimeInterval; public;
-    method calloutViewWillAppear(calloutView: AerisMapKit.AWFCalloutView); public;
-    method calloutViewDidAppear(calloutView: AerisMapKit.AWFCalloutView); public;
-    method calloutViewWillDisappear(calloutView: AerisMapKit.AWFCalloutView); public;
-    method calloutViewDidDisappear(calloutView: AerisMapKit.AWFCalloutView); public;
+    method center(place: AerisWeatherKit.AWFPlace); virtual;
+    property center: _LocationEssentials.CLLocationCoordinate2D read write;
+  end;
+
+  AWFMapItemStyle = public class(Foundation.NSObject, IAWFStyleProvider)
+  public
+    property identifier: nullable Foundation.NSString read write;
+    property label: nullable Foundation.NSString read write;
+    property fillColor: nullable UIKit.UIColor read write;
+    property strokeColor: nullable UIKit.UIColor read write;
+    property strokeWidth: CoreFoundation.CGFloat read write;
+    property arrowheadType: AWFArrowheadType read write;
+    class method defaultStyle: nullable rtl.id; virtual;
+    class method style: RemObjects.Oxygene.System.instancetype; virtual;
+    class method labelsByIdentifier: Foundation.NSDictionary<Foundation.NSString,Foundation.NSString>; virtual;
+    property fill: nullable UIKit.UIColor read write;
+    property stroke: nullable UIKit.UIColor read write;
+  end;
+
+  AWFMapLayer = public Foundation.NSString;
 
+  AWFMapLayerModifier = public class(Foundation.NSObject)
+  public
+    property identifier: Foundation.NSString read write;
+    property label: Foundation.NSString read write;
   end;
 
-  AerisMapKit.IAWFWeatherMapDelegate = interface(INSObject)
+  AWFMapLayerModifierCategory = public class(Foundation.NSObject)
+  public
+    property label: Foundation.NSString read write;
+    property details: Foundation.NSString read write;
+    property modifiers: Foundation.NSArray<AWFMapLayerModifier> read write;
+  end;
+
+  AWFMapLayerOptions = public Foundation.NSDictionary<Foundation.NSString,AWFMapLayerModifierCategory>;
+
+  AWFMapLayerOptionsViewController = public class(UIKit.UIViewController)
+  public
+    property tableView: UIKit.UITableView read;
+    property layerType: AWFMapLayer read;
+    property selectedLayerType: AWFMapLayer read write;
+    property &delegate: nullable IAWFMapLayerOptionsViewControllerDelegate read write;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) willChangeFromBounds(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    method initWithLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) willChangeFrom(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    class constructor withLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didChangeToBounds(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    method initWithNibName(nibNameOrNil: nullable Foundation.NSString) bundle(nibBundleOrNil: nullable Foundation.NSBundle): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didChangeTo(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didAddLayerForType(layerType: AWFMapLayer); public;
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didRemoveLayerForType(layerType: AWFMapLayer); public;
+    class constructor withNibName(nibNameOrNil: nullable Foundation.NSString) bundle(nibBundleOrNil: nullable Foundation.NSBundle): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFMapLayerOptionsViewControllerDelegate = public IAWFMapLayerOptionsViewControllerDelegate;
+
+  AWFMapLayersMetadata = public class(Foundation.NSObject)
+  public
+    property metadata: Foundation.NSDictionary<AWFMapLayer,Foundation.NSDictionary<Foundation.NSString,AWFMapLayerModifierCategory>> read;
+    property isLoading: rtl.BOOL read;
+    property hasLoaded: rtl.BOOL read;
+    method getWithCompletion(completionBlock: method()); virtual;
+    method addLoadCompletionCallback(callback: method()); virtual;
+    method isValid(layerCode: Foundation.NSString): rtl.BOOL; virtual;
+    method isForecastModelRequired(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    method isForecastModel(forecastModel: AerisWeatherKit.AWFForecastModelType) supportedByLayerType(layerType: AWFMapLayer): rtl.BOOL; virtual;
+  end;
+
+  AWFMapOption = public enum ([NonSwiftOnly] AWFMapOptionForecastModel = 0, 
+                              [NonSwiftOnly] ForecastModel = 0, 
+                              [SwiftOnly] forecastModel = 0, 
+                              [NonSwiftOnly] AWFMapOptionTimelineStart = 1, 
+                              [NonSwiftOnly] TimelineStart = 1, 
+                              [SwiftOnly] timelineStart = 1, 
+                              [NonSwiftOnly] AWFMapOptionTimelineEnd = 2, 
+                              [NonSwiftOnly] TimelineEnd = 2, 
+                              [SwiftOnly] timelineEnd = 2, 
+                              [NonSwiftOnly] AWFMapOptionUnits = 3, 
+                              [NonSwiftOnly] Units = 3, 
+                              [SwiftOnly] units = 3);
+
+  AWFMapOptionsViewController = public class(UIKit.UIViewController)
+  public
+    property sections: Foundation.NSArray<AerisCoreUI.AWFTableSection> read write;
+    property tableView: UIKit.UITableView read;
+    property weatherMap: nullable AWFWeatherMap read write;
+    property metric: rtl.BOOL read write;
+    property &delegate: nullable IAWFMapOptionsViewControllerDelegate read write;
+    property shouldDeferUpdatingWeatherMapOnDismissal: rtl.BOOL read write;
+    property allowsMultipleSelection: rtl.BOOL read write;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didUpdateTimelineRangeFromDate(fromDate: NSDate) toDate(toDate: NSDate); public;
+    method initWithWeatherMap(weatherMap: nullable AWFWeatherMap): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didUpdateTimelineRangeFrom(fromDate: NSDate) &to(toDate: NSDate); public;
-    method weatherMapDidStartAnimating(weatherMap: AerisMapKit.AWFWeatherMap); public;
-    method weatherMapDidStopAnimating(weatherMap: AerisMapKit.AWFWeatherMap); public;
-    method weatherMapDidResetAnimation(weatherMap: AerisMapKit.AWFWeatherMap); public;
+    class constructor withWeatherMap(weatherMap: nullable AWFWeatherMap): RemObjects.Oxygene.System.instancetype;
+    method sectionWithTitle(title: nullable Foundation.NSString) layerTypes(layerTypes: Foundation.NSArray<AWFMapLayer>): AerisCoreUI.AWFTableSection; virtual;
+    method sectionWithTitle(title: nullable Foundation.NSString) timeIntervals(intervals: Foundation.NSArray<Foundation.NSNumber>) rowFormatter(formatter: method(interval: Foundation.NSInteger): Foundation.NSString): AerisCoreUI.AWFTableSection; virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) animationDidUpdateToDate(date: NSDate); public;
+    method setSection(section: nullable AerisCoreUI.AWFTableSection) forMapOption(mapOption: AWFMapOption); virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) animationDidUpdateTo(date: NSDate); public;
-    method weatherMapDidStartLoadingAnimationData(weatherMap: AerisMapKit.AWFWeatherMap); public;
-    method weatherMapDidFinishLoadingAnimationData(weatherMap: AerisMapKit.AWFWeatherMap); public;
-    method weatherMapDidCancelLoadingAnimationData(weatherMap: AerisMapKit.AWFWeatherMap); public;
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didUpdateAnimationDataLoadingProgress(totalLoaded: NSInteger) total(total: NSInteger); public;
+    method setSection(section: nullable AerisCoreUI.AWFTableSection) &for(mapOption: AWFMapOption); virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didStartLongPressGestureAtCoordinate(coordinate: CLLocationCoordinate2D); public;
+    method removeSectionForMapOption(mapOption: AWFMapOption); virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didStartLongPressGestureAt(coordinate: CLLocationCoordinate2D); public;
+    method removeSection(mapOption: AWFMapOption); virtual;
+    method setWeatherSections(sections: Foundation.NSArray<AerisCoreUI.AWFTableSection>); virtual;
+    method sectionForMapOption(mapOption: AWFMapOption): nullable AerisCoreUI.AWFTableSection; virtual;
+    method sectionAtIndex(&index: Foundation.NSInteger): nullable AerisCoreUI.AWFTableSection; virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didReceiveLongPressGestureAtCoordinate(coordinate: CLLocationCoordinate2D); public;
+    method rowAtIndexPath(indexPath: Foundation.NSIndexPath): nullable AerisCoreUI.AWFTableSectionRow; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didReceiveLongPressGestureAt(coordinate: CLLocationCoordinate2D); public;
-    method weatherMapDidCancelLongPressGesture(weatherMap: AerisMapKit.AWFWeatherMap); public;
+    method row(indexPath: Foundation.NSIndexPath): nullable AerisCoreUI.AWFTableSectionRow; virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didTapPolygon(polygon: AerisMapKit.IAWFPolygon) atCoordinate(coordinate: CLLocationCoordinate2D); public;
+    method configureCell(cell: UIKit.UITableViewCell) forRow(row: AerisCoreUI.AWFTableSectionRow) atIndexPath(indexPath: Foundation.NSIndexPath); virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didTapPolygon(polygon: AerisMapKit.IAWFPolygon) at(coordinate: CLLocationCoordinate2D); public;
+    method configureCell(cell: UIKit.UITableViewCell) &for(row: AerisCoreUI.AWFTableSectionRow) at(indexPath: Foundation.NSIndexPath); virtual;
+    method close; virtual;
+    property weatherSections: Foundation.NSArray<AerisCoreUI.AWFTableSection> write;
+  end;
+
+  AWFMapOptionsViewControllerDelegate = public IAWFMapOptionsViewControllerDelegate;
+
+  AWFMapOverlayFactory = public IAWFMapOverlayFactory;
+
+  AWFMapStrategyDelegate = public IAWFMapStrategyDelegate;
+
+  AWFMapStrategyType = public enum ([NonSwiftOnly] AWFMapStrategyTypeApple = 0, 
+                                    [NonSwiftOnly] Apple = 0, 
+                                    [SwiftOnly] apple = 0, 
+                                    [NonSwiftOnly] AWFMapStrategyTypeGoogle = 1, 
+                                    [NonSwiftOnly] Google = 1, 
+                                    [SwiftOnly] google = 1, 
+                                    [NonSwiftOnly] AWFMapStrategyTypeMapBox = 2, 
+                                    [NonSwiftOnly] MapBox = 2, 
+                                    [SwiftOnly] mapBox = 2);
+
+  AWFMapTileURL = public class(AWFMapURL)
+  public
+    property URLPathWithOffset: Foundation.NSString read;
+    property boundingBoxURLPath: Foundation.NSString read;
+    property boundingBoxURLPathExcludingLayers: Foundation.NSString read;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) willPresentCalloutView(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURLForX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) willPresent(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURL(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didPresentCalloutView(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURLForX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger) includingLayers(includeLayers: rtl.BOOL) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didPresent(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURL(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger) includingLayers(includeLayers: rtl.BOOL) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) willDismissCalloutView(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURLForX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger) offset(offset: nullable Foundation.NSString): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) willDismiss(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURL(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger) offset(offset: nullable Foundation.NSString): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didDismissCalloutView(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
+    method tileURLForX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger) offset(offset: nullable Foundation.NSString) includingLayers(includeLayers: rtl.BOOL) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) didDismiss(calloutView: AerisMapKit.AWFCalloutView) forAnnotation(annotation: id); public;
-    method weatherMap(weatherMap: AerisMapKit.AWFWeatherMap) calloutAccessoryControlTapped(control: UIControl); public;
-
-  end;
-
-  AerisMapKit.IAWFMapOverlayFactory = interface(INSObject)
+    method tileURL(x: Foundation.NSInteger) y(y: Foundation.NSInteger) zoomLevel(zoomLevel: Foundation.NSUInteger) offset(offset: nullable Foundation.NSString) includingLayers(includeLayers: rtl.BOOL) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method overlaysFromObjects(objects: NSArray<id>): NSArray<id>; public;
+    method tileURLForBounds(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method overlays(objects: NSArray<id>): NSArray<id>; public;
+    method tileURL(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method polygonsFromObjects(objects: NSArray<AWFGeographicObject>): NSArray<AerisMapKit.IAWFPolygon>; public;
+    method tileURLForBounds(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) offset(offset: nullable Foundation.NSString): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method polygons(objects: NSArray<AWFGeographicObject>): NSArray<AerisMapKit.IAWFPolygon>; public;
+    method tileURL(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) offset(offset: nullable Foundation.NSString): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method polylinesFromObjects(objects: NSArray<AWFGeographicObject>): NSArray<AerisMapKit.IAWFPolyline>; public;
+    method tileURLForBounds(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) offset(offset: nullable Foundation.NSString) includingLayers(includeLayers: rtl.BOOL) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method polylines(objects: NSArray<AWFGeographicObject>): NSArray<AerisMapKit.IAWFPolyline>; public;
+    method tileURL(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) offset(offset: nullable Foundation.NSString) includingLayers(includeLayers: rtl.BOOL) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
+  end;
+
+  AWFMapURL = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property layers: Foundation.NSArray<AWFRasterMapLayer> read;
+    property layerTypes: Foundation.NSArray<AWFMapLayer> read;
+    property layerValues: Foundation.NSArray<Foundation.NSString> read;
+    property URLPath: Foundation.NSString read;
+    property URLPathExcludingLayers: Foundation.NSString read;
+    property date: Foundation.NSDate read write;
+    property timestamp: Foundation.NSString read;
+    property offset: Foundation.NSString read;
     [NonSwiftOnly]
-    method polygonsFromGeoPolygons(geoPolygons: NSArray<AWFGeoPolygon>): NSArray<id>; public;
+    method initWithStyle(style: AWFBaseMapStyle): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method polygons(geoPolygons: NSArray<AWFGeoPolygon>): NSArray<id>; public;
+    class constructor withStyle(style: AWFBaseMapStyle): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method polylinesFromGeoPolygons(geoPolygons: NSArray<AWFGeoPolygon>): NSArray<id>; public;
+    method initWithStyle(style: AWFBaseMapStyle) layers(layers: Foundation.NSArray<AWFRasterMapLayer>): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method polylines(geoPolygons: NSArray<AWFGeoPolygon>): NSArray<id>; public;
+    class constructor withStyle(style: AWFBaseMapStyle) layers(layers: Foundation.NSArray<AWFRasterMapLayer>): RemObjects.Oxygene.System.instancetype;
+    method addLayer(layer: AWFRasterMapLayer); virtual;
+    method addLayers(layers: Foundation.NSArray<AWFRasterMapLayer>); virtual;
+    method insertLayer(layer: AWFRasterMapLayer) atIndex(&index: Foundation.NSInteger); virtual;
+    method insertLayer(layer: AWFRasterMapLayer) aboveLayer(otherLayer: AWFRasterMapLayer); virtual;
+    method insertLayer(layer: AWFRasterMapLayer) belowLayer(otherLayer: AWFRasterMapLayer); virtual;
+    method moveLayer(layer: AWFRasterMapLayer) toIndex(&index: Foundation.NSInteger); virtual;
+    method removeLayer(layer: AWFRasterMapLayer); virtual;
+    method removeLayers(layers: Foundation.NSArray<AWFRasterMapLayer>); virtual;
+    method removeAllLayers; virtual;
+    method layerForRasterLayer(layerType: AWFMapLayer): nullable AWFRasterMapLayer; virtual;
     [NonSwiftOnly]
-    method combinedOverlayForPolygons(polygons: NSArray<AerisMapKit.IAWFPolygon>) polylines(polylines: NSArray<AerisMapKit.IAWFPolyline>): id; public;
+    method hasLayerForRasterLayer(layerType: AWFMapLayer): rtl.BOOL; virtual;
     [Alias]
     [SwiftOnly]
-    method combinedOverlay(polygons: NSArray<AerisMapKit.IAWFPolygon>) polylines(polylines: NSArray<AerisMapKit.IAWFPolyline>): id; public;
+    method hasLayer(layerType: AWFMapLayer): rtl.BOOL; virtual;
+  end;
+
+  AWFMKAmpTileOverlay = public class(AWFMKTileOverlay)
+  public
+    property layers: Foundation.NSArray<Foundation.NSString> read write;
+    property timestamp: Foundation.NSString read write;
+    property &delegate: nullable IAWFMKAmpTileOverlayDelegate read write;
+    method addLayer(layer: Foundation.NSString); virtual;
+    method addLayer(layer: Foundation.NSString) atIndex(&index: Foundation.NSUInteger); virtual;
+    method removeLayer(layer: Foundation.NSString); virtual;
+  end;
+
+  AWFMKAmpTileOverlayDelegate = public IAWFMKAmpTileOverlayDelegate;
+
+  AWFMKAmpTileSource = public class(AWFAmpTileSource, IAWFOverlayProvider, IAWFMKTileProvider)
+  public
+    property overlay: MapKit.IMKOverlay read;
+    property overlayLevel: MapKit.MKOverlayLevel read write;
+  end;
+
+  AWFMKAnnotation = public class(Foundation.NSObject, MapKit.IMKAnnotation, IAWFAnnotation, IAWFStyledMapItem)
+  public
+    property identifier: nullable Foundation.NSString read write;
+    property title: nullable Foundation.NSString read write;
+    property subtitle: nullable Foundation.NSString read write;
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property style: nullable AWFAnnotationStyle read write;
+    property modelObject: nullable AerisWeatherKit.AWFWeatherObject read;
+    property belongsToTimelineAnimation: rtl.BOOL read write;
+  end;
+
+  AWFMKAnnotationView = public class(MapKit.MKAnnotationView, IAWFAnnotationView)
+  public
+    property annotation: AWFMKAnnotation read write;
+    property style: nullable AWFAnnotationStyle read;
+    property pointLayer: QuartzCore.CAShapeLayer read;
+    property reduceAnimatedEffects: rtl.BOOL read write;
+    property needsDisplayBeforeAddingToMap: rtl.BOOL read write;
+    property hasAnimationCompleted: rtl.BOOL read;
     [NonSwiftOnly]
-    method reducePolygonsToMapPolygons(polygons: NSArray<AerisMapKit.IAWFPolygon>): NSArray<id>; public;
+    method initWithAnnotation(annotation: AWFMKAnnotation) reuseIdentifier(reuseIdentifier: Foundation.NSString) style(style: nullable AWFAnnotationStyle): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method reducePolygons(polygons: NSArray<AerisMapKit.IAWFPolygon>): NSArray<id>; public;
+    class constructor withAnnotation(annotation: AWFMKAnnotation) reuseIdentifier(reuseIdentifier: Foundation.NSString) style(style: nullable AWFAnnotationStyle): RemObjects.Oxygene.System.instancetype;
+    method startAnimating; virtual;
+    method stopAnimating; virtual;
+    method animateOut; virtual;
+  end;
+
+  AWFMKArrow = public class(MapKit.MKMultiPoint, MapKit.IMKOverlay)
+  public
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property boundingMapRect: MapKit.MKMapRect read;
     [NonSwiftOnly]
-    method tileOverlayWithURLTemplate(URLTemplate: NSString): AerisMapKit.AWFTileSource; public;
+    class method arrowWithCoordinates(coord: ^_LocationEssentials.CLLocationCoordinate2D) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method tileOverlay(URLTemplate: NSString): AerisMapKit.AWFTileSource; public;
-    [NonSwiftOnly]
-    method tileOverlayWithURLTemplate(URLTemplate: NSString) isAmp(isAmp: BOOL): AerisMapKit.AWFTileSource; public;
+    class method arrow(coord: ^_LocationEssentials.CLLocationCoordinate2D) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method tileOverlay(URLTemplate: NSString) isAmp(isAmp: BOOL): AerisMapKit.AWFTileSource; public;
+    class constructor withCoordinates(coord: ^_LocationEssentials.CLLocationCoordinate2D) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method annotationsFromObjects(objects: NSArray<AWFGeographicObject>): NSArray<id>; public;
+    class method arrowWithPoints(points: ^MapKit.MKMapPoint) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method annotations(objects: NSArray<AWFGeographicObject>): NSArray<id>; public;
-    [NonSwiftOnly]
-    method textAnnotationsFromObjects(objects: NSArray<AWFGeographicObject>): NSArray<id>; public;
+    class method arrow(points: ^MapKit.MKMapPoint) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method textAnnotations(objects: NSArray<AWFGeographicObject>): NSArray<id>; public;
-
+    class constructor withPoints(points: ^MapKit.MKMapPoint) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype;
   end;
-
-  AerisMapKit.AWFMapCalloutInfo = class(NSObject)
-  private
-
-    property title: NSString; public;
 
-    property subtitle: NSString; public;
-
-    property contentView: UIView; public;
-
-    property leftAccessoryView: UIView; public;
+  AWFMKDebugOverlay = public class(MapKit.MKTileOverlay)
+  end;
 
-    property rightAccessoryView: UIView; public;
+  AWFMKEarthquakeAnnotationView = public class(AWFMKAnnotationView)
+  end;
 
+  AWFMKImageOverlay = public class(Foundation.NSObject, MapKit.IMKOverlay)
+  public
     [NonSwiftOnly]
-    method initWithTitle(title: NSString) subtitle(subtitle: NSString): instancetype; public;
+    method initWithBounds(bounds: AWFMapCoordinateBounds): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withTitle(title: NSString) subtitle(subtitle: NSString): instancetype; public;
+    class constructor withBounds(bounds: AWFMapCoordinateBounds): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFMKLightningStrikeAnnotationView = public class(AWFMKAnnotationView)
+  end;
+
+  AWFMKMultiShapeOverlay = public class(Foundation.NSObject, MapKit.IMKOverlay, IAWFStyledMapItem, IAWFMultiShapeOverlay)
+  public
+    property identifier: nullable Foundation.NSString read write;
+    property style: nullable AWFMapItemStyle read write;
+    property layerType: AWFMapLayer read write;
+    property polygons: Foundation.NSArray<MapKit.MKPolygon> read write;
+    property polylines: Foundation.NSArray<MapKit.MKPolyline> read write;
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property boundingMapRect: MapKit.MKMapRect read;
     [NonSwiftOnly]
-    method initWithContentView(contentView: UIView): instancetype; public;
+    method initWithPolygons(polygons: Foundation.NSArray<MapKit.MKPolygon>) polylines(polylines: Foundation.NSArray<MapKit.MKPolyline>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withContentView(contentView: UIView): instancetype; public;
+    class constructor withPolygons(polygons: Foundation.NSArray<MapKit.MKPolygon>) polylines(polylines: Foundation.NSArray<MapKit.MKPolyline>): RemObjects.Oxygene.System.instancetype;
+    method updatePolygons(polygons: Foundation.NSArray<MapKit.MKPolygon>) polylines(polylines: Foundation.NSArray<MapKit.MKPolyline>); virtual;
+  end;
+
+  AWFMKMultiShapeOverlayRenderer = public class(MapKit.MKOverlayRenderer)
+  public
+    property polygons: Foundation.NSArray<MapKit.MKPolygon> read write;
+    property polylines: Foundation.NSArray<MapKit.MKPolyline> read write;
+    property fillColor: nullable UIKit.UIColor read write;
+    property strokeColor: nullable UIKit.UIColor read write;
+    property lineWidth: CoreFoundation.CGFloat read write;
+    property lineJoin: CoreGraphics.CGLineJoin read write;
+    property lineCap: CoreGraphics.CGLineCap read write;
+    property miterLimit: CoreFoundation.CGFloat read write;
+    property lineDashPattern: Foundation.NSArray<RemObjects.Oxygene.System.id> read write;
+    property lineDashPhase: CoreFoundation.CGFloat read write;
+    property styleProvider: AWFDataRepresentableStyle read write;
+    property arrowheadType: AWFArrowheadType read write;
+    property arrowheadWidth: CoreFoundation.CGFloat read write;
+    property arrowheadLength: CoreFoundation.CGFloat read write;
+    property arrowColor: nullable UIKit.UIColor read write;
+    property fill: nullable UIKit.UIColor read write;
+    property stroke: nullable UIKit.UIColor read write;
+  end;
+
+  AWFMKPolygon = public class(MapKit.MKPolygon, IAWFPolygon, IAWFStyledMapItem)
+  public
+    property identifier: nullable Foundation.NSString read write;
+    property style: nullable AWFPolygonStyle read write;
+    property modelObject: nullable AerisWeatherKit.AWFWeatherObject read;
+    property centroid: _LocationEssentials.CLLocationCoordinate2D read write;
+    property area: CoreFoundation.CGFloat read write;
+    class method polygon: RemObjects.Oxygene.System.instancetype; virtual;
+  end;
+
+  AWFMKPolyline = public class(MapKit.MKPolyline, IAWFPolyline, IAWFStyledMapItem)
+  public
+    property identifier: nullable Foundation.NSString read write;
+    property style: nullable AWFPolygonStyle read write;
+    property modelObject: nullable AerisWeatherKit.AWFWeatherObject read;
+  end;
+
+  AWFMKRasterSource = public class(AWFRasterSource)
+  public
+    property overlay: AWFMKImageOverlay read;
+  end;
 
+  AWFMKStormCellAnnotationView = public class(AWFMKAnnotationView)
   end;
 
-  AerisMapKit.AWFMapCallout = class(NSObject)
-  private
+  AWFMKTextLabelAnnotationView = public class(AWFMKAnnotationView)
+  public
+    property labelValue: nullable Foundation.NSString read write;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
+    method applyStyle(style: AWFTextAnnotationStyle); virtual;
+  end;
 
-    property calloutView: AerisMapKit.AWFCalloutView; public;
+  AWFMKTileOverlay = public class(MapKit.MKTileOverlay)
+  public
+    property alpha: CoreFoundation.CGFloat read write;
+    property dataSource: nullable IAWFTileDataSource read write;
+    method cancelRequests; virtual;
+  end;
 
-    property strategy: AerisMapKit.IAWFMapStrategy; public;
+  AWFMKTileProvider = public IAWFMKTileProvider;
 
-    property dataSource: nullable AerisMapKit.IAWFMapCalloutDataSource; public;
+  AWFMKTileSource = public class(AWFTileSource, IAWFOverlayProvider, IAWFMKTileProvider)
+  public
+    property overlay: MapKit.IMKOverlay read;
+    property overlayLevel: MapKit.MKOverlayLevel read write;
+  end;
 
-    property &delegate: nullable AerisMapKit.IAWFMapCalloutDelegate; public;
+  AWFModelIdentifierEvaluator<T, U> = public block(model: U): rtl.BOOL;
 
-    property currentAnnotationForCallout: nullable AerisMapKit.IAWFAnnotation; public;
+  AWFMultiShapeOverlay = public IAWFMultiShapeOverlay;
 
-    property currentCalloutInfo: AerisMapKit.AWFMapCalloutInfo; public;
+  AWFObservationCalloutContentView = public class(UIKit.UIView, IAWFDataLoading)
+  public
+    property tempLabel: UIKit.UILabel read;
+    property iconView: UIKit.UIImageView read;
+    property hasData: rtl.BOOL read;
+    property isLoading: rtl.BOOL read;
+    property metric: rtl.BOOL read write;
+  end;
 
+  AWFOverlayMetadata = public class(Foundation.NSObject)
+  public
+    property layerType: AWFMapLayer read write;
+    property times: Foundation.NSArray<Foundation.NSNumber> read;
+    property dates: Foundation.NSArray<Foundation.NSDate> read;
+    property timeIntervals: Foundation.NSArray<Foundation.NSNumber> read;
     [NonSwiftOnly]
-    method initWithMapStrategy(mapStrategy: AerisMapKit.IAWFMapStrategy): instancetype; public;
+    method initWithLayerType(layerType: AWFMapLayer): rtl.id; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withMapStrategy(mapStrategy: AerisMapKit.IAWFMapStrategy): instancetype; public;
-    method init: instancetype; public;
+    class constructor withLayerType(layerType: AWFMapLayer): rtl.id;
+    method getMetadataWithSuccess(success: method(times: Foundation.NSArray<Foundation.NSNumber>; dates: Foundation.NSArray<Foundation.NSDate>)) failure(failure: method(error: Foundation.NSError)); virtual;
+    method latestDate: nullable Foundation.NSDate; virtual;
+    method latestTimeString: nullable Foundation.NSString; virtual;
     [NonSwiftOnly]
-    method showFromAnnotation(annotation: id) withTitle(title: NSString) subtitle(subtitle: nullable NSString); public;
+    method dateClosestToDate(date: Foundation.NSDate): nullable Foundation.NSDate; virtual;
     [Alias]
     [SwiftOnly]
-    method show(annotation: id) withTitle(title: NSString) subtitle(subtitle: nullable NSString); public;
+    method dateClosest(date: Foundation.NSDate): nullable Foundation.NSDate; virtual;
     [NonSwiftOnly]
-    method showFromAnnotation(annotation: id) withContentView(contentView: UIView); public;
+    method timeStringClosestToDate(date: Foundation.NSDate): nullable Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method show(annotation: id) withContentView(contentView: UIView); public;
+    method timeStringClosest(date: Foundation.NSDate): nullable Foundation.NSString; virtual;
     [NonSwiftOnly]
-    method showAtCoordinate(coordinate: CLLocationCoordinate2D) withTitle(title: NSString) subtitle(subtitle: nullable NSString); public;
+    method timeStringForInterval(interval: Foundation.NSInteger): nullable Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method show(coordinate: CLLocationCoordinate2D) withTitle(title: NSString) subtitle(subtitle: nullable NSString); public;
+    method timeString(interval: Foundation.NSInteger): nullable Foundation.NSString; virtual;
+  end;
+
+  AWFOverlayProvider = public IAWFOverlayProvider;
+
+  AWFOverlayStylable = public IAWFOverlayStylable;
+
+  AWFPointLegend = public class(Foundation.NSObject, IAWFLegendRenderer)
+  public
+    property config: AWFLegendConfig read write;
+    property items: Foundation.NSArray<AWFPointLegendItem> read write;
+    property style: AWFLegendStyle read write;
+    property filterKeys: Foundation.NSArray<Foundation.NSString> read write;
     [NonSwiftOnly]
-    method showAtCoordinate(coordinate: CLLocationCoordinate2D) withTitle(title: NSString) subtitle(subtitle: nullable NSString) leftAccessoryView(leftAccessoryView: nullable UIView) rightAccessoryView(rightAccessoryView: nullable UIView); public;
+    method initWithConfig(config: not nullable AWFLegendConfig): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method show(coordinate: CLLocationCoordinate2D) withTitle(title: NSString) subtitle(subtitle: nullable NSString) leftAccessoryView(leftAccessoryView: nullable UIView) rightAccessoryView(rightAccessoryView: nullable UIView); public;
+    class constructor withConfig(config: not nullable AWFLegendConfig): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method showAtCoordinate(coordinate: CLLocationCoordinate2D) withContentView(contentView: UIView); public;
+    method imageForSize(size: CoreFoundation.CGSize) insets(insets: UIKit.UIEdgeInsets): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method show(coordinate: CLLocationCoordinate2D) withContentView(contentView: UIView); public;
+    method image(size: CoreFoundation.CGSize) insets(insets: UIKit.UIEdgeInsets): nullable UIKit.UIImage; virtual;
+    method sizeThatFits: CoreFoundation.CGSize; virtual;
     [NonSwiftOnly]
-    method showAtCoordinate(coordinate: CLLocationCoordinate2D) withContentView(contentView: UIView) leftAccessoryView(leftAccessoryView: nullable UIView) rightAccessoryView(rightAccessoryView: nullable UIView); public;
+    method sizeThatFitsConstrainedToWidth(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
     [Alias]
     [SwiftOnly]
-    method show(coordinate: CLLocationCoordinate2D) withContentView(contentView: UIView) leftAccessoryView(leftAccessoryView: nullable UIView) rightAccessoryView(rightAccessoryView: nullable UIView); public;
+    method sizeThatFitsConstrained(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
+  end;
+
+  AWFPointLegendItem = public class(Foundation.NSObject)
+  public
+    property key: Foundation.NSString read write;
+    property label: nullable Foundation.NSString read write;
+    property color: UIKit.UIColor read write;
     [NonSwiftOnly]
-    method showFromRect(rect: CGRect) inView(view: UIView) constrainedToView(constrainedView: UIView) animated(animated: BOOL); public;
+    class method itemWithKey(key: Foundation.NSString) label(label: nullable Foundation.NSString) color(color: UIKit.UIColor): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method show(rect: CGRect) &in(view: UIView) constrainedTo(constrainedView: UIView) animated(animated: BOOL); public;
-    [NonSwiftOnly]
-    method showFromView(fromView: UIView) inView(view: UIView) constrainedToView(constrainedView: UIView) animated(animated: BOOL); public;
+    class method item(key: Foundation.NSString) label(label: nullable Foundation.NSString) color(color: UIKit.UIColor): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method show(fromView: UIView) &in(view: UIView) constrainedTo(constrainedView: UIView) animated(animated: BOOL); public;
-    method dismiss(animated: BOOL); public;
-    property current: AerisMapKit.AWFMapCalloutInfo; public;
-
-
+    class constructor withKey(key: Foundation.NSString) label(label: nullable Foundation.NSString) color(color: UIKit.UIColor): RemObjects.Oxygene.System.instancetype;
   end;
 
-  AerisMapKit.IAWFMapCalloutDataSource = interface(INSObject)
+  AWFPointSource = public class(AWFMapContentSource, IAWFStylable, IAWFAnimatableOverlay, IAWFDataAnimationDataSource)
+  public
+    property annotations: Foundation.NSArray<IAWFAnnotation> read;
+    property requestOptions: AerisWeatherKit.AWFWeatherRequestOptions read write;
+    property requestAction: Foundation.NSString read write;
+    property style: rtl.id read write;
+    property legendStyle: AWFLegendStyle read write;
+    property minimumInteritemDistance: CoreFoundation.CGFloat read write;
+    property animation: AWFDataAnimation read write;
     [NonSwiftOnly]
-    method annotationForCalloutAtCoordinate(coord: CLLocationCoordinate2D): AerisMapKit.IAWFAnnotation; public;
+    method loadForMapBounds(bounds: AWFMapCoordinateBounds) results(results: method(results: Foundation.NSArray<IAWFAnnotation>; error: Foundation.NSError)); virtual;
     [Alias]
     [SwiftOnly]
-    method annotationForCallout(coord: CLLocationCoordinate2D): AerisMapKit.IAWFAnnotation; public;
+    method load(bounds: AWFMapCoordinateBounds) results(results: method(results: Foundation.NSArray<IAWFAnnotation>; error: Foundation.NSError)); virtual;
     [NonSwiftOnly]
-    method shouldWaitForCalloutDataLoadingToComplete(callout: AerisMapKit.AWFMapCallout): BOOL; public;
+    method loadForMapBounds(bounds: AWFMapCoordinateBounds) fromDate(fromDate: Foundation.NSDate) toDate(toDate: Foundation.NSDate) results(results: method(Param0: Foundation.NSArray<IAWFAnnotation>; Param1: Foundation.NSError)); virtual;
     [Alias]
     [SwiftOnly]
-    method shouldWaitForCalloutDataLoading(callout: AerisMapKit.AWFMapCallout): BOOL; public;
-
+    method load(bounds: AWFMapCoordinateBounds) &from(fromDate: Foundation.NSDate) &to(toDate: Foundation.NSDate) results(results: method(Param0: Foundation.NSArray<IAWFAnnotation>; Param1: Foundation.NSError)); virtual;
+    method reset; virtual;
   end;
 
-  AerisMapKit.IAWFMapCalloutDelegate = interface(INSObject)
-    [NonSwiftOnly]
-    method callout(callout: AerisMapKit.AWFMapCallout) didAddAnnotation(annotation: AerisMapKit.IAWFAnnotation) withInfo(info: AerisMapKit.AWFMapCalloutInfo); public;
-    [Alias]
-    [SwiftOnly]
-    method callout(callout: AerisMapKit.AWFMapCallout) didAdd(annotation: AerisMapKit.IAWFAnnotation) &with(info: AerisMapKit.AWFMapCalloutInfo); public;
+  AWFPointType = public enum ([NonSwiftOnly] AWFPointTypeCircle = 0, 
+                              [NonSwiftOnly] Circle = 0, 
+                              [SwiftOnly] circle = 0, 
+                              [NonSwiftOnly] AWFPointTypeSquare = 1, 
+                              [NonSwiftOnly] Square = 1, 
+                              [SwiftOnly] square = 1);
+
+  AWFPolygonStyle = public class(AWFMapItemStyle)
+  public
     [NonSwiftOnly]
-    method callout(callout: AerisMapKit.AWFMapCallout) didRemoveAnnotation(annotation: AerisMapKit.IAWFAnnotation); public;
+    class method defaultStyleForLayerType(layerType: AWFMapLayer): nullable rtl.id; virtual;
     [Alias]
     [SwiftOnly]
-    method callout(callout: AerisMapKit.AWFMapCallout) didRemove(annotation: AerisMapKit.IAWFAnnotation); public;
-    method calloutView(calloutView: AerisMapKit.AWFCalloutView) accessoryControlWasTapped(sender: id); public;
-
-  end;
-
-  AerisMapKit.IAWFCalloutAnnotation = interface(AerisMapKit.IAWFAnnotation)
+    class method defaultStyle(layerType: AWFMapLayer): nullable rtl.id; virtual;
   end;
-
-  AerisMapKit.AWFMapStrategyType = enum ([NonSwiftOnly] AWFMapStrategyTypeApple = 0, [NonSwiftOnly] Apple = 0, [SwiftOnly] apple = 0, [NonSwiftOnly] AWFMapStrategyTypeGoogle = 1, [NonSwiftOnly] Google = 1, [SwiftOnly] google = 1, [NonSwiftOnly] AWFMapStrategyTypeMapBox = 2, [NonSwiftOnly] MapBox = 2, [SwiftOnly] mapBox = 2);
-
-  AerisMapKit.IAWFMapStrategy = interface(INSObject)
-    property strategyType: AerisMapKit.AWFMapStrategyType read write; public;
-
-    property mapView: UIView read write; public;
-
-    property config: AerisMapKit.AWFWeatherMapConfig read write; public;
-
-    property overlayFactory: AerisMapKit.IAWFMapOverlayFactory read write; public;
-
-    property callout: AerisMapKit.AWFMapCallout read write; public;
-
-    property overlays: NSArray<id> read write; public;
-
-    property annotations: NSArray<id> read write; public;
-
-    property coordinateBounds: AerisMapKit.AWFMapCoordinateBounds read write; public;
-
-    property centerCoordinate: CLLocationCoordinate2D read write; public;
-
-    property zoomLevel: NSInteger read write; public;
-
-    property animationContainerView: id read write; public;
 
-    property &delegate: nullable AerisMapKit.IAWFMapStrategyDelegate read write; public;
+  AWFPolyline = public IAWFPolyline;
 
-    property mapViewDelegate: nullable id read write; public;
+  AWFRasterBlendMode = public Foundation.NSString;
 
+  AWFRasterMapLayer = public class(Foundation.NSObject)
+  public
+    property layerType: AWFMapLayer read;
+    property layerKey: Foundation.NSString read;
+    property blendMode: AWFRasterBlendMode read write;
+    property forecastModel: AerisWeatherKit.AWFForecastModelType read write;
+    property alpha: CoreFoundation.CGFloat read write;
+    property blurAmount: CoreFoundation.CGFloat read write;
+    property mask: AWFRasterMask read write;
+    property filters: Foundation.NSArray<AWFRasterMapLayerFilter> read;
+    property darkStyle: rtl.BOOL read write;
+    property textLayer: rtl.BOOL read write;
+    property largeText: rtl.BOOL read write;
+    property metric: rtl.BOOL read write;
+    property includeTextData: rtl.BOOL read write;
+    property valueString: nullable Foundation.NSString read;
     [NonSwiftOnly]
-    method initWithWeatherMap(weatherMap: AerisMapKit.AWFWeatherMap): instancetype; public;
+    method initWithLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWeatherMap(weatherMap: AerisMapKit.AWFWeatherMap): instancetype; public;
-    method addOverlay(overlay: id); public;
-    method addOverlays(overlays: NSArray<id>); public;
-    method insertOverlay(overlay: id) atIndex(&index: NSUInteger); public;
-    method removeOverlay(overlay: id); public;
-    method removeOverlays(overlays: NSArray<id>); public;
+    class constructor withLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method indexForOverlay(overlay: id): NSInteger; public;
+    method initWithLayerKey(layerKey: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method &index(overlay: id): NSInteger; public;
-    method invalidateOverlay(overlay: id); public;
-    method invalidateOverlays(overlays: NSArray<id>); public;
-    method addAnnotation(annotation: AerisMapKit.IAWFAnnotation); public;
-    method addAnnotations(annotations: NSArray<AerisMapKit.IAWFAnnotation>); public;
-    method removeAnnotation(annotation: AerisMapKit.IAWFAnnotation); public;
-    method removeAnnotations(annotations: NSArray<AerisMapKit.IAWFAnnotation>); public;
-    method selectAnnotation(annotation: AerisMapKit.IAWFAnnotation); public;
-    method selectAnnotation(annotation: AerisMapKit.IAWFAnnotation) animated(animated: BOOL); public;
-    method deselectAnnotation(annotation: AerisMapKit.IAWFAnnotation); public;
-    method deselectAnnotation(annotation: AerisMapKit.IAWFAnnotation) animated(animated: BOOL); public;
-    method deselectCurrentlySelectedAnnotation; public;
+    class constructor withLayerKey(layerKey: Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method showAnnotationForLongPressAtCoordinate(coordinate: CLLocationCoordinate2D); public;
+    method initWithLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AerisWeatherKit.AWFForecastModelType): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method showAnnotationForLongPress(coordinate: CLLocationCoordinate2D); public;
+    class constructor withLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AerisWeatherKit.AWFForecastModelType): RemObjects.Oxygene.System.instancetype;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
     [NonSwiftOnly]
-    method removeAnnotationForLongPress(animated: BOOL); public;
+    class method layerWithLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method layer(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method removeAnnotation(animated: BOOL); public;
+    class constructor withLayerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method setCenterCoordinate(centerCoordinate: CLLocationCoordinate2D) animated(animated: BOOL); public;
+    class method layerWithLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AerisWeatherKit.AWFForecastModelType): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method layer(layerType: AWFMapLayer) forecastModel(forecastModel: AerisWeatherKit.AWFForecastModelType): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method setCenter(centerCoordinate: CLLocationCoordinate2D) animated(animated: BOOL); public;
+    class constructor withLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AerisWeatherKit.AWFForecastModelType): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method setCenterCoordinate(centerCoordinate: CLLocationCoordinate2D) zoomLevel(zoomLevel: NSUInteger) animated(animated: BOOL); public;
+    class method layerWithLayerKey(layerKey: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method setCenter(centerCoordinate: CLLocationCoordinate2D) zoomLevel(zoomLevel: NSUInteger) animated(animated: BOOL); public;
+    class method layer(layerKey: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withLayerKey(layerKey: Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+    method addFilter(filter: AWFRasterMapLayerFilter); virtual;
+    method removeFilter(filter: AWFRasterMapLayerFilter); virtual;
+    class method layerTitles: Foundation.NSDictionary<AWFMapLayer,Foundation.NSString>; virtual;
+    class method futureLayerRequiresModel(layerKey: Foundation.NSString): rtl.BOOL; virtual;
     [NonSwiftOnly]
-    method pointForCoordinate(coord: CLLocationCoordinate2D) inView(view: nullable UIView): CGPoint; public;
+    class method weatherDataTypeForLayerType(layerType: AWFMapLayer): AerisWeatherKit.AWFWeatherDataType; virtual;
     [Alias]
     [SwiftOnly]
-    method point(coord: CLLocationCoordinate2D) inView(view: nullable UIView): CGPoint; public;
+    class method weatherDataType(layerType: AWFMapLayer): AerisWeatherKit.AWFWeatherDataType; virtual;
+  end;
+
+  AWFRasterMapLayerFilter = public class(Foundation.NSObject)
+  public
+    property valueString: Foundation.NSString read;
+  end;
+
+  AWFRasterMask = public Foundation.NSString;
+
+  AWFRasterSource = public class(AWFMapContentSource)
+  public
+    property overlay: rtl.id read;
+    property alpha: CoreFoundation.CGFloat read write;
     [NonSwiftOnly]
-    method coordinateForPoint(point: CGPoint) inView(view: nullable UIView): CLLocationCoordinate2D; public;
+    method initWithBounds(bounds: AWFMapCoordinateBounds): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method coordinate(point: CGPoint) inView(view: nullable UIView): CLLocationCoordinate2D; public;
-    method isCoordinate(coord: CLLocationCoordinate2D) withinPolygon(polygon: id): BOOL; public;
+    class constructor withBounds(bounds: AWFMapCoordinateBounds): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method forwardTouchAtPoint(touchPoint: CGPoint) inView(view: UIView); public;
+    method initWithBounds(bounds: AWFMapCoordinateBounds) layerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method forwardTouch(touchPoint: CGPoint) &in(view: UIView); public;
-    property center: CLLocationCoordinate2D read write; public;
+    class constructor withBounds(bounds: AWFMapCoordinateBounds) layerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFRecordAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  end;
 
+  AWFRecordAnnotationType = public Foundation.NSString;
 
+  AWFRiverAnnotationStyle = public class(AWFAnnotationStyle)
   end;
+
+  AWFRiverAnnotationType = public Foundation.NSString;
 
-  AerisMapKit.IAWFMapStrategyDelegate = interface(INSObject)
+  AWFShapeSource = public class(AWFMapContentSource, IAWFStylable)
+  public
+    property polygons: Foundation.NSArray<IAWFPolygon> read;
+    property polylines: Foundation.NSArray<IAWFPolyline> read;
+    property overlays: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property requestOptions: nullable AerisWeatherKit.AWFWeatherRequestOptions read write;
+    property requestAction: nullable Foundation.NSString read write;
+    property style: nullable rtl.id read write;
+    property legendStyle: nullable AWFLegendStyle read write;
     [NonSwiftOnly]
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) regionWillChangeFromBounds(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    method loadForMapBounds(bounds: AWFMapCoordinateBounds) results(results: method(results: Foundation.NSArray<RemObjects.Oxygene.System.id>; error: Foundation.NSError)); virtual;
     [Alias]
     [SwiftOnly]
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) regionWillChangeFrom(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    method load(bounds: AWFMapCoordinateBounds) results(results: method(results: Foundation.NSArray<RemObjects.Oxygene.System.id>; error: Foundation.NSError)); virtual;
     [NonSwiftOnly]
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) regionDidChangeToBounds(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    method loadForMapBounds(bounds: AWFMapCoordinateBounds) fromDate(fromDate: Foundation.NSDate) toDate(toDate: Foundation.NSDate) results(results: method(Param0: Foundation.NSArray<RemObjects.Oxygene.System.id>; Param1: Foundation.NSError)); virtual;
     [Alias]
     [SwiftOnly]
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) regionDidChangeTo(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
+    method load(bounds: AWFMapCoordinateBounds) &from(fromDate: Foundation.NSDate) &to(toDate: Foundation.NSDate) results(results: method(Param0: Foundation.NSArray<RemObjects.Oxygene.System.id>; Param1: Foundation.NSError)); virtual;
     [NonSwiftOnly]
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) didTapPolygon(polygon: id) atCoordinate(coordinate: CLLocationCoordinate2D); public;
+    method loadForMapWithResults(results: method(results: Foundation.NSArray<RemObjects.Oxygene.System.id>; error: Foundation.NSError)); virtual;
     [Alias]
     [SwiftOnly]
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) didTapPolygon(polygon: id) at(coordinate: CLLocationCoordinate2D); public;
-    method mapStrategy(strategy: AerisMapKit.IAWFMapStrategy) didAddOverlay(overlay: id); public;
-    method mapStrategyWillDisplayCallout(strategy: AerisMapKit.IAWFMapStrategy); public;
+    method loadForMap(results: method(results: Foundation.NSArray<RemObjects.Oxygene.System.id>; error: Foundation.NSError)); virtual;
+    method reset; virtual;
+  end;
 
+  AWFStormCellAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle, IAWFDataRepresentableStyleProvider)
+  public
+    property styleProvider: AWFDataRepresentableStyle read write;
   end;
 
-  AerisMapKit.AWFMapContentSource = class(NSObject)
-  private
+  AWFStormCellAnnotationType = public Foundation.NSString;
 
-    property identifier: NSString; public;
+  AWFStormReportAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  end;
 
-    property layerType: AWFMapLayer; public;
+  AWFStormReportAnnotationType = public Foundation.NSString;
 
-    property strategy: nullable AerisMapKit.IAWFMapStrategy; public;
+  AWFStylable = public IAWFStylable;
 
-    property visibleBounds: nullable AerisMapKit.AWFMapCoordinateBounds; public;
+  AWFStyledMapItem = public IAWFStyledMapItem;
 
-    property &delegate: nullable AerisMapKit.IAWFMapContentDelegate; public;
+  AWFStyleProvider = public IAWFStyleProvider;
 
+  AWFTableLayerTypeRow = public class(AerisCoreUI.AWFTableSectionRow)
+  public
+    property layerType: AWFMapLayer read write;
     [NonSwiftOnly]
-    method initWithLayerType(layerType: AWFMapLayer): instancetype; public;
-    [InitFromClassFactoryMethod]
+    class method rowWithTitle(title: Foundation.NSString) layerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer): instancetype; public;
-    [NonSwiftOnly]
-    method initWithLayerType(layerType: AWFMapLayer) mapStrategy(strategy: nullable AerisMapKit.IAWFMapStrategy): instancetype; public;
+    class method row(title: Foundation.NSString) layerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer) mapStrategy(strategy: nullable AerisMapKit.IAWFMapStrategy): instancetype; public;
+    class constructor withTitle(title: Foundation.NSString) layerType(layerType: AWFMapLayer): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFTableWeatherDataTypeRow = public class(AerisCoreUI.AWFTableSectionRow)
+  public
+    property weatherDataType: AerisWeatherKit.AWFWeatherDataType read write;
     [NonSwiftOnly]
-    class method weatherDataTypeForLayerType(layerType: AWFMapLayer): AWFWeatherDataType; public;
+    class method rowWithTitle(title: Foundation.NSString) weatherDataType(weatherDataType: AerisWeatherKit.AWFWeatherDataType): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method weatherDataType(layerType: AWFMapLayer): AWFWeatherDataType; public;
-
+    class method row(title: Foundation.NSString) weatherDataType(weatherDataType: AerisWeatherKit.AWFWeatherDataType): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withTitle(title: Foundation.NSString) weatherDataType(weatherDataType: AerisWeatherKit.AWFWeatherDataType): RemObjects.Oxygene.System.instancetype;
   end;
 
-  AerisMapKit.IAWFMapContentDelegate = interface(INSObject)
+  AWFTextAnnotationStyle = public class(AWFMapItemStyle)
+  public
+    property textStyle: AerisCoreUI.AWFTextStyleSpec read write;
+    property cornerRadius: CoreFoundation.CGFloat read write;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
     [NonSwiftOnly]
-    method contentSource(source: AerisMapKit.AWFMapContentSource) willRequestDataWithOptions(options: AWFWeatherRequestOptions); public;
+    method imageFromStyleWithText(text: Foundation.NSString): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method contentSource(source: AerisMapKit.AWFMapContentSource) willRequestDataWith(options: AWFWeatherRequestOptions); public;
-    method contentSource(source: AerisMapKit.AWFMapContentSource) willRemoveAnnotations(annotations: NSArray<AerisMapKit.IAWFAnnotation>); public;
-    method contentSource(source: AerisMapKit.AWFMapContentSource) willRemoveOverlays(overlays: NSArray<id>); public;
-    method contentSourceNeedsInvalidating(source: AerisMapKit.AWFMapContentSource); public;
+    method imageFromStyle(text: Foundation.NSString): nullable UIKit.UIImage; virtual;
+  end;
 
+  AWFTextLabelAnnotation = public class(Foundation.NSObject, IAWFAnnotation, IAWFStyledMapItem)
+  public
+    property identifier: Foundation.NSString read write;
+    property title: Foundation.NSString read write;
+    property subtitle: Foundation.NSString read write;
+    property style: rtl.id read write;
+    property modelObject: AerisWeatherKit.AWFWeatherObject read;
+    property animatable: rtl.BOOL read write;
+    property belongsToTimelineAnimation: rtl.BOOL read write;
+    property labelValue: Foundation.NSString read write;
+    property textStyle: AWFTextAnnotationStyle read write;
   end;
 
-  AerisMapKit.IAWFAnimationDataSource = interface(INSObject)
-    [NonSwiftOnly]
-    method modelPropertyToUseForDateAssignment(animation: AerisMapKit.AWFAnimation): NSString; public;
-    [Alias]
-    [SwiftOnly]
-    method modelPropertyToUse(animation: AerisMapKit.AWFAnimation): NSString; public;
-    [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) shouldLoadDataForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds): BOOL; public;
-    [Alias]
-    [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) shouldLoadDataFor(bounds: AerisMapKit.AWFMapCoordinateBounds): BOOL; public;
+  AWFTileDataSource = public IAWFTileDataSource;
+
+  AWFTileOverlayPath = public class(Foundation.NSObject)
+  public
+    property x: Foundation.NSInteger read write;
+    property y: Foundation.NSInteger read write;
+    property z: Foundation.NSInteger read write;
+    property contentScaleFactor: CoreFoundation.CGFloat read write;
+    property time: nullable Foundation.NSString read write;
+    property offset: Foundation.NSInteger read write;
     [NonSwiftOnly]
-    method cancelLoadingDataForAnimation(animation: AerisMapKit.AWFAnimation); public;
+    class method overlayPathWithX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) z(z: Foundation.NSInteger): AWFTileOverlayPath; virtual;
     [Alias]
     [SwiftOnly]
-    method cancelLoadingData(animation: AerisMapKit.AWFAnimation); public;
-    [NonSwiftOnly]
-    method totalRequestsForAnimation(animation: AerisMapKit.AWFAnimation): NSInteger; public;
+    class method withX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) z(z: Foundation.NSInteger): AWFTileOverlayPath; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method totalRequests(animation: AerisMapKit.AWFAnimation): NSInteger; public;
+    class constructor withX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) z(z: Foundation.NSInteger): AWFTileOverlayPath;
     [NonSwiftOnly]
-    method totalRequestsRemainingForAnimation(animation: AerisMapKit.AWFAnimation): NSInteger; public;
+    class method overlayPathWithX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) z(z: Foundation.NSInteger) offset(offset: Foundation.NSInteger): AWFTileOverlayPath; virtual;
     [Alias]
     [SwiftOnly]
-    method totalRequestsRemaining(animation: AerisMapKit.AWFAnimation): NSInteger; public;
-    [NonSwiftOnly]
-    method invalidateDataForAnimation(animation: AerisMapKit.AWFAnimation); public;
+    class method withX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) z(z: Foundation.NSInteger) offset(offset: Foundation.NSInteger): AWFTileOverlayPath; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method invalidateData(animation: AerisMapKit.AWFAnimation); public;
-
+    class constructor withX(x: Foundation.NSInteger) y(y: Foundation.NSInteger) z(z: Foundation.NSInteger) offset(offset: Foundation.NSInteger): AWFTileOverlayPath;
   end;
 
-  AerisMapKit.IAWFAnimationDelegate = interface(INSObject)
+  AWFTileSource = public class(AWFMapContentSource, IAWFTileDataSource, IAWFTimeDependent, IAWFAnimatableOverlay, IAWFImageAnimationDataSource)
+  public
+    property URLTemplate: Foundation.NSString read;
+    property alpha: CoreFoundation.CGFloat read write;
+    property metadata: AWFOverlayMetadata read;
+    property date: nullable Foundation.NSDate read write;
+    property offset: nullable Foundation.NSString read write;
+    property isFutureLayer: rtl.BOOL read write;
+    property shouldAlwaysShow: rtl.BOOL read write;
+    property animation: AWFImageAnimation read write;
+    property maximumIntervalsForAnimation: Foundation.NSInteger read write;
+    property shouldUseRetinaImagery: rtl.BOOL read write;
+    property shouldUseRetinaImageryForAnimation: rtl.BOOL read write;
     [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didStartAtDate(startDate: NSDate); public;
+    method initWithURLTemplate(URLTemplate: Foundation.NSString): rtl.id; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didStartAt(startDate: NSDate); public;
+    class constructor withURLTemplate(URLTemplate: Foundation.NSString): rtl.id;
     [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didStopAtDate(stopDate: NSDate); public;
+    method URLForTilePath(path: AWFTileOverlayPath): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didStopAt(stopDate: NSDate); public;
+    method URL(path: AWFTileOverlayPath): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didPauseAtDate(date: NSDate); public;
+    method URLForTilePath(path: AWFTileOverlayPath) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didPauseAt(date: NSDate); public;
+    method URL(path: AWFTileOverlayPath) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didUpdateToDate(currentDate: NSDate); public;
+    method URLForBounds(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) timestamp(timestamp: Foundation.NSString): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didUpdateTo(currentDate: NSDate); public;
-    method animationIsReady(animation: AerisMapKit.AWFAnimation); public;
-    method animationDidRestart(animation: AerisMapKit.AWFAnimation); public;
-    method animationDidStartLoading(animation: AerisMapKit.AWFAnimation) total(total: NSInteger); public;
-    method animation(animation: AerisMapKit.AWFAnimation) didUpdateLoadingProgress(progress: NSInteger) total(total: NSInteger); public;
-    method animationDidFinishLoading(animation: AerisMapKit.AWFAnimation); public;
+    method URL(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) timestamp(timestamp: Foundation.NSString): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didFailLoadingWithError(error: NSError); public;
+    method URLForBounds(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) timestamp(timestamp: Foundation.NSString) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFAnimation) didFailLoadingWith(error: NSError); public;
-    method animationDidCancelLoading(animation: AerisMapKit.AWFAnimation) totalCancelledRequests(total: NSInteger); public;
-    method animationDidReset(animation: AerisMapKit.AWFAnimation); public;
-
+    method URL(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) timestamp(timestamp: Foundation.NSString) scaledForScreen(scaledForScreen: rtl.BOOL): Foundation.NSURL; virtual;
+    method reset; virtual;
   end;
-
-  AerisMapKit.AWFAnimation = class(NSObject)
-  private
 
-    property fromTime: nullable NSDate; public;
+  AWFTimeDependent = public IAWFTimeDependent;
 
-    property toTime: nullable NSDate; public;
+  AWFTimelineBarView = public class(UIKit.UIView)
+  public
+    property progress: CoreFoundation.CGFloat read write;
+    property futurePosition: CoreFoundation.CGFloat read write;
+    property barFillColor: UIKit.UIColor read write;
+    property futureBarFillColor: UIKit.UIColor read write;
+    property barStrokeColor: UIKit.UIColor read write;
+    property barFill: UIKit.UIColor read write;
+    property futureBarFill: UIKit.UIColor read write;
+    property barStroke: UIKit.UIColor read write;
+  end;
 
-    property duration: CGFloat; public;
+  AWFTimelineDateFormatter = public block(date: Foundation.NSDate): Foundation.NSString;
 
-    property endDelay: CGFloat; public;
+  AWFTimelinePositionView = public class(UIKit.UIView)
+  public
+    property textLabel: UIKit.UILabel read;
+    property detailTextLabel: UIKit.UILabel read;
+    property radius: CoreFoundation.CGFloat read write;
+    property fillColor: UIKit.UIColor read write;
+    property strokeColor: UIKit.UIColor read write;
+    property strokeWidth: CoreFoundation.CGFloat read write;
+    property pressed: rtl.BOOL read write;
+    method showLoading(loading: rtl.BOOL); virtual;
+    property fill: UIKit.UIColor read write;
+    property stroke: UIKit.UIColor read write;
+  end;
 
-    property repeatCount: NSInteger; public;
+  AWFTimelineView = public class(UIKit.UIView)
+  public
+    property currentTime: Foundation.NSDate read write;
+    property startDate: Foundation.NSDate read write;
+    property endDate: Foundation.NSDate read write;
+    property position: CoreFoundation.CGFloat read;
+    property barView: AWFTimelineBarView read;
+    property positionView: AWFTimelinePositionView read;
+    property playButton: UIKit.UIButton read;
+    property nowButton: UIKit.UIButton read;
+    property playing: rtl.BOOL read write;
+    property &delegate: IAWFTimelineViewDelegate read write;
+    method showLoading(loading: rtl.BOOL); virtual;
+    method setProgress(progress: CoreFoundation.CGFloat) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method setTextLabelFormatter(formatter: method(date: Foundation.NSDate): Foundation.NSString); virtual;
+    [Alias]
+    [SwiftOnly]
+    method setTextLabel(formatter: method(date: Foundation.NSDate): Foundation.NSString); virtual;
+    [NonSwiftOnly]
+    method setDetailTextLabelFormatter(formatter: method(date: Foundation.NSDate): Foundation.NSString); virtual;
+    [Alias]
+    [SwiftOnly]
+    method setDetailTextLabel(formatter: method(date: Foundation.NSDate): Foundation.NSString); virtual;
+    [NonSwiftOnly]
+    method updatePositionForCurrentTime; virtual;
+    [Alias]
+    [SwiftOnly]
+    method updatePosition; virtual;
+    property play: UIKit.UIButton read;
+    property textLabelFormatter: method(date: Foundation.NSDate): Foundation.NSString write;
+    property detailTextLabelFormatter: method(date: Foundation.NSDate): Foundation.NSString write;
+  end;
 
-    property totalTime: NSTimeInterval; public;
+  AWFTimelineViewDelegate = public IAWFTimelineViewDelegate;
 
-    property currentTime: nullable NSDate; public;
+  AWFTropicalBreakpointPolygonStyle = public class(AWFPolygonStyle, IAWFGroupedStyle)
+  end;
 
-    property containsFutureTime: BOOL; public;
+  AWFTropicalBreakpointPolygonType = public Foundation.NSString;
 
-    property timeline: nullable AerisMapKit.AWFAnimationTimeline; public;
+  AWFTropicalCycloneAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle, IAWFDataRepresentableStyleProvider)
+  public
+    property styleProvider: AWFDataRepresentableStyle read write;
+  end;
 
-    property currentBoundsForData: AerisMapKit.AWFMapCoordinateBounds; public;
+  AWFTropicalCycloneAnnotationType = public Foundation.NSString;
 
-    property animating: BOOL; public;
+  AWFTropicalCyclonePositionCalloutView = public class(UIKit.UIView)
+  public
+    method configure(data: AerisWeatherKit.AWFTropicalCyclonePosition); virtual;
+  end;
 
-    property loading: BOOL; public;
+  AWFTropicalSystemAnnotationStyle = public class(AWFAnnotationStyle, IAWFGroupedStyle)
+  end;
 
-    property ready: BOOL; public;
+  AWFTropicalSystemAnnotationType = public Foundation.NSString;
 
-    property played: BOOL; public;
+  AWFWarningPolygonStyle = public class(AWFPolygonStyle, IAWFGroupedStyle)
+  end;
 
-    property enabled: BOOL; public;
+  AWFWarningPolygonType = public Foundation.NSString;
 
-    property dataSource: nullable AerisMapKit.IAWFAnimationDataSource; public;
-
-    property &delegate: nullable AerisMapKit.IAWFAnimationDelegate; public;
+  AWFWeatherLayer = public class(Foundation.NSObject)
+  public
+    class method names: Foundation.NSDictionary<Foundation.NSString,Foundation.NSString>; virtual;
+    [NonSwiftOnly]
+    class method nameForLayerType(layerType: AWFMapLayer): Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method name(layerType: AWFMapLayer): Foundation.NSString; virtual;
+    [NonSwiftOnly]
+    class method contentTypeForLayerType(layerType: AWFMapLayer): AWFMapContentType; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method contentType(layerType: AWFMapLayer): AWFMapContentType; virtual;
+    [NonSwiftOnly]
+    class method modifierLayersForLayerType(layerType: AWFMapLayer): Foundation.NSArray<AWFMapLayer>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method modifierLayers(layerType: AWFMapLayer): Foundation.NSArray<AWFMapLayer>; virtual;
+    [NonSwiftOnly]
+    class method layersByGroup: Foundation.NSDictionary<Foundation.NSString,Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>>; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method layers: Foundation.NSDictionary<Foundation.NSString,Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>>; virtual;
+    class method isValidLayer(code: Foundation.NSString): rtl.BOOL; virtual;
+    class method isRaster(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isTile(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isPoint(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isShape(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isLabel(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isBase(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isOverlay(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isSurfaceData(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isMask(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isAmp(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isPast(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method hasPast(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method isFuture(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method hasFuture(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    class method hasModifiers(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    [NonSwiftOnly]
+    class method futureLayerForLayer(layerType: AWFMapLayer): AWFMapLayer; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method futureLayer(layerType: AWFMapLayer): AWFMapLayer; virtual;
+    [NonSwiftOnly]
+    class method convertToLayerType(code: Foundation.NSString): AWFMapLayer; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method convert(code: Foundation.NSString): AWFMapLayer; virtual;
+    method init: RemObjects.Oxygene.System.instancetype; virtual;
+  end;
 
+  AWFWeatherMap = public class(Foundation.NSObject, IAWFMapContentDelegate, IAWFAnimationDelegate, IAWFMapStrategyDelegate)
+  public
+    property strategy: IAWFMapStrategy read;
+    property weatherMapType: AWFWeatherMapType read;
+    property weatherMapView: AWFWeatherMapContainerView read;
+    property mapView: UIKit.UIView read;
+    property mapViewDelegate: nullable rtl.id read write;
+    property forecastModelType: AerisWeatherKit.AWFForecastModelType read write;
+    property futureIndicatorView: UIKit.UIView read write;
+    property sources: Foundation.NSArray<AWFMapContentSource> read;
+    property activeLayerTypes: Foundation.NSArray<AWFMapLayer> read;
+    property activeLayerTypeCodes: Foundation.NSArray<Foundation.NSString> read;
+    property timeline: AWFAnimationTimeline read;
+    property config: AWFWeatherMapConfig read;
+    property style: AWFWeatherMapStyle read write;
+    property amp: AWFAmpTileSourceProvider read;
+    property &delegate: nullable IAWFWeatherMapDelegate read write;
+    property dataSource: nullable IAWFWeatherMapDataSource read write;
+    property animationRepeatCount: Foundation.NSInteger read write;
+    property animating: rtl.BOOL read;
+    property loadingAnimation: rtl.BOOL read;
     [NonSwiftOnly]
-    method initWithStartDate(startDate: NSDate) endDate(endDate: NSDate): instancetype; public;
+    method initWithMapType(mapType: AWFWeatherMapType): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withStartDate(startDate: NSDate) endDate(endDate: NSDate): instancetype; public;
+    class constructor withMapType(mapType: AWFWeatherMapType): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithTimeIntervalBeforeNow(intervalBeforeNow: NSTimeInterval): instancetype; public;
+    method initWithMapType(mapType: AWFWeatherMapType) config(mapConfig: nullable AWFWeatherMapConfig): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withTimeIntervalBeforeNow(intervalBeforeNow: NSTimeInterval): instancetype; public;
-    method start; public;
-    method stop; public;
-    method pause; public;
-    method restart; public;
+    class constructor withMapType(mapType: AWFWeatherMapType) config(mapConfig: nullable AWFWeatherMapConfig): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method goToPosition(position: CGFloat); public;
+    method initWithMapView(mapView: rtl.id): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method go(position: CGFloat); public;
+    class constructor withMapView(mapView: rtl.id): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method goToTime(date: NSDate); public;
+    method initWithMapView(mapView: rtl.id) config(mapConfig: nullable AWFWeatherMapConfig): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method go(date: NSDate); public;
+    class constructor withMapView(mapView: rtl.id) config(mapConfig: nullable AWFWeatherMapConfig): RemObjects.Oxygene.System.instancetype;
+    method addSource(source: AWFMapContentSource); virtual;
+    method addSources(source: Foundation.NSArray<AWFMapContentSource>); virtual;
+    method removeSource(source: AWFMapContentSource); virtual;
+    method removeSources(sources: Foundation.NSArray<AWFMapContentSource>); virtual;
+    method containsSource(source: AWFMapContentSource): rtl.BOOL; virtual;
     [NonSwiftOnly]
-    method goToTime(date: NSDate) stop(stop: BOOL); public;
+    method addSourceForLayerType(layerType: AWFMapLayer); virtual;
     [Alias]
     [SwiftOnly]
-    method go(date: NSDate) stop(stop: BOOL); public;
+    method addSource(layerType: AWFMapLayer); virtual;
     [NonSwiftOnly]
-    method goToTimeIntervalWithOffset(timeOffset: NSTimeInterval); public;
+    method addSourcesForLayerTypes(layerTypes: Foundation.NSArray<AWFMapLayer>); virtual;
     [Alias]
     [SwiftOnly]
-    method goToTimeInterval(timeOffset: NSTimeInterval); public;
-    method reloadData; public;
-    method reset; public;
-
-  end;
-
-  AerisMapKit.IAWFAnimatableOverlay = interface(IMKOverlay, AerisMapKit.IAWFAnimationDataSource)
-    property animation: AerisMapKit.AWFAnimation read write; public;
-
-    property maximumIntervalsForAnimation: NSInteger read write; public;
-
-
-  end;
-
-  AerisMapKit.IAWFDataAnimationDataSource = interface(AerisMapKit.IAWFAnimationDataSource)
+    method addSources(layerTypes: Foundation.NSArray<AWFMapLayer>); virtual;
     [NonSwiftOnly]
-    method dataObjectsForAnimation(animation: AerisMapKit.AWFAnimation): NSArray<AerisMapKit.IAWFDataRepresentable>; public;
+    method removeSourceForLayerType(layerType: AWFMapLayer); virtual;
     [Alias]
     [SwiftOnly]
-    method dataObjects(animation: AerisMapKit.AWFAnimation): NSArray<AerisMapKit.IAWFDataRepresentable>; public;
+    method removeSource(layerType: AWFMapLayer); virtual;
     [NonSwiftOnly]
-    method shouldLoadDataForAnimation(animation: AerisMapKit.AWFAnimation): BOOL; public;
+    method removeSourcesForLayerTypes(layerTypes: Foundation.NSArray<AWFMapLayer>); virtual;
     [Alias]
     [SwiftOnly]
-    method shouldLoadData(animation: AerisMapKit.AWFAnimation): BOOL; public;
-
+    method removeSources(layerTypes: Foundation.NSArray<AWFMapLayer>); virtual;
+    [NonSwiftOnly]
+    method containsSourceForLayerType(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    [Alias]
+    [SwiftOnly]
+    method containsSource(layerType: AWFMapLayer): rtl.BOOL; virtual;
+    method sourceForLayerType(layerType: AWFMapLayer): nullable AWFMapContentSource; virtual;
+    method refreshAllSources; virtual;
+    method enableAutoRefresh; virtual;
+    method disableAutoRefresh; virtual;
+    [NonSwiftOnly]
+    method updatePointDataForCurrentMapBounds; virtual;
+    [Alias]
+    [SwiftOnly]
+    method updatePointData; virtual;
+    method startAnimating; virtual;
+    [NonSwiftOnly]
+    method startAnimatingFromTime(time: Foundation.NSDate); virtual;
+    [Alias]
+    [SwiftOnly]
+    method startAnimating(time: Foundation.NSDate); virtual;
+    method loadAnimationIfNeeded; virtual;
+    method stopAnimating; virtual;
+    method pauseAnimation; virtual;
+    method resumeAnimation; virtual;
+    [NonSwiftOnly]
+    method goToTime(time: Foundation.NSDate); virtual;
+    [Alias]
+    [SwiftOnly]
+    method go(time: Foundation.NSDate); virtual;
+    class method supportedForecastModels: Foundation.NSArray<Foundation.NSDictionary<Foundation.NSString,Foundation.NSString>>; virtual;
   end;
-
-  AerisMapKit.IAWFDataAnimationDelegate = interface(AerisMapKit.IAWFAnimationDelegate)
-    method animation(animation: AerisMapKit.AWFDataAnimation) didAddDataObjects(objects: NSArray<AerisMapKit.IAWFDataRepresentable>); public;
-    method animation(animation: AerisMapKit.AWFDataAnimation) didRemoveDataObjects(objects: NSArray<AerisMapKit.IAWFDataRepresentable>); public;
 
+  AWFWeatherMapConfig = public class(Foundation.NSObject)
+  public
+    class method config: RemObjects.Oxygene.System.instancetype; virtual;
+    property refreshInterval: Foundation.NSTimeInterval read write;
+    property tileOverlayLevel: MapKit.MKOverlayLevel read write;
+    property tileOverlayAlpha: CoreFoundation.CGFloat read write;
+    property shouldUseRetinaImagery: rtl.BOOL read write;
+    property shouldUseRetinaImageryForAnimation: rtl.BOOL read write;
+    property showsStateProvinceLines: rtl.BOOL read write;
+    property showsCountyLines: rtl.BOOL read write;
+    property shouldApplyWaterMaskToSurfaceLayers: rtl.BOOL read write;
+    property shouldAlwaysShowPastLayers: rtl.BOOL read write;
+    property shouldAlwaysShowFutureLayers: rtl.BOOL read write;
+    property metric: rtl.BOOL read write;
+    property shouldReloadDataOnRegionChange: rtl.BOOL read write;
+    property distanceRequiredToReloadData: CoreFoundation.CGFloat read write;
+    property animationEnabled: rtl.BOOL read write;
+    property animationDuration: Foundation.NSTimeInterval read write;
+    property animationEndDelay: Foundation.NSTimeInterval read write;
+    property animationCrossfadeEnabled: rtl.BOOL read write;
+    property maximumIntervalsForAnimation: Foundation.NSInteger read write;
+    property timelineStartOffsetFromNow: Foundation.NSTimeInterval read write;
+    property timelineEndOffsetFromNow: Foundation.NSTimeInterval read write;
+    property timelineScrubbingEnabled: rtl.BOOL read write;
+    property showAnimationLoadingProgress: rtl.BOOL read write;
+    property showTextDataWhileAnimating: rtl.BOOL read write;
+    property automaticallyStartAnimationOnLoad: rtl.BOOL read write;
+    property shouldRestartAnimationOnRegionChange: rtl.BOOL read write;
+    property shouldRemoveAnimationDataWhenStopped: rtl.BOOL read write;
+    property showsAnnotationDuringLongPress: rtl.BOOL read write;
+    property showsAnnotationForLongPress: rtl.BOOL read write;
+    property longPressAnnotationStyle: nullable AWFAnnotationStyle read write;
+    property mapboxOverlayInsertionLayerIdentifier: nullable Foundation.NSString read write;
+    property mapboxStyleUrl: nullable Foundation.NSURL read write;
   end;
 
-  AerisMapKit.AWFDataAnimation = class(AerisMapKit.AWFAnimation)
-  private
+  AWFWeatherMapContainerView = public class(UIKit.UIView, UIKit.IUIGestureRecognizerDelegate)
+  public
+    property tapGestureRecognizer: UIKit.UITapGestureRecognizer read;
+    property longPressRecognizer: UIKit.UILongPressGestureRecognizer read;
+    property longPressRecognizerForCircle: UIKit.UILongPressGestureRecognizer read;
+    property &delegate: IAWFWeatherMapContainerViewDelegate read write;
+    property longPress: UIKit.UILongPressGestureRecognizer read;
+  end;
 
-    property representableType: AerisMapKit.AWFDataRepresentableType; public;
+  AWFWeatherMapContainerViewDelegate = public IAWFWeatherMapContainerViewDelegate;
 
-    property dataSource: nullable AerisMapKit.IAWFDataAnimationDataSource; public;
+  AWFWeatherMapDataSource = public IAWFWeatherMapDataSource;
 
-    property &delegate: nullable AerisMapKit.IAWFDataAnimationDelegate; public;
+  AWFWeatherMapDelegate = public IAWFWeatherMapDelegate;
 
+  AWFWeatherMapLegendPosition = public enum ([NonSwiftOnly] AWFWeatherMapLegendPositionTop = 0, 
+                                            [NonSwiftOnly] Top = 0, 
+                                            [SwiftOnly] top = 0, 
+                                            [NonSwiftOnly] AWFWeatherMapLegendPositionBottom = 1, 
+                                            [NonSwiftOnly] Bottom = 1, 
+                                            [SwiftOnly] bottom = 1);
 
+  AWFWeatherMapStyle = public class(Foundation.NSObject)
+  public
+    property overlays: Foundation.NSDictionary<AWFMapLayer,IAWFStyleProvider> read;
+    property annotations: Foundation.NSDictionary<AWFMapLayer,IAWFStyleProvider> read;
+    property polygons: Foundation.NSDictionary<AWFMapLayer,IAWFStyleProvider> read;
+    property legends: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id> read;
+    [NonSwiftOnly]
+    method styleForLayerType(layerType: AWFMapLayer): nullable IAWFStyleProvider; virtual;
+    [Alias]
+    [SwiftOnly]
+    method style(layerType: AWFMapLayer): nullable IAWFStyleProvider; virtual;
+    method setStyle(style: IAWFStyleProvider) forLayerType(layerType: AWFMapLayer); virtual;
   end;
 
-  AerisMapKit.IAWFStylable = interface(INSObject)
-    property style: id read write; public;
+  AWFWeatherMapType = public enum ([NonSwiftOnly] AWFWeatherMapTypeApple = 0, 
+                                  [NonSwiftOnly] Apple = 0, 
+                                  [SwiftOnly] apple = 0, 
+                                  [NonSwiftOnly] AWFWeatherMapTypeGoogle = 1, 
+                                  [NonSwiftOnly] Google = 1, 
+                                  [SwiftOnly] google = 1, 
+                                  [NonSwiftOnly] AWFWeatherMapTypeMapbox = 2, 
+                                  [NonSwiftOnly] Mapbox = 2, 
+                                  [SwiftOnly] mapbox = 2, 
+                                  [NonSwiftOnly] AWFWeatherMapTypeDefault = 0, 
+                                  [NonSwiftOnly] &Default = 0, 
+                                  [SwiftOnly] &default = 0);
 
+  AWFWeatherMapView = public IAWFWeatherMapView;
 
+  AWFWeatherMapViewController = public class(UIKit.UIViewController, IAWFWeatherMapDelegate, IAWFWeatherMapDataSource, IAWFTimelineViewDelegate, IAWFMapOptionsViewControllerDelegate)
+  public
+    property weatherMapType: AWFWeatherMapType read write;
+    property config: AWFWeatherMapConfig read write;
+    property weatherMap: AWFWeatherMap read;
+    property timelineView: AWFTimelineView read;
+    property controlView: AWFBasicControlView read;
+    property legendView: AWFLegendView read;
+    property autorefreshEnabled: rtl.BOOL read write;
+    property optionsController: AWFMapOptionsViewController read;
+    method showOptions; virtual;
+    method showLegendView(show: rtl.BOOL) animated(animated: rtl.BOOL); virtual;
   end;
 
-  AerisMapKit.AWFPointSource = class(AerisMapKit.AWFMapContentSource, AerisMapKit.IAWFStylable, AerisMapKit.IAWFAnimatableOverlay, AerisMapKit.IAWFDataAnimationDataSource)
-  private
-
-    property annotations: NSArray<AerisMapKit.IAWFAnnotation>; public;
-
-    property requestOptions: AWFWeatherRequestOptions; public;
-
-    property requestAction: NSString; public;
-
-    property style: id; public;
-
-    property legendStyle: AerisMapKit.AWFLegendStyle; public;
-
-    property minimumInteritemDistance: CGFloat; public;
+  IAWFAmpTileSourceProviderDelegate = public interface(Foundation.INSObject)
+    method ampSourceProvider(provider: AWFAmpTileSourceProvider) needsSourceAddedToMap(source: AWFTileSource); virtual;
+    method ampSourceProvider(provider: AWFAmpTileSourceProvider) needsSourceRemovedFromMap(source: AWFTileSource); virtual;
+  end;
 
-    property animation: AerisMapKit.AWFDataAnimation; public;
+  IAWFAnimatableOverlay = public interface(MapKit.IMKOverlay, IAWFAnimationDataSource)
+    property animation: AWFAnimation read write;
+    property maximumIntervalsForAnimation: Foundation.NSInteger read write;
+  end;
 
+  IAWFAnimationDataSource = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method loadForMapBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) results(results: method(results: NSArray<AerisMapKit.IAWFAnnotation>; error: NSError)); public;
+    method modelPropertyToUseForDateAssignment(animation: AWFAnimation): Foundation.NSString; virtual;
     [Alias]
     [SwiftOnly]
-    method load(bounds: AerisMapKit.AWFMapCoordinateBounds) results(results: method(results: NSArray<AerisMapKit.IAWFAnnotation>; error: NSError)); public;
+    method modelPropertyToUse(animation: AWFAnimation): Foundation.NSString; virtual;
     [NonSwiftOnly]
-    method loadForMapBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) fromDate(fromDate: NSDate) toDate(toDate: NSDate) results(results: method(Param0: NSArray<AerisMapKit.IAWFAnnotation>; Param1: NSError)); public;
+    method animation(animation: AWFAnimation) shouldLoadDataForBounds(bounds: AWFMapCoordinateBounds): rtl.BOOL; virtual;
     [Alias]
     [SwiftOnly]
-    method load(bounds: AerisMapKit.AWFMapCoordinateBounds) &from(fromDate: NSDate) &to(toDate: NSDate) results(results: method(Param0: NSArray<AerisMapKit.IAWFAnnotation>; Param1: NSError)); public;
-    method reset; public;
-
-  end;
-
-  AerisMapKit.AWFLabelDataFormatter = block(object: AWFWeatherObject): NSString;
-
-  AerisMapKit.AWFLabelSource = class(AerisMapKit.AWFPointSource)
-  private
-
-    property formatter: method(object: AWFWeatherObject): NSString; public;
-
-    method setValueFormatter(formatter: method(object: AWFWeatherObject): NSString); public;
-    property valueFormatter: method(object: AWFWeatherObject): NSString; public;
-
-
-  end;
-
-  AerisMapKit.AWFWeatherMapType = enum ([NonSwiftOnly] AWFWeatherMapTypeApple = 0, [NonSwiftOnly] Apple = 0, [SwiftOnly] apple = 0, [NonSwiftOnly] AWFWeatherMapTypeGoogle = 1, [NonSwiftOnly] Google = 1, [SwiftOnly] google = 1, [NonSwiftOnly] AWFWeatherMapTypeMapbox = 2, [NonSwiftOnly] Mapbox = 2, [SwiftOnly] mapbox = 2, [NonSwiftOnly] AWFWeatherMapTypeDefault = 0, [NonSwiftOnly] &Default = 0, [SwiftOnly] &default = 0);
-
-  AerisMapKit.AWFWeatherMap = class(NSObject, AerisMapKit.IAWFMapContentDelegate, AerisMapKit.IAWFAnimationDelegate, AerisMapKit.IAWFMapStrategyDelegate)
-  private
-
-    property strategy: AerisMapKit.IAWFMapStrategy; public;
-
-    property weatherMapType: AerisMapKit.AWFWeatherMapType; public;
-
-    property weatherMapView: AerisMapKit.AWFWeatherMapContainerView; public;
-
-    property mapView: UIView; public;
-
-    property mapViewDelegate: nullable id; public;
-
-    property forecastModelType: AWFForecastModelType; public;
-
-    property futureIndicatorView: UIView; public;
-
-    property sources: NSArray<AerisMapKit.AWFMapContentSource>; public;
-
-    property activeLayerTypes: NSArray<AWFMapLayer>; public;
-
-    property activeLayerTypeCodes: NSArray<AWFMapLayer>; public;
-
-    property timeline: AerisMapKit.AWFAnimationTimeline; public;
-
-    property config: AerisMapKit.AWFWeatherMapConfig; public;
-
-    property style: AerisMapKit.AWFWeatherMapStyle; public;
-
-    property amp: AerisMapKit.AWFAmpTileSourceProvider; public;
-
-    property &delegate: nullable AerisMapKit.IAWFWeatherMapDelegate; public;
-
-    property dataSource: nullable AerisMapKit.IAWFWeatherMapDataSource; public;
-
-    property animationRepeatCount: NSInteger; public;
-
-    property animating: BOOL; public;
-
-    property loadingAnimation: BOOL; public;
-
+    method animation(animation: AWFAnimation) shouldLoadDataFor(bounds: AWFMapCoordinateBounds): rtl.BOOL; virtual;
     [NonSwiftOnly]
-    method initWithMapType(mapType: AerisMapKit.AWFWeatherMapType): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method cancelLoadingDataForAnimation(animation: AWFAnimation); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withMapType(mapType: AerisMapKit.AWFWeatherMapType): instancetype; public;
+    method cancelLoadingData(animation: AWFAnimation); virtual;
     [NonSwiftOnly]
-    method initWithMapType(mapType: AerisMapKit.AWFWeatherMapType) config(mapConfig: nullable AerisMapKit.AWFWeatherMapConfig): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method totalRequestsForAnimation(animation: AWFAnimation): Foundation.NSInteger; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withMapType(mapType: AerisMapKit.AWFWeatherMapType) config(mapConfig: nullable AerisMapKit.AWFWeatherMapConfig): instancetype; public;
+    method totalRequests(animation: AWFAnimation): Foundation.NSInteger; virtual;
     [NonSwiftOnly]
-    method initWithMapView(mapView: id): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method totalRequestsRemainingForAnimation(animation: AWFAnimation): Foundation.NSInteger; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withMapView(mapView: id): instancetype; public;
+    method totalRequestsRemaining(animation: AWFAnimation): Foundation.NSInteger; virtual;
     [NonSwiftOnly]
-    method initWithMapView(mapView: id) config(mapConfig: nullable AerisMapKit.AWFWeatherMapConfig): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method invalidateDataForAnimation(animation: AWFAnimation); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withMapView(mapView: id) config(mapConfig: nullable AerisMapKit.AWFWeatherMapConfig): instancetype; public;
-    method addSource(source: AerisMapKit.AWFMapContentSource); public;
-    method addSources(source: NSArray<AerisMapKit.AWFMapContentSource>); public;
-    method removeSource(source: AerisMapKit.AWFMapContentSource); public;
-    method removeSources(sources: NSArray<AerisMapKit.AWFMapContentSource>); public;
-    method containsSource(source: AerisMapKit.AWFMapContentSource): BOOL; public;
+    method invalidateData(animation: AWFAnimation); virtual;
+  end;
+
+  IAWFAnimationDelegate = public interface(Foundation.INSObject)
+    method animation(animation: AWFAnimation) didUpdateStartDate(startDate: Foundation.NSDate) endDate(endDate: Foundation.NSDate); virtual;
     [NonSwiftOnly]
-    method addSourceForLayerType(layerType: AWFMapLayer); public;
+    method animation(animation: AWFAnimation) didStartAtDate(startDate: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    method addSource(layerType: AWFMapLayer); public;
+    method animation(animation: AWFAnimation) didStartAt(startDate: Foundation.NSDate); virtual;
     [NonSwiftOnly]
-    method addSourcesForLayerTypes(layerTypes: NSArray<AWFMapLayer>); public;
+    method animation(animation: AWFAnimation) didStopAtDate(stopDate: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    method addSources(layerTypes: NSArray<AWFMapLayer>); public;
+    method animation(animation: AWFAnimation) didStopAt(stopDate: Foundation.NSDate); virtual;
     [NonSwiftOnly]
-    method removeSourceForLayerType(layerType: AWFMapLayer); public;
+    method animation(animation: AWFAnimation) didPauseAtDate(date: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    method removeSource(layerType: AWFMapLayer); public;
+    method animation(animation: AWFAnimation) didPauseAt(date: Foundation.NSDate); virtual;
     [NonSwiftOnly]
-    method removeSourcesForLayerTypes(layerTypes: NSArray<AWFMapLayer>); public;
+    method animation(animation: AWFAnimation) didUpdateToDate(currentDate: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    method removeSources(layerTypes: NSArray<AWFMapLayer>); public;
+    method animation(animation: AWFAnimation) didUpdateTo(currentDate: Foundation.NSDate); virtual;
+    method animationIsReady(animation: AWFAnimation); virtual;
+    method animationDidRestart(animation: AWFAnimation); virtual;
+    method animationDidStartLoading(animation: AWFAnimation) total(total: Foundation.NSInteger); virtual;
+    method animation(animation: AWFAnimation) didFailToPerformRequestForData(data: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>) error(error: Foundation.NSError); virtual;
+    method animation(animation: AWFAnimation) didUpdateLoadingProgress(progress: Foundation.NSInteger) total(total: Foundation.NSInteger) error(error: nullable Foundation.NSError); virtual;
+    method animationDidFinishLoading(animation: AWFAnimation); virtual;
     [NonSwiftOnly]
-    method containsSourceForLayerType(layerType: AWFMapLayer): BOOL; public;
+    method animation(animation: AWFAnimation) didFailLoadingWithError(error: Foundation.NSError); virtual;
     [Alias]
     [SwiftOnly]
-    method containsSource(layerType: AWFMapLayer): BOOL; public;
-    method sourceForLayerType(layerType: AWFMapLayer): nullable AerisMapKit.AWFMapContentSource; public;
-    method refreshAllSources; public;
-    method enableAutoRefresh; public;
-    method disableAutoRefresh; public;
+    method animation(animation: AWFAnimation) didFailLoadingWith(error: Foundation.NSError); virtual;
+    method animationDidCancelLoading(animation: AWFAnimation) totalCancelledRequests(total: Foundation.NSInteger); virtual;
+    method animationDidReset(animation: AWFAnimation); virtual;
+  end;
+
+  IAWFAnnotation = public interface(IAWFDataRepresentable)
+    property title: nullable Foundation.NSString read write;
+    property subtitle: nullable Foundation.NSString read write;
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property belongsToTimelineAnimation: rtl.BOOL read write;
     [NonSwiftOnly]
-    method updatePointDataForCurrentMapBounds; public;
+    method initWithCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method updatePointData; public;
-    method startAnimating; public;
+    class constructor withCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method startAnimatingFromTime(time: NSDate); public;
+    method initWithCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) modelObject(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method startAnimating(time: NSDate); public;
-    method stopAnimating; public;
-    method pauseAnimation; public;
+    class constructor withCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D) modelObject(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  IAWFAnnotationView = public interface(Foundation.INSObject)
+    property annotation: IAWFAnnotation read write;
     [NonSwiftOnly]
-    method goToTime(time: NSDate); public;
+    method initWithAnnotation(annotation: IAWFAnnotation) reuseIdentifier(reuseIdentifier: Foundation.NSString) style(style: AWFAnnotationStyle): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method go(time: NSDate); public;
-    class method supportedForecastModels: NSArray<NSDictionary<NSString,NSString>>; public;
-
+    class constructor withAnnotation(annotation: IAWFAnnotation) reuseIdentifier(reuseIdentifier: Foundation.NSString) style(style: AWFAnnotationStyle): RemObjects.Oxygene.System.instancetype;
+    method startAnimating; virtual;
+    method stopAnimating; virtual;
+    method animateOut; virtual;
   end;
-
-  AerisMapKit.AWFWeatherMapContainerView = class(UIView, IUIGestureRecognizerDelegate)
-  private
-
-    property tapGestureRecognizer: UITapGestureRecognizer; public;
-
-    property longPressRecognizer: UILongPressGestureRecognizer; public;
 
-    property longPressRecognizerForCircle: UILongPressGestureRecognizer; public;
-
-    property &delegate: AerisMapKit.IAWFWeatherMapContainerViewDelegate; public;
-
-    property longPress: UILongPressGestureRecognizer; public;
-
-
+  IAWFCalloutAnnotation = public interface(IAWFAnnotation)
   end;
 
-  AerisMapKit.IAWFWeatherMapContainerViewDelegate = interface(INSObject)
+  IAWFCalloutViewDelegate = public interface(Foundation.INSObject)
+    method calloutViewClicked(calloutView: AWFCalloutView); virtual;
     [NonSwiftOnly]
-    method weatherMapContainerView(containerView: AerisMapKit.AWFWeatherMapContainerView) didReceiveTapAtPoint(point: CGPoint); public;
+    method calloutView(calloutView: AWFCalloutView) delayForRepositionWithSize(offset: CoreFoundation.CGSize): Foundation.NSTimeInterval; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMapContainerView(containerView: AerisMapKit.AWFWeatherMapContainerView) didReceiveTapAt(point: CGPoint); public;
+    method calloutView(calloutView: AWFCalloutView) delayForRepositionWith(offset: CoreFoundation.CGSize): Foundation.NSTimeInterval; virtual;
+    method calloutViewWillAppear(calloutView: AWFCalloutView); virtual;
+    method calloutViewDidAppear(calloutView: AWFCalloutView); virtual;
+    method calloutViewWillDisappear(calloutView: AWFCalloutView); virtual;
+    method calloutViewDidDisappear(calloutView: AWFCalloutView); virtual;
+  end;
+
+  IAWFDataAnimationDataSource = public interface(IAWFAnimationDataSource)
     [NonSwiftOnly]
-    method weatherMapContainerView(containerView: AerisMapKit.AWFWeatherMapContainerView) didStartLongPressGestureAtPoint(point: CGPoint); public;
+    method dataObjectsForAnimation(animation: AWFAnimation): Foundation.NSArray<IAWFDataRepresentable>; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMapContainerView(containerView: AerisMapKit.AWFWeatherMapContainerView) didStartLongPressGestureAt(point: CGPoint); public;
+    method dataObjects(animation: AWFAnimation): Foundation.NSArray<IAWFDataRepresentable>; virtual;
     [NonSwiftOnly]
-    method weatherMapContainerView(containerView: AerisMapKit.AWFWeatherMapContainerView) didFinishLongPressGestureAtPoint(point: CGPoint); public;
+    method shouldLoadDataForAnimation(animation: AWFAnimation): rtl.BOOL; virtual;
     [Alias]
     [SwiftOnly]
-    method weatherMapContainerView(containerView: AerisMapKit.AWFWeatherMapContainerView) didFinishLongPressGestureAt(point: CGPoint); public;
-    method weatherMapContainerViewDidCancelLongPressGesture(containerView: AerisMapKit.AWFWeatherMapContainerView); public;
-
+    method shouldLoadData(animation: AWFAnimation): rtl.BOOL; virtual;
   end;
-
-  AWFLayerModifierType = NSString;
 
-  AerisMapKit.AWFMapLayersMetadata = class(NSObject)
-  private
-
-    property metadata: NSDictionary<AWFMapLayer,NSDictionary<NSString,AerisMapKit.AWFMapLayerModifierCategory>>; public;
-
-    property isLoading: BOOL; public;
-
-    property hasLoaded: BOOL; public;
-
-    method getWithCompletion(completionBlock: method()); public;
-    method addLoadCompletionCallback(callback: method()); public;
-    method isForecastModel(forecastModel: AWFForecastModelType) supportedByLayerType(layerType: AWFMapLayer): BOOL; public;
-
+  IAWFDataAnimationDelegate = public interface(IAWFAnimationDelegate)
+    method animation(animation: AWFDataAnimation) didAddDataObjects(objects: Foundation.NSArray<IAWFDataRepresentable>); virtual;
+    method animation(animation: AWFDataAnimation) didRemoveDataObjects(objects: Foundation.NSArray<IAWFDataRepresentable>); virtual;
   end;
-
-  AWFMapLayerOptions = NSDictionary<AWFLayerModifierType,AerisMapKit.AWFMapLayerModifierCategory>;
-
-  AerisMapKit.AWFLayerMetadataLoadCallback = block();
-
-  AerisMapKit.AWFMapLayerModifierCategory = class(NSObject)
-  private
 
-    property label: NSString; public;
-
-    property details: NSString; public;
-
-    property modifiers: NSArray<AerisMapKit.AWFMapLayerModifier>; public;
-
-
+  IAWFDataLoading = public interface
+    property isLoading: rtl.BOOL read;
+    property metric: rtl.BOOL read write;
+    [NonSwiftOnly]
+    method loadForCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D); virtual;
+    [Alias]
+    [SwiftOnly]
+    method load(coord: _LocationEssentials.CLLocationCoordinate2D); virtual;
+    method setCompletionBlock(completionBlock: method()); virtual;
+    property completionBlock: method() write;
   end;
-
-  AerisMapKit.AWFMapLayerModifier = class(NSObject)
-  private
 
-    property identifier: NSString; public;
-
-    property label: NSString; public;
-
-
+  IAWFDataRepresentable = public interface(Foundation.INSObject)
+    property modelObject: nullable AerisWeatherKit.AWFWeatherObject read;
   end;
-
-  AerisMapKit.AWFRasterSource = class(AerisMapKit.AWFMapContentSource)
-  private
 
-    property overlay: id; public;
+  IAWFDataRepresentableStyleProvider = public interface(Foundation.INSObject)
+    property styleProvider: AWFDataRepresentableStyle read write;
+  end;
 
-    property alpha: CGFloat; public;
+  IAWFGroupedStyle = public interface(Foundation.INSObject)
+    class method identifiers: Foundation.NSArray<Foundation.NSString>; virtual;
+  end;
 
+  IAWFImageAnimationDataSource = public interface(IAWFAnimationDataSource)
     [NonSwiftOnly]
-    method initWithBounds(bounds: AerisMapKit.AWFMapCoordinateBounds): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method imagesForAnimation(animation: AWFAnimation): Foundation.NSArray<UIKit.UIImage>; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withBounds(bounds: AerisMapKit.AWFMapCoordinateBounds): instancetype; public;
+    method images(animation: AWFAnimation): Foundation.NSArray<UIKit.UIImage>; virtual;
     [NonSwiftOnly]
-    method initWithBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) layerType(layerType: AWFMapLayer): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method loadImagesForAnimation; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) layerType(layerType: AWFMapLayer): instancetype; public;
-
+    method loadImages; virtual;
   end;
-
-  AerisMapKit.AWFShapeSource = class(AerisMapKit.AWFMapContentSource, AerisMapKit.IAWFStylable)
-  private
-
-    property polygons: NSArray<AerisMapKit.IAWFPolygon>; public;
-
-    property polylines: NSArray<AerisMapKit.IAWFPolyline>; public;
-
-    property overlays: NSArray<id>; public;
-
-    property requestOptions: nullable AWFWeatherRequestOptions; public;
-
-    property requestAction: nullable NSString; public;
-
-    property style: nullable id; public;
 
-    property legendStyle: nullable AerisMapKit.AWFLegendStyle; public;
+  IAWFImageAnimationDelegate = public interface(IAWFAnimationDelegate)
+    [NonSwiftOnly]
+    method animation(animation: AWFImageAnimation) didLoadImage(image: UIKit.UIImage) forInterval(interval: Foundation.NSInteger); virtual;
+    [Alias]
+    [SwiftOnly]
+    method animation(animation: AWFImageAnimation) didLoad(image: UIKit.UIImage) forInterval(interval: Foundation.NSInteger); virtual;
+  end;
 
+  IAWFLegendRenderer = public interface(Foundation.INSObject)
+    property style: AWFLegendStyle read write;
     [NonSwiftOnly]
-    method loadForMapBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) results(results: method(results: NSArray<id>; error: NSError)); public;
+    method initWithConfig(config: not nullable AWFLegendConfig): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    method load(bounds: AerisMapKit.AWFMapCoordinateBounds) results(results: method(results: NSArray<id>; error: NSError)); public;
+    class constructor withConfig(config: not nullable AWFLegendConfig): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method loadForMapBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) fromDate(fromDate: NSDate) toDate(toDate: NSDate) results(results: method(Param0: NSArray<id>; Param1: NSError)); public;
+    method imageForSize(size: CoreFoundation.CGSize) insets(insets: UIKit.UIEdgeInsets): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method load(bounds: AerisMapKit.AWFMapCoordinateBounds) &from(fromDate: NSDate) &to(toDate: NSDate) results(results: method(Param0: NSArray<id>; Param1: NSError)); public;
+    method image(size: CoreFoundation.CGSize) insets(insets: UIKit.UIEdgeInsets): nullable UIKit.UIImage; virtual;
+    method sizeThatFits: CoreFoundation.CGSize; virtual;
     [NonSwiftOnly]
-    method loadForMapWithResults(results: method(results: NSArray<id>; error: NSError)); public;
+    method sizeThatFitsConstrainedToWidth(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
     [Alias]
     [SwiftOnly]
-    method loadForMap(results: method(results: NSArray<id>; error: NSError)); public;
-    method reset; public;
-
+    method sizeThatFitsConstrained(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
   end;
 
-  AerisMapKit.IAWFTimeDependent = interface(INSObject)
-    property date: NSDate read write; public;
-
-    property offset: NSString read write; public;
+  IAWFLegendViewDelegate = public interface(Foundation.INSObject)
+    method legendViewDidPresent(legendView: AWFLegendView); virtual;
+    method legendViewDidDismiss(legendView: AWFLegendView); virtual;
+  end;
 
+  IAWFMapArrow = public interface
+    property coordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property bounds: AerisWeatherKit.AWFCoordinateBounds read;
     [NonSwiftOnly]
-    method updateForDateClosestToDate(date: NSDate) updatingOffset(updateOffset: BOOL); public;
+    class method arrowWithCoordinates(coord: ^_LocationEssentials.CLLocationCoordinate2D) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method updateForDateClosest(date: NSDate) updatingOffset(updateOffset: BOOL); public;
-
+    class method arrow(coord: ^_LocationEssentials.CLLocationCoordinate2D) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withCoordinates(coord: ^_LocationEssentials.CLLocationCoordinate2D) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    class method arrowWithPoints(points: ^MapKit.MKMapPoint) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method arrow(points: ^MapKit.MKMapPoint) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype; virtual;
+    [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withPoints(points: ^MapKit.MKMapPoint) count(count: Foundation.NSUInteger): RemObjects.Oxygene.System.instancetype;
   end;
 
-  AerisMapKit.IAWFImageAnimationDataSource = interface(AerisMapKit.IAWFAnimationDataSource)
+  IAWFMapCalloutDataSource = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method imagesForAnimation(animation: AerisMapKit.AWFAnimation): NSArray<UIImage>; public;
+    method annotationForCalloutAtCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D): IAWFAnnotation; virtual;
     [Alias]
     [SwiftOnly]
-    method images(animation: AerisMapKit.AWFAnimation): NSArray<UIImage>; public;
+    method annotationForCallout(coord: _LocationEssentials.CLLocationCoordinate2D): IAWFAnnotation; virtual;
     [NonSwiftOnly]
-    method loadImagesForAnimation; public;
+    method shouldWaitForCalloutDataLoadingToComplete(callout: AWFMapCallout): rtl.BOOL; virtual;
     [Alias]
     [SwiftOnly]
-    method loadImages; public;
-
+    method shouldWaitForCalloutDataLoading(callout: AWFMapCallout): rtl.BOOL; virtual;
   end;
 
-  AerisMapKit.IAWFImageAnimationDelegate = interface(AerisMapKit.IAWFAnimationDelegate)
+  IAWFMapCalloutDelegate = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method animation(animation: AerisMapKit.AWFImageAnimation) didLoadImage(image: UIImage) forInterval(interval: NSInteger); public;
+    method callout(callout: AWFMapCallout) didAddAnnotation(annotation: IAWFAnnotation) withInfo(info: AWFMapCalloutInfo); virtual;
     [Alias]
     [SwiftOnly]
-    method animation(animation: AerisMapKit.AWFImageAnimation) didLoad(image: UIImage) forInterval(interval: NSInteger); public;
-
+    method callout(callout: AWFMapCallout) didAdd(annotation: IAWFAnnotation) &with(info: AWFMapCalloutInfo); virtual;
+    [NonSwiftOnly]
+    method callout(callout: AWFMapCallout) didRemoveAnnotation(annotation: IAWFAnnotation); virtual;
+    [Alias]
+    [SwiftOnly]
+    method callout(callout: AWFMapCallout) didRemove(annotation: IAWFAnnotation); virtual;
+    method calloutView(calloutView: AWFCalloutView) accessoryControlWasTapped(sender: rtl.id); virtual;
   end;
-
-  AerisMapKit.AWFImageAnimation = class(AerisMapKit.AWFAnimation)
-  private
 
-    property imageView: UIImageView; public;
-
-    property currentImage: nullable UIImage; public;
-
-    property isFutureAnimation: BOOL; public;
-
-    property crossfade: BOOL; public;
-
-    property &delegate: AerisMapKit.IAWFImageAnimationDelegate; public;
-
+  IAWFMapContentDelegate = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method imageClosestToTime(time: NSDate): nullable UIImage; public;
+    method contentSource(source: AWFMapContentSource) willRequestDataWithOptions(options: AerisWeatherKit.AWFWeatherRequestOptions); virtual;
     [Alias]
     [SwiftOnly]
-    method imageClosest(time: NSDate): nullable UIImage; public;
-    method setHasNoAnimationData; public;
-    property current: nullable UIImage; public;
+    method contentSource(source: AWFMapContentSource) willRequestDataWith(options: AerisWeatherKit.AWFWeatherRequestOptions); virtual;
+    method contentSource(source: AWFMapContentSource) willRemoveAnnotations(annotations: Foundation.NSArray<IAWFAnnotation>); virtual;
+    method contentSource(source: AWFMapContentSource) willRemoveOverlays(overlays: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    method contentSourceNeedsInvalidating(source: AWFMapContentSource); virtual;
+  end;
 
+  IAWFMapLayerOptionsViewControllerDelegate = public interface(Foundation.INSObject)
+    method optionsController(optionsController: AWFMapLayerOptionsViewController) didSelectLayerForType(layerType: AWFMapLayer); virtual;
+    method optionsController(optionsController: AWFMapLayerOptionsViewController) didDeselectLayerForType(layerType: AWFMapLayer); virtual;
+  end;
 
+  IAWFMapOptionsViewControllerDelegate = public interface(Foundation.INSObject)
+    [NonSwiftOnly]
+    method mapOptionsViewController(optionsController: AWFMapOptionsViewController) didSelectSectionRow(row: AerisCoreUI.AWFTableSectionRow) atIndexPath(indexPath: Foundation.NSIndexPath); virtual;
+    [Alias]
+    [SwiftOnly]
+    method mapOptionsViewController(optionsController: AWFMapOptionsViewController) didSelect(row: AerisCoreUI.AWFTableSectionRow) at(indexPath: Foundation.NSIndexPath); virtual;
+    method mapOptionsViewController(optionsController: AWFMapOptionsViewController) didAddLayerTypes(layerTypes: Foundation.NSArray<AWFMapLayer>); virtual;
+    method mapOptionsViewController(optionsController: AWFMapOptionsViewController) didRemoveLayerTypes(layerTypes: Foundation.NSArray<AWFMapLayer>); virtual;
+    method mapOptionsViewControllerWillDismiss(optionsController: AWFMapOptionsViewController); virtual;
   end;
 
-  AerisMapKit.IAWFTileDataSource = interface(INSObject)
+  IAWFMapOverlayFactory = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method URLForTilePath(path: AerisMapKit.AWFTileOverlayPath): NSURL; public;
+    method overlaysFromObjects(objects: Foundation.NSArray<RemObjects.Oxygene.System.id>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [Alias]
     [SwiftOnly]
-    method URL(path: AerisMapKit.AWFTileOverlayPath): NSURL; public;
+    method overlays(objects: Foundation.NSArray<RemObjects.Oxygene.System.id>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [NonSwiftOnly]
-    method URLForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) timestamp(timestamp: NSString): NSURL; public;
+    method polygonsFromObjects(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<IAWFPolygon>; virtual;
     [Alias]
     [SwiftOnly]
-    method URL(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) timestamp(timestamp: NSString): NSURL; public;
-
-  end;
-
-  AerisMapKit.AWFTileSource = class(AerisMapKit.AWFMapContentSource, AerisMapKit.IAWFTileDataSource, AerisMapKit.IAWFTimeDependent, AerisMapKit.IAWFAnimatableOverlay, AerisMapKit.IAWFImageAnimationDataSource)
-  private
-
-    property URLTemplate: NSString; public;
-
-    property alpha: CGFloat; public;
-
-    property metadata: AerisMapKit.AWFOverlayMetadata; public;
-
-    property date: nullable NSDate; public;
-
-    property offset: nullable NSString; public;
-
-    property isFutureLayer: BOOL; public;
-
-    property animation: AerisMapKit.AWFImageAnimation; public;
-
-    property maximumIntervalsForAnimation: NSInteger; public;
-
-    property shouldUseRetinaImagery: BOOL; public;
-
-    property shouldUseRetinaImageryForAnimation: BOOL; public;
-
+    method polygons(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<IAWFPolygon>; virtual;
     [NonSwiftOnly]
-    method initWithURLTemplate(URLTemplate: NSString): id; public;
-    [InitFromClassFactoryMethod]
+    method polylinesFromObjects(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<IAWFPolyline>; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withURLTemplate(URLTemplate: NSString): id; public;
+    method polylines(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<IAWFPolyline>; virtual;
     [NonSwiftOnly]
-    method URLForTilePath(path: AerisMapKit.AWFTileOverlayPath): NSURL; public;
+    method polygonsFromGeoPolygons(geoPolygons: Foundation.NSArray<AerisWeatherKit.AWFGeoPolygon>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [Alias]
     [SwiftOnly]
-    method URL(path: AerisMapKit.AWFTileOverlayPath): NSURL; public;
+    method polygons(geoPolygons: Foundation.NSArray<AerisWeatherKit.AWFGeoPolygon>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [NonSwiftOnly]
-    method URLForTilePath(path: AerisMapKit.AWFTileOverlayPath) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
+    method polylinesFromGeoPolygons(geoPolygons: Foundation.NSArray<AerisWeatherKit.AWFGeoPolygon>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [Alias]
     [SwiftOnly]
-    method URL(path: AerisMapKit.AWFTileOverlayPath) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
+    method polylines(geoPolygons: Foundation.NSArray<AerisWeatherKit.AWFGeoPolygon>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [NonSwiftOnly]
-    method URLForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) timestamp(timestamp: NSString): NSURL; public;
+    method combinedOverlayForPolygons(polygons: Foundation.NSArray<IAWFPolygon>) polylines(polylines: Foundation.NSArray<IAWFPolyline>): rtl.id; virtual;
     [Alias]
     [SwiftOnly]
-    method URL(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) timestamp(timestamp: NSString): NSURL; public;
+    method combinedOverlay(polygons: Foundation.NSArray<IAWFPolygon>) polylines(polylines: Foundation.NSArray<IAWFPolyline>): rtl.id; virtual;
     [NonSwiftOnly]
-    method URLForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) timestamp(timestamp: NSString) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
+    method reducePolygonsToMapPolygons(polygons: Foundation.NSArray<RemObjects.Oxygene.System.id>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
     [Alias]
     [SwiftOnly]
-    method URL(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) timestamp(timestamp: NSString) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
-    method reset; public;
-
-  end;
-
-  AerisMapKit.AWFAmpTileSource = class(AerisMapKit.AWFTileSource)
-  private
-
-    property tileURL: AerisMapKit.AWFMapTileURL; public;
-
-
+    method reducePolygons(polygons: Foundation.NSArray<RemObjects.Oxygene.System.id>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    [NonSwiftOnly]
+    method tileOverlayWithURLTemplate(URLTemplate: Foundation.NSString): AWFTileSource; virtual;
+    [Alias]
+    [SwiftOnly]
+    method tileOverlay(URLTemplate: Foundation.NSString): AWFTileSource; virtual;
+    [NonSwiftOnly]
+    method tileOverlayWithURLTemplate(URLTemplate: Foundation.NSString) isAmp(isAmp: rtl.BOOL): AWFTileSource; virtual;
+    [Alias]
+    [SwiftOnly]
+    method tileOverlay(URLTemplate: Foundation.NSString) isAmp(isAmp: rtl.BOOL): AWFTileSource; virtual;
+    [NonSwiftOnly]
+    method annotationsFromObjects(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method annotations(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    [NonSwiftOnly]
+    method textAnnotationsFromObjects(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method textAnnotations(objects: Foundation.NSArray<AerisWeatherKit.AWFGeographicObject>): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
   end;
-
-  AerisMapKit.AWFAmpTileSourceProvider = class(NSObject)
-  private
-
-    property timestamp: NSDate; public;
-
-    property forecastModelType: AWFForecastModelType; public;
-
-    property maximumIntervalsForAnimation: NSUInteger; public;
-
-    property tileLayer: AerisMapKit.AWFAmpTileSource; public;
 
-    property textTileLayer: AerisMapKit.AWFAmpTileSource; public;
-
-    property futureTileLayer: AerisMapKit.AWFAmpTileSource; public;
-
-    property futureTextTileLayer: AerisMapKit.AWFAmpTileSource; public;
-
-    property shouldUseRetinaImagery: BOOL; public;
-
-    property shouldUseRetinaImageryForAnimation: BOOL; public;
-
-    property &delegate: nullable AerisMapKit.IAWFAmpTileSourceProviderDelegate; public;
-
+  IAWFMapStrategy = public interface(Foundation.INSObject)
+    property strategyType: AWFMapStrategyType read;
+    property mapView: UIKit.UIView read write;
+    property config: AWFWeatherMapConfig read;
+    property overlayFactory: IAWFMapOverlayFactory read;
+    property callout: AWFMapCallout read;
+    property overlays: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property annotations: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property coordinateBounds: AWFMapCoordinateBounds read;
+    property centerCoordinate: _LocationEssentials.CLLocationCoordinate2D read;
+    property zoomLevel: Foundation.NSInteger read;
+    property animationContainerView: rtl.id read;
+    property &delegate: nullable IAWFMapStrategyDelegate read write;
     [NonSwiftOnly]
-    method initWithWeatherMap(weatherMap: AerisMapKit.AWFWeatherMap): instancetype; public;
+    method initWithWeatherMap(weatherMap: AWFWeatherMap): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
+    [Alias]
+    [SwiftOnly]
+    class constructor withWeatherMap(weatherMap: AWFWeatherMap): RemObjects.Oxygene.System.instancetype;
+    method addOverlay(overlay: rtl.id); virtual;
+    method addOverlays(overlays: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    method insertOverlay(overlay: rtl.id) atIndex(&index: Foundation.NSUInteger); virtual;
+    method removeOverlay(overlay: rtl.id); virtual;
+    method removeOverlays(overlays: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    [NonSwiftOnly]
+    method indexForOverlay(overlay: rtl.id): Foundation.NSInteger; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWeatherMap(weatherMap: AerisMapKit.AWFWeatherMap): instancetype; public;
-    method init: instancetype; public;
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
-    method addRasterLayers(layers: NSArray<AerisMapKit.AWFRasterMapLayer>); public;
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) atIndex(&index: NSInteger); public;
+    method &index(overlay: rtl.id): Foundation.NSInteger; virtual;
+    method invalidateOverlay(overlay: rtl.id); virtual;
+    method invalidateOverlays(overlays: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    method addAnnotation(annotation: rtl.id); virtual;
+    method addAnnotations(annotations: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    method removeAnnotation(annotation: rtl.id); virtual;
+    method removeAnnotations(annotations: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    method selectAnnotation(annotation: rtl.id); virtual;
+    method selectAnnotation(annotation: rtl.id) animated(animated: rtl.BOOL); virtual;
+    method deselectAnnotation(annotation: rtl.id); virtual;
+    method deselectAnnotation(annotation: rtl.id) animated(animated: rtl.BOOL); virtual;
+    method deselectCurrentlySelectedAnnotation; virtual;
     [NonSwiftOnly]
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) aboveLayer(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method showAnnotationForLongPressAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [Alias]
     [SwiftOnly]
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) above(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method showAnnotationForLongPress(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [NonSwiftOnly]
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) belowLayer(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method removeAnnotationForLongPress(animated: rtl.BOOL); virtual;
     [Alias]
     [SwiftOnly]
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) below(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method removeAnnotation(animated: rtl.BOOL); virtual;
     [NonSwiftOnly]
-    method addRasterLayerBelowAllLayers(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method setCenterCoordinate(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) animated(animated: rtl.BOOL); virtual;
     [Alias]
     [SwiftOnly]
-    method addRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method setCenter(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) animated(animated: rtl.BOOL); virtual;
     [NonSwiftOnly]
-    method bringRasterLayerToTop(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method setCenterCoordinate(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) zoomLevel(zoomLevel: Foundation.NSUInteger) animated(animated: rtl.BOOL); virtual;
     [Alias]
     [SwiftOnly]
-    method bringRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method setCenter(centerCoordinate: _LocationEssentials.CLLocationCoordinate2D) zoomLevel(zoomLevel: Foundation.NSUInteger) animated(animated: rtl.BOOL); virtual;
     [NonSwiftOnly]
-    method pushRasterLayerToBottom(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method pointForCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D) inView(view: nullable UIKit.UIView): CoreFoundation.CGPoint; virtual;
     [Alias]
     [SwiftOnly]
-    method pushRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
-    method moveRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) toIndex(&index: NSInteger); public;
+    method point(coord: _LocationEssentials.CLLocationCoordinate2D) inView(view: nullable UIKit.UIView): CoreFoundation.CGPoint; virtual;
     [NonSwiftOnly]
-    method moveRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) aboveLayer(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method coordinateForPoint(point: CoreFoundation.CGPoint) inView(view: nullable UIKit.UIView): _LocationEssentials.CLLocationCoordinate2D; virtual;
     [Alias]
     [SwiftOnly]
-    method moveRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) above(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method coordinate(point: CoreFoundation.CGPoint) inView(view: nullable UIKit.UIView): _LocationEssentials.CLLocationCoordinate2D; virtual;
+    method isCoordinate(coord: _LocationEssentials.CLLocationCoordinate2D) withinPolygon(polygon: rtl.id): rtl.BOOL; virtual;
     [NonSwiftOnly]
-    method moveRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) belowLayer(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
+    method forwardTouchAtPoint(touchPoint: CoreFoundation.CGPoint) inView(view: UIKit.UIView); virtual;
     [Alias]
     [SwiftOnly]
-    method moveRasterLayer(layer: AerisMapKit.AWFRasterMapLayer) below(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
-    method removeRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
-    method removeRasterLayers(layers: NSArray<AerisMapKit.AWFRasterMapLayer>); public;
-    method containsLayerType(layerType: AWFMapLayer): BOOL; public;
-    method containsRasterLayer(layer: AerisMapKit.AWFRasterMapLayer): BOOL; public;
+    method forwardTouch(touchPoint: CoreFoundation.CGPoint) &in(view: UIKit.UIView); virtual;
     [NonSwiftOnly]
-    method rasterLayerForLayerType(layerType: AWFMapLayer): nullable AerisMapKit.AWFRasterMapLayer; public;
+    method defaultAnnotationViewForAnnotation(annotation: rtl.id): rtl.id; virtual;
     [Alias]
     [SwiftOnly]
-    method rasterLayer(layerType: AWFMapLayer): nullable AerisMapKit.AWFRasterMapLayer; public;
-    method addTextLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method defaultAnnotationView(annotation: rtl.id): rtl.id; virtual;
     [NonSwiftOnly]
-    method addTextLayerForRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method defaultRendererForOverlay(overlay: rtl.id): rtl.id; virtual;
     [Alias]
     [SwiftOnly]
-    method addTextLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
-    method removeTextLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method defaultRenderer(overlay: rtl.id): rtl.id; virtual;
+    property center: _LocationEssentials.CLLocationCoordinate2D read;
+  end;
+
+  IAWFMapStrategyDelegate = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method removeTextLayerForRasterLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method mapStrategy(strategy: IAWFMapStrategy) regionWillChangeFromBounds(bounds: AWFMapCoordinateBounds); virtual;
     [Alias]
     [SwiftOnly]
-    method removeTextLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
+    method mapStrategy(strategy: IAWFMapStrategy) regionWillChangeFrom(bounds: AWFMapCoordinateBounds); virtual;
     [NonSwiftOnly]
-    method textLayerForLayerType(layerType: AWFMapLayer): nullable AerisMapKit.AWFRasterMapLayer; public;
+    method mapStrategy(strategy: IAWFMapStrategy) regionDidChangeToBounds(bounds: AWFMapCoordinateBounds); virtual;
     [Alias]
     [SwiftOnly]
-    method textLayer(layerType: AWFMapLayer): nullable AerisMapKit.AWFRasterMapLayer; public;
+    method mapStrategy(strategy: IAWFMapStrategy) regionDidChangeTo(bounds: AWFMapCoordinateBounds); virtual;
     [NonSwiftOnly]
-    method updateLayersForDate(date: NSDate); public;
+    method mapStrategy(strategy: IAWFMapStrategy) didTapPolygon(polygon: rtl.id) atCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [Alias]
     [SwiftOnly]
-    method updateLayers(date: NSDate); public;
-    method setNeedsAnimationIntervalUpdate; public;
-
+    method mapStrategy(strategy: IAWFMapStrategy) didTapPolygon(polygon: rtl.id) at(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
+    method mapStrategy(strategy: IAWFMapStrategy) didAddOverlay(overlay: rtl.id); virtual;
+    method mapStrategyWillDisplayCallout(strategy: IAWFMapStrategy); virtual;
   end;
 
-  AerisMapKit.IAWFAmpTileSourceProviderDelegate = interface(INSObject)
-    method ampSourceProvider(provider: AerisMapKit.AWFAmpTileSourceProvider) needsSourceAddedToMap(source: AerisMapKit.AWFTileSource); public;
-    method ampSourceProvider(provider: AerisMapKit.AWFAmpTileSourceProvider) needsSourceRemovedFromMap(source: AerisMapKit.AWFTileSource); public;
-
+  IAWFMKAmpTileOverlayDelegate = public interface(Foundation.INSObject)
+    method tileOverlay(tileOverlay: AWFMKAmpTileOverlay) didUpdateLayers(layers: Foundation.NSArray<Foundation.NSString>); virtual;
+    [NonSwiftOnly]
+    method tileOverlay(tileOverlay: AWFMKAmpTileOverlay) needsUpdateInMapRect(mapRect: MapKit.MKMapRect); virtual;
+    [Alias]
+    [SwiftOnly]
+    method tileOverlay(tileOverlay: AWFMKAmpTileOverlay) needsUpdateIn(mapRect: MapKit.MKMapRect); virtual;
+    method tileOverlayNeedsInvalidating(tileOverlay: AWFMKAmpTileOverlay); virtual;
   end;
-
-  AerisMapKit.AWFCombinedSource = class(AerisMapKit.AWFPointSource)
-  private
-
-    property overlays: NSArray<id>; public;
-
-    property polygons: NSArray<AerisMapKit.IAWFPolygon>; public;
-
-    property polylines: NSArray<AerisMapKit.IAWFPolyline>; public;
-
-    property overlayStyle: nullable id; public;
-
-    property styleProvider: nullable AerisMapKit.AWFDataRepresentableStyle; public;
-
-    property animations: NSArray<AerisMapKit.AWFAnimation>; public;
-
-    property showAnnotationsDuringAnimation: BOOL; public;
 
-    property showOverlaysDuringAnimation: BOOL; public;
-
-    property showPolygonsDuringAnimation: BOOL; public;
-
-    property showPolylinesDuringAnimation: BOOL; public;
-
-    method overlayForIdentifier(identifier: NSString): NSArray<id>; public;
-    method polygonsForIdentifier(identifier: NSString): NSArray<AerisMapKit.IAWFPolygon>; public;
-    method polylinesForIdentifier(identifier: NSString): NSArray<AerisMapKit.IAWFPolyline>; public;
-
+  IAWFMKTileProvider = public interface(Foundation.INSObject)
+    property overlay: MapKit.IMKOverlay read;
+    property overlayLevel: MapKit.MKOverlayLevel read write;
+    property alpha: CoreFoundation.CGFloat read write;
   end;
 
-  AerisMapKit.IAWFStyledMapItem = interface(AerisMapKit.IAWFStylable)
-    property identifier: NSString read write; public;
-
-    property modelObject: AWFWeatherObject read write; public;
-
-    property layerType: AWFMapLayer read write; public;
-
+  IAWFMultiShapeOverlay = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method initWithWeatherObject(object: AWFWeatherObject): instancetype; public;
+    method initWithPolygons(polygons: Foundation.NSArray<IAWFPolygon>) polylines(polylines: Foundation.NSArray<IAWFPolyline>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWeatherObject(object: AWFWeatherObject): instancetype; public;
-
+    class constructor withPolygons(polygons: Foundation.NSArray<IAWFPolygon>) polylines(polylines: Foundation.NSArray<IAWFPolyline>): RemObjects.Oxygene.System.instancetype;
+    method updatePolygons(polygons: Foundation.NSArray<IAWFPolygon>) polylines(polylines: Foundation.NSArray<IAWFPolyline>); virtual;
   end;
 
-  AWFRasterBlendMode = NSString;
-
-  AWFRasterMask = NSString;
-
-  AerisMapKit.AWFRasterMapLayer = class(NSObject)
-  private
-
-    property layerType: AWFMapLayer; public;
-
-    property blendMode: AWFRasterBlendMode; public;
-
-    property forecastModel: AWFForecastModelType; public;
-
-    property alpha: CGFloat; public;
-
-    property blurAmount: CGFloat; public;
+  IAWFOverlayProvider = public interface(Foundation.INSObject)
+    property overlay: rtl.id read;
+  end;
 
-    property mask: AWFRasterMask; public;
+  IAWFOverlayStylable = public interface(Foundation.INSObject)
+    property overlay: AWFMapItemStyle read write;
+    property polygons: AWFMapItemStyle read write;
+    property polylines: AWFMapItemStyle read write;
+  end;
 
-    property filters: NSArray<AerisMapKit.AWFRasterMapLayerFilter>; public;
-
-    property darkStyle: BOOL; public;
-
-    property textLayer: BOOL; public;
-
-    property largeText: BOOL; public;
-
-    property metric: BOOL; public;
-
-    property includeTextData: BOOL; public;
-
-    property valueString: nullable NSString; public;
-
+  IAWFPolygon = public interface(IAWFDataRepresentable)
+    property centroid: _LocationEssentials.CLLocationCoordinate2D read write;
+    property area: CoreFoundation.CGFloat read write;
     [NonSwiftOnly]
-    method initWithLayerType(layerType: AWFMapLayer): instancetype; public;
-    [InitFromClassFactoryMethod]
+    class method polygonWithGeographicObject(object: AerisWeatherKit.AWFGeographicObject): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer): instancetype; public;
-    [NonSwiftOnly]
-    method initWithLayerKey(layerKey: NSString): instancetype; public;
+    class method polygon(object: AerisWeatherKit.AWFGeographicObject): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLayerKey(layerKey: NSString): instancetype; public;
+    class constructor with(object: AerisWeatherKit.AWFGeographicObject): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method initWithLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AWFForecastModelType): instancetype; public;
+    class method polygonWithGeoPolygon(geoPolygon: AerisWeatherKit.AWFGeoPolygon): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method polygon(geoPolygon: AerisWeatherKit.AWFGeoPolygon): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AWFForecastModelType): instancetype; public;
-    method init: instancetype; public;
+    class constructor with(geoPolygon: AerisWeatherKit.AWFGeoPolygon): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method layerWithLayerType(layerType: AWFMapLayer): instancetype; public;
+    class method polygonWithGeoPolygon(geoPolygon: AerisWeatherKit.AWFGeoPolygon) object(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method layer(layerType: AWFMapLayer): instancetype; public;
+    class method polygon(geoPolygon: AerisWeatherKit.AWFGeoPolygon) object(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer): instancetype; public;
+    class constructor with(geoPolygon: AerisWeatherKit.AWFGeoPolygon) object(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype;
+    class method polygon: RemObjects.Oxygene.System.instancetype; virtual;
+  end;
+
+  IAWFPolyline = public interface(IAWFDataRepresentable)
     [NonSwiftOnly]
-    class method layerWithLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AWFForecastModelType): instancetype; public;
+    class method polylineWithGeographicObject(object: AerisWeatherKit.AWFGeographicObject): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method layer(layerType: AWFMapLayer) forecastModel(forecastModel: AWFForecastModelType): instancetype; public;
+    class method polyline(object: AerisWeatherKit.AWFGeographicObject): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer) forecastModel(forecastModel: AWFForecastModelType): instancetype; public;
+    class constructor with(object: AerisWeatherKit.AWFGeographicObject): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method layerWithLayerKey(layerKey: NSString): instancetype; public;
+    class method polylineWithGeoPolygon(geoPolygon: AerisWeatherKit.AWFGeoPolygon): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method layer(layerKey: NSString): instancetype; public;
+    class method polyline(geoPolygon: AerisWeatherKit.AWFGeoPolygon): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withLayerKey(layerKey: NSString): instancetype; public;
-    method addFilter(filter: AerisMapKit.AWFRasterMapLayerFilter); public;
-    method removeFilter(filter: AerisMapKit.AWFRasterMapLayerFilter); public;
-    class method layerTitles: NSDictionary<AWFMapLayer,NSString>; public;
-    class method futureLayerRequiresModel(layer: AWFMapLayer): BOOL; public;
+    class constructor with(geoPolygon: AerisWeatherKit.AWFGeoPolygon): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method weatherDataTypeForLayerType(layerType: AWFMapLayer): AWFWeatherDataType; public;
+    class method polylineWithGeoPolygon(geoPolygon: AerisWeatherKit.AWFGeoPolygon) object(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method weatherDataType(layerType: AWFMapLayer): AWFWeatherDataType; public;
-
-  end;
-
-  AerisMapKit.AWFRasterMapLayerFilter = class(NSObject)
-  private
-
-    property valueString: NSString; public;
-
-
-  end;
-
-  AerisMapKit.AWFLayerEmbossFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerBlurFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  private
-
-    property amount: CGFloat; public;
-
-
-  end;
-
-  AerisMapKit.AWFLayerGrayFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerSobelFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerEdgeDetectFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerXGradientFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerYGradientFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerInvertFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerSharpenFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerColorBlindProtanopeFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerColorBlindDeuteranopeFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerColorBlindTritanopeFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  end;
-
-  AerisMapKit.AWFLayerColorizeAlphaFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  private
-
-    [NonSwiftOnly]
-    method initWithBlue(blue: CGFloat) yellow(yellow: CGFloat) red(red: CGFloat): instancetype; public;
+    class method polyline(geoPolygon: AerisWeatherKit.AWFGeoPolygon) object(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withBlue(blue: CGFloat) yellow(yellow: CGFloat) red(red: CGFloat): instancetype; public;
-
+    class constructor with(geoPolygon: AerisWeatherKit.AWFGeoPolygon) object(object: nullable AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype;
+    class method polyline: RemObjects.Oxygene.System.instancetype; virtual;
   end;
 
-  AerisMapKit.AWFLayerColorToHueFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
+  IAWFStylable = public interface(Foundation.INSObject)
+    property style: rtl.id read write;
   end;
-
-  AerisMapKit.AWFLayerScaleHSLAFilter = class(AerisMapKit.AWFRasterMapLayerFilter)
-  private
 
+  IAWFStyledMapItem = public interface(IAWFStylable)
+    property identifier: Foundation.NSString read write;
+    property modelObject: AerisWeatherKit.AWFWeatherObject read;
+    property layerType: AWFMapLayer read write;
     [NonSwiftOnly]
-    method initWithH0(h0: CGFloat) h1(h1: CGFloat) s0(s0: CGFloat) s1(s1: CGFloat) l0(l0: CGFloat) l1(l1: CGFloat) a0(a0: CGFloat) a1(a1: CGFloat): instancetype; public;
+    method initWithWeatherObject(object: AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withH0(h0: CGFloat) h1(h1: CGFloat) s0(s0: CGFloat) s1(s1: CGFloat) l0(l0: CGFloat) l1(l1: CGFloat) a0(a0: CGFloat) a1(a1: CGFloat): instancetype; public;
-
+    class constructor withWeatherObject(object: AerisWeatherKit.AWFWeatherObject): RemObjects.Oxygene.System.instancetype;
   end;
-
-  AerisMapKit.AWFBaseMapStyle = enum ([NonSwiftOnly] AWFBaseMapStyleNone = 0, [NonSwiftOnly] None = 0, [SwiftOnly] none = 0, [NonSwiftOnly] AWFBaseMapStyleFlat = 1, [NonSwiftOnly] Flat = 1, [SwiftOnly] flat = 1, [NonSwiftOnly] AWFBaseMapStyleFlatDark = 2, [NonSwiftOnly] FlatDark = 2, [SwiftOnly] flatDark = 2, [NonSwiftOnly] AWFBaseMapStyleTerrain = 3, [NonSwiftOnly] Terrain = 3, [SwiftOnly] terrain = 3);
-
-  AerisMapKit.AWFMapURL = class(AWFAutoCodingObject)
-  private
-
-    property layers: NSArray<AerisMapKit.AWFRasterMapLayer>; public;
 
-    property layerTypes: NSArray<AWFMapLayer>; public;
-
-    property layerValues: NSArray<NSString>; public;
-
-    property URLPath: NSString; public;
-
-    property date: NSDate; public;
-
-    property timestamp: NSString; public;
-
-    property offset: NSString; public;
+  IAWFStyleProvider = public interface(Foundation.INSObject)
+  end;
 
-    [NonSwiftOnly]
-    method initWithStyle(style: AerisMapKit.AWFBaseMapStyle): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withStyle(style: AerisMapKit.AWFBaseMapStyle): instancetype; public;
+  IAWFTileDataSource = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method initWithStyle(style: AerisMapKit.AWFBaseMapStyle) layers(layers: NSArray<AerisMapKit.AWFRasterMapLayer>): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method URLForTilePath(path: AWFTileOverlayPath): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withStyle(style: AerisMapKit.AWFBaseMapStyle) layers(layers: NSArray<AerisMapKit.AWFRasterMapLayer>): instancetype; public;
-    method addLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
-    method addLayers(layers: NSArray<AerisMapKit.AWFRasterMapLayer>); public;
-    method insertLayer(layer: AerisMapKit.AWFRasterMapLayer) atIndex(&index: NSInteger); public;
-    method insertLayer(layer: AerisMapKit.AWFRasterMapLayer) aboveLayer(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
-    method insertLayer(layer: AerisMapKit.AWFRasterMapLayer) belowLayer(otherLayer: AerisMapKit.AWFRasterMapLayer); public;
-    method moveLayer(layer: AerisMapKit.AWFRasterMapLayer) toIndex(&index: NSInteger); public;
-    method removeLayer(layer: AerisMapKit.AWFRasterMapLayer); public;
-    method removeLayers(layers: NSArray<AerisMapKit.AWFRasterMapLayer>); public;
-    method removeAllLayers; public;
-    method layerForRasterLayer(layerType: AWFMapLayer): nullable AerisMapKit.AWFRasterMapLayer; public;
+    method URL(path: AWFTileOverlayPath): Foundation.NSURL; virtual;
     [NonSwiftOnly]
-    method hasLayerForRasterLayer(layerType: AWFMapLayer): BOOL; public;
+    method URLForBounds(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) timestamp(timestamp: Foundation.NSString): Foundation.NSURL; virtual;
     [Alias]
     [SwiftOnly]
-    method hasLayer(layerType: AWFMapLayer): BOOL; public;
-
+    method URL(bounds: AWFMapCoordinateBounds) size(size: CoreFoundation.CGSize) timestamp(timestamp: Foundation.NSString): Foundation.NSURL; virtual;
   end;
-
-  AerisMapKit.AWFMapImageURL = class(AerisMapKit.AWFMapURL)
-  private
-
-    property centerCoordinate: CLLocationCoordinate2D; public;
-
-    property boundingBox: AWFCoordinateRect; public;
-
-    property zoomLevel: NSUInteger; public;
 
-    property mapSize: CGSize; public;
-
-    property imageFormat: NSInteger; public;
-
+  IAWFTimeDependent = public interface(Foundation.INSObject)
+    property date: Foundation.NSDate read write;
+    property offset: Foundation.NSString read write;
     [NonSwiftOnly]
-    method centerOnPlace(place: AWFPlace); public;
+    method updateForDateClosestToDate(date: Foundation.NSDate) updatingOffset(updateOffset: rtl.BOOL); virtual;
     [Alias]
     [SwiftOnly]
-    method center(place: AWFPlace); public;
-    property center: CLLocationCoordinate2D; public;
-
-
+    method updateForDateClosest(date: Foundation.NSDate) updatingOffset(updateOffset: rtl.BOOL); virtual;
   end;
 
-  AerisMapKit.AWFMapTileURL = class(AerisMapKit.AWFMapURL)
-  private
-
-    property URLPathWithOffset: NSString; public;
-
-    property boundingBoxURLPath: NSString; public;
-
-    [NonSwiftOnly]
-    method tileURLForX(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger): NSURL; public;
-    [Alias]
-    [SwiftOnly]
-    method tileURL(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger): NSURL; public;
-    [NonSwiftOnly]
-    method tileURLForX(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
-    [Alias]
-    [SwiftOnly]
-    method tileURL(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
-    [NonSwiftOnly]
-    method tileURLForX(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger) offset(offset: nullable NSString): NSURL; public;
-    [Alias]
-    [SwiftOnly]
-    method tileURL(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger) offset(offset: nullable NSString): NSURL; public;
+  IAWFTimelineViewDelegate = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    method tileURLForX(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger) offset(offset: nullable NSString) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
+    method timelineView(timelineView: AWFTimelineView) didPanToDate(date: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    method tileURL(x: NSInteger) y(y: NSInteger) zoomLevel(zoomLevel: NSUInteger) offset(offset: nullable NSString) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
+    method timelineView(timelineView: AWFTimelineView) didPanTo(date: Foundation.NSDate); virtual;
     [NonSwiftOnly]
-    method tileURLForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize): NSURL; public;
+    method timelineView(timelineView: AWFTimelineView) didSelectDate(date: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    method tileURL(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize): NSURL; public;
-    [NonSwiftOnly]
-    method tileURLForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) offset(offset: nullable NSString): NSURL; public;
-    [Alias]
-    [SwiftOnly]
-    method tileURL(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) offset(offset: nullable NSString): NSURL; public;
-    [NonSwiftOnly]
-    method tileURLForBounds(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) offset(offset: nullable NSString) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
-    [Alias]
-    [SwiftOnly]
-    method tileURL(bounds: AerisMapKit.AWFMapCoordinateBounds) size(size: CGSize) offset(offset: nullable NSString) scaledForScreen(scaledForScreen: BOOL): NSURL; public;
-
+    method timelineView(timelineView: AWFTimelineView) didSelect(date: Foundation.NSDate); virtual;
   end;
-
-  AerisMapKit.AWFTileOverlayPath = class(NSObject)
-  private
 
-    property x: NSInteger; public;
-
-    property y: NSInteger; public;
-
-    property z: NSInteger; public;
-
-    property contentScaleFactor: CGFloat; public;
-
-    property time: nullable NSString; public;
-
-    property offset: NSInteger; public;
-
-    [NonSwiftOnly]
-    class method overlayPathWithX(x: NSInteger) y(y: NSInteger) z(z: NSInteger): AerisMapKit.AWFTileOverlayPath; public;
-    [Alias]
-    [SwiftOnly]
-    class method withX(x: NSInteger) y(y: NSInteger) z(z: NSInteger): AerisMapKit.AWFTileOverlayPath; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithX(x: NSInteger) y(y: NSInteger) z(z: NSInteger): AerisMapKit.AWFTileOverlayPath; public;
+  IAWFWeatherMapContainerViewDelegate = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    class method overlayPathWithX(x: NSInteger) y(y: NSInteger) z(z: NSInteger) offset(offset: NSInteger): AerisMapKit.AWFTileOverlayPath; public;
+    method weatherMapContainerView(containerView: AWFWeatherMapContainerView) didReceiveTapAtPoint(point: CoreFoundation.CGPoint); virtual;
     [Alias]
     [SwiftOnly]
-    class method withX(x: NSInteger) y(y: NSInteger) z(z: NSInteger) offset(offset: NSInteger): AerisMapKit.AWFTileOverlayPath; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithX(x: NSInteger) y(y: NSInteger) z(z: NSInteger) offset(offset: NSInteger): AerisMapKit.AWFTileOverlayPath; public;
-
-  end;
-
-  AerisMapKit.IAWFMultiShapeOverlay = interface(INSObject)
+    method weatherMapContainerView(containerView: AWFWeatherMapContainerView) didReceiveTapAt(point: CoreFoundation.CGPoint); virtual;
     [NonSwiftOnly]
-    method initWithPolygons(polygons: NSArray<AerisMapKit.IAWFPolygon>) polylines(polylines: NSArray<AerisMapKit.IAWFPolyline>): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMapContainerView(containerView: AWFWeatherMapContainerView) didStartLongPressGestureAtPoint(point: CoreFoundation.CGPoint); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withPolygons(polygons: NSArray<AerisMapKit.IAWFPolygon>) polylines(polylines: NSArray<AerisMapKit.IAWFPolyline>): instancetype; public;
-    method updatePolygons(polygons: NSArray<AerisMapKit.IAWFPolygon>) polylines(polylines: NSArray<AerisMapKit.IAWFPolyline>); public;
-
-  end;
-
-  AerisMapKit.IAWFAnnotationView = interface(INSObject)
-    property annotation: AerisMapKit.IAWFAnnotation read write; public;
-
+    method weatherMapContainerView(containerView: AWFWeatherMapContainerView) didStartLongPressGestureAt(point: CoreFoundation.CGPoint); virtual;
     [NonSwiftOnly]
-    method initWithAnnotation(annotation: AerisMapKit.IAWFAnnotation) reuseIdentifier(reuseIdentifier: NSString) style(style: AerisMapKit.AWFAnnotationStyle): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMapContainerView(containerView: AWFWeatherMapContainerView) didFinishLongPressGestureAtPoint(point: CoreFoundation.CGPoint); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withAnnotation(annotation: AerisMapKit.IAWFAnnotation) reuseIdentifier(reuseIdentifier: NSString) style(style: AerisMapKit.AWFAnnotationStyle): instancetype; public;
-    method startAnimating; public;
-    method stopAnimating; public;
-    method animateOut; public;
-
+    method weatherMapContainerView(containerView: AWFWeatherMapContainerView) didFinishLongPressGestureAt(point: CoreFoundation.CGPoint); virtual;
+    method weatherMapContainerViewDidCancelLongPressGesture(containerView: AWFWeatherMapContainerView); virtual;
   end;
-
-  AerisMapKit.IAWFPolygon = interface(AerisMapKit.IAWFDataRepresentable)
-    property centroid: CLLocationCoordinate2D read write; public;
 
-    property area: CGFloat read write; public;
-
+  IAWFWeatherMapDataSource = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    class method polygonWithGeographicObject(object: AWFGeographicObject): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method polygon(object: AWFGeographicObject): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) requestOptionsForLayer(layerType: AWFMapLayer): nullable AerisWeatherKit.AWFWeatherRequestOptions; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWith(object: AWFGeographicObject): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) requestOptionsFor(layerType: AWFMapLayer): nullable AerisWeatherKit.AWFWeatherRequestOptions; virtual;
     [NonSwiftOnly]
-    class method polygonWithGeoPolygon(geoPolygon: AWFGeoPolygon): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method polygon(geoPolygon: AWFGeoPolygon): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) calloutViewForAnnotation(annotation: IAWFAnnotation): nullable UIKit.UIView; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWith(geoPolygon: AWFGeoPolygon): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) calloutViewFor(annotation: IAWFAnnotation): nullable UIKit.UIView; virtual;
     [NonSwiftOnly]
-    class method polygonWithGeoPolygon(geoPolygon: AWFGeoPolygon) object(object: nullable AWFWeatherObject): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method polygon(geoPolygon: AWFGeoPolygon) object(object: nullable AWFWeatherObject): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMapCalloutContentViewForLongPress(weatherMap: AWFWeatherMap): nullable UIKit.UIView; virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWith(geoPolygon: AWFGeoPolygon) object(object: nullable AWFWeatherObject): instancetype; public;
-    class method polygon: instancetype; public;
-
+    method weatherMapCalloutContentView(weatherMap: AWFWeatherMap): nullable UIKit.UIView; virtual;
   end;
 
-  AerisMapKit.IAWFPolyline = interface(AerisMapKit.IAWFDataRepresentable)
+  IAWFWeatherMapDelegate = public interface(Foundation.INSObject)
     [NonSwiftOnly]
-    class method polylineWithGeographicObject(object: AWFGeographicObject): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method polyline(object: AWFGeographicObject): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) willChangeFromBounds(bounds: AWFMapCoordinateBounds); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWith(object: AWFGeographicObject): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) willChangeFrom(bounds: AWFMapCoordinateBounds); virtual;
     [NonSwiftOnly]
-    class method polylineWithGeoPolygon(geoPolygon: AWFGeoPolygon): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) didChangeToBounds(bounds: AWFMapCoordinateBounds); virtual;
     [Alias]
     [SwiftOnly]
-    class method polyline(geoPolygon: AWFGeoPolygon): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWith(geoPolygon: AWFGeoPolygon): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) didChangeTo(bounds: AWFMapCoordinateBounds); virtual;
     [NonSwiftOnly]
-    class method polylineWithGeoPolygon(geoPolygon: AWFGeoPolygon) object(object: nullable AWFWeatherObject): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method polyline(geoPolygon: AWFGeoPolygon) object(object: nullable AWFWeatherObject): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) didAddSource(source: AWFMapContentSource); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWith(geoPolygon: AWFGeoPolygon) object(object: nullable AWFWeatherObject): instancetype; public;
-    class method polyline: instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFAnnotationPriority = enum ([NonSwiftOnly] AWFAnnotationPriorityDefault = 0, [NonSwiftOnly] &Default = 0, [SwiftOnly] &default = 0, [NonSwiftOnly] AWFAnnotationPriorityHigh = 1, [NonSwiftOnly] High = 1, [SwiftOnly] high = 1);
-
-  AerisMapKit.AWFCalloutFormatter = block(annotation: AerisMapKit.IAWFAnnotation);
-
-  AerisMapKit.IAWFOverlayStylable = interface(INSObject)
-    property overlay: AerisMapKit.AWFMapItemStyle read write; public;
-
-    property polygons: AerisMapKit.AWFMapItemStyle read write; public;
-
-    property polylines: AerisMapKit.AWFMapItemStyle read write; public;
-
-
-  end;
-
-  AerisMapKit.AWFAnnotationStyle = class(AerisMapKit.AWFMapItemStyle)
-  private
-
-    property radius: CGFloat; public;
-
-    property image: nullable UIImage; public;
-
-    property imageEdgeInsets: UIEdgeInsets; public;
-
-    property resizesImageToBounds: BOOL; public;
-
-    property showsPoint: BOOL; public;
-
-    property filled: BOOL; public;
-
-    property centerOffset: CGPoint; public;
-
-    property enabled: BOOL; public;
-
-    property priority: AerisMapKit.AWFAnnotationPriority; public;
-
-    property calloutFormatter: method(annotation: AerisMapKit.IAWFAnnotation); public;
-
-    property canShowCallout: BOOL; public;
-
-    property animatable: BOOL; public;
-
-    property shouldAnimate: BOOL; public;
-
-    property animationSecondsToHideAfterDisplaying: NSTimeInterval; public;
-
-    property transform: CATransform3D; public;
-
-    property inAnimation: nullable CAAnimation; public;
-
-    property outAnimation: nullable CAAnimation; public;
-
-    property icon: nullable UIImage; public;
-
+    method weatherMap(weatherMap: AWFWeatherMap) didAdd(source: AWFMapContentSource); virtual;
     [NonSwiftOnly]
-    class method styleWithRadius(radius: CGFloat) fillColor(fillColor: UIColor) strokeColor(strokeColor: UIColor) strokeWidth(strokeWidth: CGFloat): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) didRemoveSource(source: AWFMapContentSource); virtual;
     [Alias]
     [SwiftOnly]
-    class method style(radius: CGFloat) fillColor(fillColor: UIColor) strokeColor(strokeColor: UIColor) strokeWidth(strokeWidth: CGFloat): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) didRemove(source: AWFMapContentSource); virtual;
+    method weatherMap(weatherMap: AWFWeatherMap) didAddLayerForType(layerType: AWFMapLayer); virtual;
+    method weatherMap(weatherMap: AWFWeatherMap) didRemoveLayerForType(layerType: AWFMapLayer); virtual;
+    [NonSwiftOnly]
+    method weatherMap(weatherMap: AWFWeatherMap) didUpdateTimelineRangeFromDate(fromDate: Foundation.NSDate) toDate(toDate: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWithRadius(radius: CGFloat) fillColor(fillColor: UIColor) strokeColor(strokeColor: UIColor) strokeWidth(strokeWidth: CGFloat): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) didUpdateTimelineRangeFrom(fromDate: Foundation.NSDate) &to(toDate: Foundation.NSDate); virtual;
+    method weatherMapDidStartAnimating(weatherMap: AWFWeatherMap); virtual;
+    method weatherMapDidStopAnimating(weatherMap: AWFWeatherMap); virtual;
+    method weatherMapDidResetAnimation(weatherMap: AWFWeatherMap); virtual;
     [NonSwiftOnly]
-    class method styleWithImage(image: UIImage): instancetype; public;
+    method weatherMap(weatherMap: AWFWeatherMap) animationDidUpdateToDate(date: Foundation.NSDate); virtual;
     [Alias]
     [SwiftOnly]
-    class method style(image: UIImage): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) animationDidUpdateTo(date: Foundation.NSDate); virtual;
+    method weatherMapDidStartLoadingAnimationData(weatherMap: AWFWeatherMap); virtual;
+    method weatherMap(weatherMap: AWFWeatherMap) didFailToPerformAnimationRequestForData(data: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id>) error(error: Foundation.NSError); virtual;
+    method weatherMap(weatherMap: AWFWeatherMap) didFailLoadingAnimationData(error: Foundation.NSError); virtual;
+    method weatherMapDidFinishLoadingAnimationData(weatherMap: AWFWeatherMap); virtual;
+    method weatherMapDidCancelLoadingAnimationData(weatherMap: AWFWeatherMap); virtual;
+    method weatherMap(weatherMap: AWFWeatherMap) didUpdateAnimationDataLoadingProgress(totalLoaded: Foundation.NSInteger) total(total: Foundation.NSInteger) error(error: nullable Foundation.NSError); virtual;
+    [NonSwiftOnly]
+    method weatherMap(weatherMap: AWFWeatherMap) didStartLongPressGestureAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withWithImage(image: UIImage): instancetype; public;
-    method imageFromStyle: nullable UIImage; public;
-    method setCalloutFormatter(calloutFormatter: method(annotation: AerisMapKit.IAWFAnnotation)); public;
+    method weatherMap(weatherMap: AWFWeatherMap) didStartLongPressGestureAt(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [NonSwiftOnly]
-    method applyPresentationAnimationToLayer(layer: CALayer); public;
+    method weatherMap(weatherMap: AWFWeatherMap) didReceiveLongPressGestureAtCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [Alias]
     [SwiftOnly]
-    method applyPresentationAnimation(layer: CALayer); public;
+    method weatherMap(weatherMap: AWFWeatherMap) didReceiveLongPressGestureAt(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
+    method weatherMapDidCancelLongPressGesture(weatherMap: AWFWeatherMap); virtual;
     [NonSwiftOnly]
-    method applyDismissAnimationToLayer(layer: CALayer); public;
+    method weatherMap(weatherMap: AWFWeatherMap) didTapPolygon(polygon: IAWFPolygon) atCoordinate(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [Alias]
     [SwiftOnly]
-    method applyDismissAnimation(layer: CALayer); public;
+    method weatherMap(weatherMap: AWFWeatherMap) didTapPolygon(polygon: IAWFPolygon) at(coordinate: _LocationEssentials.CLLocationCoordinate2D); virtual;
     [NonSwiftOnly]
-    class method defaultStyleForLayerType(layerType: AWFMapLayer): nullable id; public;
+    method weatherMap(weatherMap: AWFWeatherMap) willPresentCalloutView(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [Alias]
     [SwiftOnly]
-    class method defaultStyle(layerType: AWFMapLayer): nullable id; public;
-    property &in: nullable CAAnimation; public;
-
-
-  end;
-
-  AerisMapKit.IAWFGroupedStyle = interface(INSObject)
-    class method identifiers: NSArray<NSString>; public;
-
-  end;
-
-  AerisMapKit.AWFGroupedStyle = class(NSObject, AerisMapKit.IAWFStyleProvider)
-  private
-
-    property styles: NSDictionary<NSString,__gp_426>; public;
-
-    property labels: NSDictionary<NSString,NSString>; public;
-
-    property &order: NSArray<NSString>; public;
-
-    property evaluators: NSDictionary<id,id>; public;
-
+    method weatherMap(weatherMap: AWFWeatherMap) willPresent(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [NonSwiftOnly]
-    method initWithStyles(styles: NSDictionary<NSString,__gp_426>): instancetype; public;
-    [InitFromClassFactoryMethod]
+    method weatherMap(weatherMap: AWFWeatherMap) didPresentCalloutView(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [Alias]
     [SwiftOnly]
-    class constructor withStyles(styles: NSDictionary<NSString,__gp_426>): instancetype; public;
-    method styleForIdentifier(identifier: NSString): __gp_426; public;
-    method setStyle(style: __gp_426) forIdentifier(identifier: NSString); public;
-    method labelForIdentifier(identifier: NSString): nullable NSString; public;
-    method setLabel(label: nullable NSString) forIdentifier(identifier: NSString); public;
+    method weatherMap(weatherMap: AWFWeatherMap) didPresent(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [NonSwiftOnly]
-    method identifierForModel(model: AWFWeatherObject): nullable NSString; public;
+    method weatherMap(weatherMap: AWFWeatherMap) willDismissCalloutView(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [Alias]
     [SwiftOnly]
-    method identifier(model: AWFWeatherObject): nullable NSString; public;
-    method styleForModel(model: AWFWeatherObject): __gp_426; public;
-    method setModelEvaluatorBlocks(blocks: NSDictionary<NSString,method(model: __gp_424): BOOL>); public;
-    property modelEvaluatorBlocks: NSDictionary<NSString,method(model: __gp_424): BOOL>; public;
-
-
-  end;
-
-  AerisMapKit.AWFModelIdentifierEvaluator = block(model: __gp_424): BOOL;
-
-  AerisMapKit.IAWFDataRepresentableStyleProvider = interface(INSObject)
-    property styleProvider: AerisMapKit.AWFDataRepresentableStyle read write; public;
-
-
-  end;
-
-  AerisMapKit.AWFDataRepresentableStyle = class(NSObject, AerisMapKit.IAWFStyleProvider)
-  private
-
-    property annotations: AerisMapKit.AWFMapItemStyle; public;
-
-    property overlays: AerisMapKit.AWFMapItemStyle; public;
-
-    property polygons: AerisMapKit.AWFMapItemStyle; public;
-
-    property polylines: AerisMapKit.AWFMapItemStyle; public;
-
-
-  end;
-
-  AerisMapKit.AWFTextAnnotationStyle = class(AerisMapKit.AWFMapItemStyle)
-  private
-
-    property textStyle: AWFTextStyleSpec; public;
-
-    property cornerRadius: CGFloat; public;
-
-    property contentEdgeInsets: UIEdgeInsets; public;
-
+    method weatherMap(weatherMap: AWFWeatherMap) willDismiss(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [NonSwiftOnly]
-    method imageFromStyleWithText(text: NSString): nullable UIImage; public;
+    method weatherMap(weatherMap: AWFWeatherMap) didDismissCalloutView(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
     [Alias]
     [SwiftOnly]
-    method imageFromStyle(text: NSString): nullable UIImage; public;
-
-  end;
-
-  AerisMapKit.AWFTextLabelAnnotation = class(NSObject, AerisMapKit.IAWFAnnotation, AerisMapKit.IAWFStyledMapItem)
-  private
-
-    property identifier: NSString; public;
-
-    property title: NSString; public;
-
-    property subtitle: NSString; public;
-
-    property style: id; public;
-
-    property modelObject: AWFWeatherObject; public;
-
-    property animatable: BOOL; public;
-
-    property belongsToTimelineAnimation: BOOL; public;
-
-    property labelValue: NSString; public;
-
-    property textStyle: AerisMapKit.AWFTextAnnotationStyle; public;
-
-
+    method weatherMap(weatherMap: AWFWeatherMap) didDismiss(calloutView: AWFCalloutView) forAnnotation(annotation: rtl.id); virtual;
+    method weatherMap(weatherMap: AWFWeatherMap) calloutAccessoryControlTapped(control: UIKit.UIControl); virtual;
   end;
 
-  AWFAirQualityAnnotationType = NSString;
-
-  AerisMapKit.AWFAirQualityAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
-  end;
-
-  AWFEarthquakeAnnotationType = NSString;
-
-  AerisMapKit.AWFEarthquakeAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
-  private
-
-    property ringColor: nullable UIColor; public;
-
-    property ringWidth: CGFloat; public;
-
-    property showsRing: BOOL; public;
-
-    property ringAnimationDuration: CGFloat; public;
-
-    property ringAnimationRepeatCount: CGFloat; public;
-
-    property ring: nullable UIColor; public;
-
-
-  end;
-
-  AWFFireAnnotationType = NSString;
-
-  AerisMapKit.AWFFireAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
-  end;
-
-  AWFLightningStrikeAnnotationType = NSString;
-
-  AerisMapKit.AWFLightningStrikeAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
-  end;
-
-  AerisMapKit.AWFLongPressAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle)
-  end;
-
-  AWFRecordAnnotationType = NSString;
-
-  AerisMapKit.AWFRecordAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
-  end;
-
-  AWFRiverAnnotationType = NSString;
-
-  AerisMapKit.AWFRiverAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle)
-  end;
-
-  AWFStormCellAnnotationType = NSString;
-
-  AerisMapKit.AWFStormCellAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle, AerisMapKit.IAWFDataRepresentableStyleProvider)
-  private
-
-    property styleProvider: AerisMapKit.AWFDataRepresentableStyle; public;
-
-
+  IAWFWeatherMapView = public interface(Foundation.INSObject)
+    property &delegate: rtl.id read write;
   end;
-
-  AWFStormReportAnnotationType = NSString;
 
-  AerisMapKit.AWFStormReportAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
+  NSBundle_AerisMapKitCategory = public extension class(Foundation.NSBundle)
+  public
+    class method awf_aerisMapKitBundle: Foundation.NSBundle; virtual;
+    class method awf_aerisMapKitResourcesBundle: Foundation.NSBundle; virtual;
+    class method awf_aerisMapKitStringsBundle: Foundation.NSBundle; virtual;
   end;
-
-  AWFTropicalCycloneAnnotationType = NSString;
-
-  AerisMapKit.AWFTropicalCycloneAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle, AerisMapKit.IAWFDataRepresentableStyleProvider)
-  private
-
-    property styleProvider: AerisMapKit.AWFDataRepresentableStyle; public;
-
-
-  end;
-
-  AWFTropicalSystemAnnotationType = NSString;
-
-  AerisMapKit.AWFTropicalSystemAnnotationStyle = class(AerisMapKit.AWFAnnotationStyle, AerisMapKit.IAWFGroupedStyle)
-  end;
-
-  AerisMapKit.AWFPolygonStyle = class(AerisMapKit.AWFMapItemStyle)
-  private
-
-    [NonSwiftOnly]
-    class method defaultStyleForLayerType(layerType: AWFMapLayer): nullable id; public;
-    [Alias]
-    [SwiftOnly]
-    class method defaultStyle(layerType: AWFMapLayer): nullable id; public;
-
-  end;
-
-  AerisMapKit.AWFConvectiveOutlookPolygonStyle = class(AerisMapKit.AWFPolygonStyle)
-  end;
-
-  AerisMapKit.AWFDroughtIndexPolygonStyle = class(AerisMapKit.AWFPolygonStyle)
-  end;
-
-  AerisMapKit.AWFFireOutlookPolygonStyle = class(AerisMapKit.AWFPolygonStyle)
-  end;
-
-  AWFWarningPolygonType = NSString;
-
-  AerisMapKit.AWFWarningPolygonStyle = class(AerisMapKit.AWFPolygonStyle)
-  end;
-
-  AerisMapKit.AWFLegendRange = record
-  private
-
-    var min: CGFloat; public;
-    var max: CGFloat; public;
-
-  end;
-
-  AerisMapKit.AWFDataScale = record
-  private
-
-    var min: CGFloat; public;
-    var max: CGFloat; public;
-    var interval: CGFloat; public;
-
-  end;
-
-  AerisMapKit.AWFLegendType = enum ([NonSwiftOnly] AWFLegendTypeBar = 0, [NonSwiftOnly] Bar = 0, [SwiftOnly] bar = 0, [NonSwiftOnly] AWFLegendTypePoint = 1, [NonSwiftOnly] Point = 1, [SwiftOnly] point = 1);
-
-  AerisMapKit.AWFLegendConfig = class(NSObject, INSCopying)
-  private
-
-    property key: nullable NSString; public;
-
-    property &type: AerisMapKit.AWFLegendType; public;
-
-    property measurement: AWFMeasurement; public;
-
-    property units: AWFUnit; public;
-
-    property colorStops: NSArray<AWFColorStop>; public;
-
-    property pointItems: NSArray<AerisMapKit.AWFPointLegendItem>; public;
-
-    property pointOrder: NSArray<NSString>; public;
-
-    property scale: AerisMapKit.AWFLegendRange; public;
-
-    property interval: CGFloat; public;
-
-    [NonSwiftOnly]
-    method initWithDictionary(data: NSDictionary<id,id>): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withDictionary(data: NSDictionary<id,id>): instancetype; public;
-    [NonSwiftOnly]
-    method initWithGroupedStyle(groupedStyle: AerisMapKit.AWFGroupedStyle<id,id>): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withGroupedStyle(groupedStyle: AerisMapKit.AWFGroupedStyle<id,id>): instancetype; public;
-    method pointItemsForKeys(keys: NSArray<NSString>): NSArray<AerisMapKit.AWFPointLegendItem>; public;
-
-  end;
-
-  AerisMapKit.AWFGroupedLegendConfig = class(NSObject)
-  private
-
-    property key: nullable NSString; public;
-
-    property configs: NSArray<AerisMapKit.AWFLegendConfig>; public;
-
-    [NonSwiftOnly]
-    method initWithLegendConfigs(configs: NSArray<AerisMapKit.AWFLegendConfig>): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withLegendConfigs(configs: NSArray<AerisMapKit.AWFLegendConfig>): instancetype; public;
-
-  end;
-
-  AWFLegendCode = NSString;
-
-  AerisMapKit.AWFLegendMetadata = class(NSObject)
-  private
-
-    property config: NSDictionary<NSString,AerisMapKit.AWFLegendConfig>; public;
-
-    property hasLoaded: BOOL; public;
-
-    method getWithCompletion(completionBlock: method()); public;
-    method configForKey(key: NSString): nullable AerisMapKit.AWFLegendConfig; public;
-    method configForLayerType(code: AWFMapLayer): nullable AerisMapKit.AWFLegendConfig; public;
-    [NonSwiftOnly]
-    method styleForLayerType(code: AWFMapLayer): nullable AerisMapKit.AWFLegendStyle; public;
-    [Alias]
-    [SwiftOnly]
-    method style(code: AWFMapLayer): nullable AerisMapKit.AWFLegendStyle; public;
-    [NonSwiftOnly]
-    method titleForKey(key: NSString): nullable NSString; public;
-    [Alias]
-    [SwiftOnly]
-    method title(key: NSString): nullable NSString; public;
-    class method sharedInstance: instancetype; public;
-    method init: instancetype; public;
-
-  end;
-
-  AerisMapKit.IAWFLegendRenderer = interface(INSObject)
-    property style: AerisMapKit.AWFLegendStyle read write; public;
-
-    [NonSwiftOnly]
-    method initWithConfig(config: not nullable AerisMapKit.AWFLegendConfig): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withConfig(config: not nullable AerisMapKit.AWFLegendConfig): instancetype; public;
-    [NonSwiftOnly]
-    method imageForSize(size: CGSize) insets(insets: UIEdgeInsets): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    method image(size: CGSize) insets(insets: UIEdgeInsets): nullable UIImage; public;
-    method sizeThatFits: CGSize; public;
-    [NonSwiftOnly]
-    method sizeThatFitsConstrainedToWidth(maxWidth: CGFloat): CGSize; public;
-    [Alias]
-    [SwiftOnly]
-    method sizeThatFitsConstrained(maxWidth: CGFloat): CGSize; public;
-
-  end;
-
-  AerisMapKit.AWFLegendOrientation = enum ([NonSwiftOnly] AWFLegendOrientationHorizontal = 0, [NonSwiftOnly] Horizontal = 0, [SwiftOnly] horizontal = 0, [NonSwiftOnly] AWFLegendOrientationVertical = 1, [NonSwiftOnly] Vertical = 1, [SwiftOnly] vertical = 1);
-
-  AerisMapKit.AWFLabelPosition = enum ([NonSwiftOnly] AWFLabelPositionBottom = 0, [NonSwiftOnly] Bottom = 0, [SwiftOnly] bottom = 0, [NonSwiftOnly] AWFLabelPositionTop = 1, [NonSwiftOnly] Top = 1, [SwiftOnly] top = 1, [NonSwiftOnly] AWFLabelPositionLeft = 2, [NonSwiftOnly] Left = 2, [SwiftOnly] left = 2, [NonSwiftOnly] AWFLabelPositionRight = 3, [NonSwiftOnly] Right = 3, [SwiftOnly] right = 3);
-
-  AerisMapKit.AWFPointType = enum ([NonSwiftOnly] AWFPointTypeCircle = 0, [NonSwiftOnly] Circle = 0, [SwiftOnly] circle = 0, [NonSwiftOnly] AWFPointTypeSquare = 1, [NonSwiftOnly] Square = 1, [SwiftOnly] square = 1);
-
-  AerisMapKit.AWFLegendStyle = class(NSObject, INSCopying)
-  private
-
-    property name: NSString; public;
-
-    property layerTypes: NSArray<AWFMapLayer>; public;
-
-    property labelStyle: nullable AWFTextStyleSpec; public;
-
-    property labelOffset: UIOffset; public;
-
-    property interitemSpacing: CGFloat; public;
-
-    property contentEdgeInsets: UIEdgeInsets; public;
-
-    property adjustsLayoutToFitWidth: BOOL; public;
-
-    property shouldCenter: BOOL; public;
-
-    property cellInterval: CGFloat; public;
-
-    property cellIntervalRanges: NSArray<AWFColorRampIntervalRange>; public;
-
-    property cellSize: CGSize; public;
-
-    property labelInterval: CGFloat; public;
-
-    property labelIntervalRanges: NSArray<AWFColorRampIntervalRange>; public;
-
-    property isLabelIntervalByCounter: BOOL; public;
-
-    property labels: NSDictionary<NSNumber,NSString>; public;
-
-    property labelPosition: AerisMapKit.AWFLabelPosition; public;
-
-    property automaticallyGenerateLabels: BOOL; public;
-
-    property totalColumns: NSUInteger; public;
-
-    property lineSpacing: CGFloat; public;
-
-    property shouldUseEqualSpacingForSingleRow: BOOL; public;
-
-    property pointType: AerisMapKit.AWFPointType; public;
-
-    property pointSize: CGSize; public;
-
-    property pointStrokeWidth: CGFloat; public;
-
-    property pointStrokeColor: nullable UIColor; public;
-
-    property displayOrderForItemGroups: NSArray<NSString>; public;
-
-    property displayOrderForItems: NSArray<NSString>; public;
-
-    [NonSwiftOnly]
-    method initWithDictionary(dict: NSDictionary<id,id>): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withDictionary(dict: NSDictionary<id,id>): instancetype; public;
-    method cellIntervalForValue(value: CGFloat): CGFloat; public;
-    method labelIntervalForValue(value: CGFloat): CGFloat; public;
-    property pointStroke: nullable UIColor; public;
-
-
-  end;
-
-  AerisMapKit.AWFBarLegend = class(NSObject, AerisMapKit.IAWFLegendRenderer)
-  private
-
-    property config: AerisMapKit.AWFLegendConfig; public;
-
-    property orientation: AerisMapKit.AWFLegendOrientation; public;
-
-    property colorStops: NSArray<AWFColorStop>; public;
-
-    property scale: AerisMapKit.AWFDataScale; public;
-
-    property range: AerisMapKit.AWFLegendRange; public;
-
-    property style: AerisMapKit.AWFLegendStyle; public;
-
-    property metric: BOOL; public;
-
-    [NonSwiftOnly]
-    method initWithConfig(config: AerisMapKit.AWFLegendConfig): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withConfig(config: AerisMapKit.AWFLegendConfig): instancetype; public;
-    [NonSwiftOnly]
-    method imageForSize(size: CGSize) insets(insets: UIEdgeInsets): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    method image(size: CGSize) insets(insets: UIEdgeInsets): nullable UIImage; public;
-    method sizeThatFits: CGSize; public;
-    [NonSwiftOnly]
-    method sizeThatFitsConstrainedToWidth(maxWidth: CGFloat): CGSize; public;
-    [Alias]
-    [SwiftOnly]
-    method sizeThatFitsConstrained(maxWidth: CGFloat): CGSize; public;
-
-  end;
-
-  AerisMapKit.AWFPointLegend = class(NSObject, AerisMapKit.IAWFLegendRenderer)
-  private
-
-    property config: AerisMapKit.AWFLegendConfig; public;
-
-    property items: NSArray<AerisMapKit.AWFPointLegendItem>; public;
-
-    property style: AerisMapKit.AWFLegendStyle; public;
-
-    property filterKeys: NSArray<NSString>; public;
-
-    [NonSwiftOnly]
-    method initWithConfig(config: not nullable AerisMapKit.AWFLegendConfig): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withConfig(config: not nullable AerisMapKit.AWFLegendConfig): instancetype; public;
-    [NonSwiftOnly]
-    method imageForSize(size: CGSize) insets(insets: UIEdgeInsets): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    method image(size: CGSize) insets(insets: UIEdgeInsets): nullable UIImage; public;
-    method sizeThatFits: CGSize; public;
-    [NonSwiftOnly]
-    method sizeThatFitsConstrainedToWidth(maxWidth: CGFloat): CGSize; public;
-    [Alias]
-    [SwiftOnly]
-    method sizeThatFitsConstrained(maxWidth: CGFloat): CGSize; public;
-
-  end;
-
-  AerisMapKit.AWFPointLegendItem = class(NSObject)
-  private
-
-    property key: NSString; public;
-
-    property label: nullable NSString; public;
-
-    property color: UIColor; public;
-
-    [NonSwiftOnly]
-    class method itemWithKey(key: NSString) label(label: nullable NSString) color(color: UIColor): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method item(key: NSString) label(label: nullable NSString) color(color: UIColor): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithKey(key: NSString) label(label: nullable NSString) color(color: UIColor): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFLegendItemView = class(UIView)
-  private
-
-    property key: NSString; public;
-
-    property config: AerisMapKit.AWFLegendConfig; public;
-
-    property style: AerisMapKit.AWFLegendStyle; public;
-
-    property legend: AerisMapKit.IAWFLegendRenderer; public;
-
-    property metric: BOOL; public;
-
-    [NonSwiftOnly]
-    method initWithLegendConfig(config: AerisMapKit.AWFLegendConfig) frame(frame: CGRect): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withLegendConfig(config: AerisMapKit.AWFLegendConfig) frame(frame: CGRect): instancetype; public;
-    [NonSwiftOnly]
-    method initWithLegendConfig(config: AerisMapKit.AWFLegendConfig) style(style: nullable AerisMapKit.AWFLegendStyle) frame(frame: CGRect): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withLegendConfig(config: AerisMapKit.AWFLegendConfig) style(style: nullable AerisMapKit.AWFLegendStyle) frame(frame: CGRect): instancetype; public;
-    [NonSwiftOnly]
-    method initWithFrame(frame: CGRect): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withFrame(frame: CGRect): instancetype; public;
-    [NonSwiftOnly]
-    method updateByFilteringItemKeys(keys: NSArray<NSString>); public;
-    [Alias]
-    [SwiftOnly]
-    method update(keys: NSArray<NSString>); public;
-
-  end;
-
-  AerisMapKit.AWFWeatherMapLegendPosition = enum ([NonSwiftOnly] AWFWeatherMapLegendPositionTop = 0, [NonSwiftOnly] Top = 0, [SwiftOnly] top = 0, [NonSwiftOnly] AWFWeatherMapLegendPositionBottom = 1, [NonSwiftOnly] Bottom = 1, [SwiftOnly] bottom = 1);
-
-  AerisMapKit.AWFLegendView = class(UIView)
-  private
-
-    property legends: NSArray<AerisMapKit.AWFLegendItemView>; public;
-
-    property titleTextStyle: AWFTextStyleSpec; public;
-
-    property legendTextStyle: AWFTextStyleSpec; public;
-
-    property metric: BOOL; public;
-
-    property contentEdgeInsets: UIEdgeInsets; public;
-
-    property outerEdgeInsets: UIEdgeInsets; public;
-
-    property position: AerisMapKit.AWFWeatherMapLegendPosition; public;
-
-    property toggleButton: UIButton; public;
-
-    property showsCloseIndicator: BOOL; public;
-
-    property &delegate: AerisMapKit.IAWFLegendViewDelegate; public;
-
-    [NonSwiftOnly]
-    method initWithMapStyle(style: AerisMapKit.AWFWeatherMapStyle) frame(frame: CGRect): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withMapStyle(style: AerisMapKit.AWFWeatherMapStyle) frame(frame: CGRect): instancetype; public;
-    [NonSwiftOnly]
-    method addLegendForLayerType(layerType: AWFMapLayer); public;
-    [Alias]
-    [SwiftOnly]
-    method addLegend(layerType: AWFMapLayer); public;
-    [NonSwiftOnly]
-    method removeLegendForLayerType(layerType: AWFMapLayer); public;
-    [Alias]
-    [SwiftOnly]
-    method removeLegend(layerType: AWFMapLayer); public;
-    [NonSwiftOnly]
-    method hasLegendForLayerType(layerType: AWFMapLayer): BOOL; public;
-    [Alias]
-    [SwiftOnly]
-    method hasLegend(layerType: AWFMapLayer): BOOL; public;
-    method show(show: BOOL) animated(animated: BOOL); public;
-    [NonSwiftOnly]
-    method updateItemsForMapBoundsIfNeeded(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
-    [Alias]
-    [SwiftOnly]
-    method updateItems(bounds: AerisMapKit.AWFMapCoordinateBounds); public;
-    property toggle: UIButton; public;
-
-
-  end;
-
-  AerisMapKit.IAWFLegendViewDelegate = interface(INSObject)
-    method legendViewDidPresent(legendView: AerisMapKit.AWFLegendView); public;
-    method legendViewDidDismiss(legendView: AerisMapKit.AWFLegendView); public;
-
-  end;
-
-  AerisMapKit.AWFGroupedLegendView = class(UIView)
-  private
-
-    property renderers: NSArray<AerisMapKit.IAWFLegendRenderer>; public;
-
-    property interitemSpacing: CGFloat; public;
-
-    property labelStyle: nullable AWFTextStyleSpec; public;
-
-    property legendInsets: UIEdgeInsets; public;
-
-    [NonSwiftOnly]
-    method initWithLegendRenderers(renderers: NSArray<AerisMapKit.IAWFLegendRenderer>) title(titles: NSArray<NSString>) frame(frame: CGRect): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withLegendRenderers(renderers: NSArray<AerisMapKit.IAWFLegendRenderer>) title(titles: NSArray<NSString>) frame(frame: CGRect): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFAnimationTimeline = class(AerisMapKit.AWFAnimation)
-  private
-
-    property animations: NSArray<AerisMapKit.AWFAnimation>; public;
-
-    method addAnimations(animations: NSArray<AerisMapKit.AWFAnimation>); public;
-    method removeAnimations(animations: NSArray<AerisMapKit.AWFAnimation>); public;
-
-  end;
-
-  AerisMapKit.AWFImageAnimationProvider = class(NSObject, AerisMapKit.IAWFImageAnimationDataSource)
-  private
-
-    property animation: AerisMapKit.AWFImageAnimation; public;
-
-    [NonSwiftOnly]
-    method initWithAnimation(animation: AerisMapKit.AWFImageAnimation): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withAnimation(animation: AerisMapKit.AWFImageAnimation): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFImageAnimationLoader = class(NSObject)
-  private
-
-    property requests: NSArray<AWFRequest>; public;
-
-    [NonSwiftOnly]
-    method initWithSessionManager(sessionManager: AWFURLSessionManager): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withSessionManager(sessionManager: AWFURLSessionManager): instancetype; public;
-    [NonSwiftOnly]
-    method loadImagesFromURLs(URLs: NSArray<NSURL>) progress(progressBlock: method(idx: NSUInteger; task: NSURLSessionDataTask; image: UIImage; error: NSError)) completion(completionBlock: method(images: NSArray<UIImage>)); public;
-    [Alias]
-    [SwiftOnly]
-    method loadImages(URLs: NSArray<NSURL>) progress(progressBlock: method(idx: NSUInteger; task: NSURLSessionDataTask; image: UIImage; error: NSError)) completion(completionBlock: method(images: NSArray<UIImage>)); public;
-    method cancel; public;
-
-  end;
-
-  AerisMapKit.AWFMapControlStyle = class(NSObject)
-  private
-
-    property backgroundColor: UIColor; public;
-
-    property progressFillColor: UIColor; public;
-
-    property progressStrokeColor: UIColor; public;
-
-    property defaultTextStyle: AWFTextStyleSpec; public;
-
-    property detailTextStyle: AWFTextStyleSpec; public;
-
-    property progressFill: UIColor; public;
-
-    property progressStroke: UIColor; public;
-
-
-  end;
-
-  AerisMapKit.IAWFTimelineViewDelegate = interface(INSObject)
-    [NonSwiftOnly]
-    method timelineView(timelineView: AerisMapKit.AWFTimelineView) didPanToDate(date: NSDate); public;
-    [Alias]
-    [SwiftOnly]
-    method timelineView(timelineView: AerisMapKit.AWFTimelineView) didPanTo(date: NSDate); public;
-    [NonSwiftOnly]
-    method timelineView(timelineView: AerisMapKit.AWFTimelineView) didSelectDate(date: NSDate); public;
-    [Alias]
-    [SwiftOnly]
-    method timelineView(timelineView: AerisMapKit.AWFTimelineView) didSelect(date: NSDate); public;
-
-  end;
-
-  AerisMapKit.AWFTimelineView = class(UIView)
-  private
-
-    property currentTime: NSDate; public;
-
-    property startDate: NSDate; public;
-
-    property endDate: NSDate; public;
-
-    property position: CGFloat; public;
-
-    property barView: AerisMapKit.AWFTimelineBarView; public;
-
-    property positionView: AerisMapKit.AWFTimelinePositionView; public;
-
-    property playButton: UIButton; public;
-
-    property nowButton: UIButton; public;
-
-    property playing: BOOL; public;
-
-    property &delegate: AerisMapKit.IAWFTimelineViewDelegate; public;
-
-    method showLoading(loading: BOOL); public;
-    method setProgress(progress: CGFloat) animated(animated: BOOL); public;
-    [NonSwiftOnly]
-    method updatePositionForCurrentTime; public;
-    [Alias]
-    [SwiftOnly]
-    method updatePosition; public;
-    property play: UIButton; public;
-
-
-  end;
-
-  AerisMapKit.AWFTimelineBarView = class(UIView)
-  private
-
-    property progress: CGFloat; public;
-
-    property futurePosition: CGFloat; public;
-
-    property barFillColor: UIColor; public;
-
-    property futureBarFillColor: UIColor; public;
-
-    property barStrokeColor: UIColor; public;
-
-    property barFill: UIColor; public;
-
-    property futureBarFill: UIColor; public;
-
-    property barStroke: UIColor; public;
-
-
-  end;
-
-  AerisMapKit.AWFTimelinePositionView = class(UIView)
-  private
-
-    property textLabel: UILabel; public;
-
-    property detailTextLabel: UILabel; public;
-
-    property radius: CGFloat; public;
-
-    property fillColor: UIColor; public;
-
-    property strokeColor: UIColor; public;
-
-    property strokeWidth: CGFloat; public;
-
-    property pressed: BOOL; public;
-
-    method showLoading(loading: BOOL); public;
-    property fill: UIColor; public;
-
-    property stroke: UIColor; public;
-
-
-  end;
-
-  AerisMapKit.AWFBasicControlView = class(UIView)
-  private
-
-    property playButton: UIButton; public;
-
-    property progressView: AWFCircularProgressView; public;
-
-    property dayLabel: UILabel; public;
-
-    property timeLabel: UILabel; public;
-
-    property contentEdgeInsets: UIEdgeInsets; public;
-
-    property currentTime: NSDate; public;
-
-    class method defaultFrame: CGRect; public;
-    method setProgress(progress: CGFloat) animated(animated: BOOL); public;
-    method showLoading(loading: BOOL); public;
-    property play: UIButton; public;
-
-
-  end;
-
-  AerisMapKit.IAWFDataLoading = interface
-    property isLoading: BOOL read write; public;
-
-    [NonSwiftOnly]
-    method loadForCoordinate(coord: CLLocationCoordinate2D); public;
-    [Alias]
-    [SwiftOnly]
-    method load(coord: CLLocationCoordinate2D); public;
-    method setCompletionBlock(completionBlock: method()); public;
-    property completionBlock: method() read write; public;
-
-
-  end;
-
-  AerisMapKit.AWFObservationCalloutContentView = class(UIView, AerisMapKit.IAWFDataLoading)
-  private
-
-    property tempLabel: UILabel; public;
-
-    property iconView: UIImageView; public;
-
-    property hasData: BOOL; public;
-
-    property isLoading: BOOL; public;
-
-
-  end;
-
-  AerisMapKit.AWFTropicalCyclonePositionCalloutView = class(UIView)
-  private
-
-    method configure(data: AWFTropicalCyclonePosition); public;
-
-  end;
-
-  AerisMapKit.IAWFMapArrow = interface
-    property coordinate: CLLocationCoordinate2D read write; public;
-
-    property bounds: AWFCoordinateBounds read write; public;
-
-    [NonSwiftOnly]
-    class method arrowWithCoordinates(coord: ^CLLocationCoordinate2D) count(count: NSUInteger): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method arrow(coord: ^CLLocationCoordinate2D) count(count: NSUInteger): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithCoordinates(coord: ^CLLocationCoordinate2D) count(count: NSUInteger): instancetype; public;
-    [NonSwiftOnly]
-    class method arrowWithPoints(points: ^MKMapPoint) count(count: NSUInteger): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method arrow(points: ^MKMapPoint) count(count: NSUInteger): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithPoints(points: ^MKMapPoint) count(count: NSUInteger): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFMapOption = enum ([NonSwiftOnly] AWFMapOptionForecastModel = 0, [NonSwiftOnly] ForecastModel = 0, [SwiftOnly] forecastModel = 0, [NonSwiftOnly] AWFMapOptionTimelineStart = 1, [NonSwiftOnly] TimelineStart = 1, [SwiftOnly] timelineStart = 1, [NonSwiftOnly] AWFMapOptionTimelineEnd = 2, [NonSwiftOnly] TimelineEnd = 2, [SwiftOnly] timelineEnd = 2, [NonSwiftOnly] AWFMapOptionLegend = 3, [NonSwiftOnly] Legend = 3, [SwiftOnly] legend = 3);
-
-  AerisMapKit.AWFMapOptionsViewController = class(UIViewController)
-  private
-
-    property sections: NSArray<AWFTableSection>; public;
-
-    property tableView: UITableView; public;
-
-    property weatherMap: nullable AerisMapKit.AWFWeatherMap; public;
-
-    property useMetricLegend: BOOL; public;
-
-    property &delegate: nullable AerisMapKit.IAWFMapOptionsViewControllerDelegate; public;
-
-    property shouldDeferUpdatingWeatherMapOnDismissal: BOOL; public;
-
-    [NonSwiftOnly]
-    method initWithWeatherMap(weatherMap: nullable AerisMapKit.AWFWeatherMap): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWeatherMap(weatherMap: nullable AerisMapKit.AWFWeatherMap): instancetype; public;
-    method sectionWithTitle(title: nullable NSString) layerTypes(layerTypes: NSArray<AWFMapLayer>): AWFTableSection; public;
-    method sectionWithTitle(title: nullable NSString) timeIntervals(intervals: NSArray<NSNumber>) rowFormatter(formatter: method(interval: NSInteger): NSString): AWFTableSection; public;
-    [NonSwiftOnly]
-    method setSection(section: nullable AWFTableSection) forMapOption(mapOption: AerisMapKit.AWFMapOption); public;
-    [Alias]
-    [SwiftOnly]
-    method setSection(section: nullable AWFTableSection) &for(mapOption: AerisMapKit.AWFMapOption); public;
-    method sectionForMapOption(mapOption: AerisMapKit.AWFMapOption): nullable AWFTableSection; public;
-    method sectionAtIndex(&index: NSInteger): nullable AWFTableSection; public;
-    [NonSwiftOnly]
-    method rowAtIndexPath(indexPath: NSIndexPath): nullable AWFTableSectionRow; public;
-    [Alias]
-    [SwiftOnly]
-    method row(indexPath: NSIndexPath): nullable AWFTableSectionRow; public;
-    [NonSwiftOnly]
-    method configureCell(cell: UITableViewCell) forRow(row: AWFTableSectionRow) atIndexPath(indexPath: NSIndexPath); public;
-    [Alias]
-    [SwiftOnly]
-    method configureCell(cell: UITableViewCell) &for(row: AWFTableSectionRow) at(indexPath: NSIndexPath); public;
-    method close; public;
-
-  end;
-
-  AerisMapKit.IAWFMapOptionsViewControllerDelegate = interface(INSObject)
-    [NonSwiftOnly]
-    method mapOptionsViewController(optionsController: AerisMapKit.AWFMapOptionsViewController) didSelectSectionRow(row: AWFTableSectionRow) atIndexPath(indexPath: NSIndexPath); public;
-    [Alias]
-    [SwiftOnly]
-    method mapOptionsViewController(optionsController: AerisMapKit.AWFMapOptionsViewController) didSelect(row: AWFTableSectionRow) at(indexPath: NSIndexPath); public;
-    method mapOptionsViewController(optionsController: AerisMapKit.AWFMapOptionsViewController) didAddLayerTypes(layerTypes: NSArray<AWFMapLayer>); public;
-    method mapOptionsViewController(optionsController: AerisMapKit.AWFMapOptionsViewController) didRemoveLayerTypes(layerTypes: NSArray<AWFMapLayer>); public;
-    method mapOptionsViewControllerWillDismiss(optionsController: AerisMapKit.AWFMapOptionsViewController); public;
-
-  end;
-
-  AerisMapKit.AWFTableLayerTypeRow = class(AWFTableSectionRow)
-  private
-
-    property layerType: AWFMapLayer; public;
-
-    [NonSwiftOnly]
-    class method rowWithTitle(title: NSString) layerType(layerType: AWFMapLayer): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method row(title: NSString) layerType(layerType: AWFMapLayer): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithTitle(title: NSString) layerType(layerType: AWFMapLayer): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFTableWeatherDataTypeRow = class(AWFTableSectionRow)
-  private
-
-    property weatherDataType: AWFWeatherDataType; public;
-
-    [NonSwiftOnly]
-    class method rowWithTitle(title: NSString) weatherDataType(weatherDataType: AWFWeatherDataType): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method row(title: NSString) weatherDataType(weatherDataType: AWFWeatherDataType): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithTitle(title: NSString) weatherDataType(weatherDataType: AWFWeatherDataType): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFWeatherMapViewController = class(UIViewController, AerisMapKit.IAWFWeatherMapDelegate, AerisMapKit.IAWFWeatherMapDataSource, AerisMapKit.IAWFTimelineViewDelegate, AerisMapKit.IAWFMapOptionsViewControllerDelegate)
-  private
-
-    property weatherMapType: AerisMapKit.AWFWeatherMapType; public;
-
-    property config: nullable AerisMapKit.AWFWeatherMapConfig; public;
-
-    property weatherMap: AerisMapKit.AWFWeatherMap; public;
-
-    property timelineView: AerisMapKit.AWFTimelineView; public;
-
-    property controlView: AerisMapKit.AWFBasicControlView; public;
-
-    property legendView: AerisMapKit.AWFLegendView; public;
-
-    property autorefreshEnabled: BOOL; public;
-
-
-  end;
-
-  AerisMapKit.IAWFMapLayerOptionsViewControllerDelegate = interface(INSObject)
-    method optionsController(optionsController: AerisMapKit.AWFMapLayerOptionsViewController) didSelectLayerForType(layerType: AWFMapLayer); public;
-    method optionsController(optionsController: AerisMapKit.AWFMapLayerOptionsViewController) didDeselectLayerForType(layerType: AWFMapLayer); public;
-
-  end;
-
-  AerisMapKit.AWFMapLayerOptionsViewController = class(UIViewController)
-  private
-
-    property tableView: UITableView; public;
-
-    property layerType: AWFMapLayer; public;
-
-    property selectedLayerType: AWFMapLayer; public;
-
-    property &delegate: nullable AerisMapKit.IAWFMapLayerOptionsViewControllerDelegate; public;
-
-    [NonSwiftOnly]
-    method initWithLayerType(layerType: AWFMapLayer): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withLayerType(layerType: AWFMapLayer): instancetype; public;
-    [NonSwiftOnly]
-    method initWithNibName(nibNameOrNil: nullable NSString) bundle(nibBundleOrNil: nullable NSBundle): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withNibName(nibNameOrNil: nullable NSString) bundle(nibBundleOrNil: nullable NSBundle): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFAppleMapStrategy = class(NSObject, AerisMapKit.IAWFMapStrategy, IMKMapViewDelegate)
-  private
-
-    property strategyType: AerisMapKit.AWFMapStrategyType; public;
-
-    property mapView: MKMapView; public;
-
-    property config: AerisMapKit.AWFWeatherMapConfig; public;
-
-    property overlayFactory: AerisMapKit.IAWFMapOverlayFactory; public;
-
-    property callout: AerisMapKit.AWFMapCallout; public;
-
-    property overlays: NSArray<id>; public;
-
-    property annotations: NSArray<id>; public;
-
-    property coordinateBounds: AerisMapKit.AWFMapCoordinateBounds; public;
-
-    property centerCoordinate: CLLocationCoordinate2D; public;
-
-    property zoomLevel: NSInteger; public;
-
-    property animationContainerView: id; public;
-
-    property mapViewDelegate: nullable IMKMapViewDelegate; public;
-
-    property &delegate: nullable AerisMapKit.IAWFMapStrategyDelegate; public;
-
-    property center: CLLocationCoordinate2D; public;
-
-
-  end;
-
-  AerisMapKit.AWFMKRasterSource = class(AerisMapKit.AWFRasterSource)
-  private
-
-    property overlay: AerisMapKit.AWFMKImageOverlay; public;
-
-
-  end;
-
-  AerisMapKit.IAWFOverlayProvider = interface(INSObject)
-    property overlay: id read write; public;
-
-
-  end;
-
-  AerisMapKit.IAWFMKTileProvider = interface(INSObject)
-    property overlay: IMKOverlay read write; public;
-
-    property overlayLevel: MKOverlayLevel read write; public;
-
-    property alpha: CGFloat read write; public;
-
-
-  end;
-
-  AerisMapKit.AWFMKTileSource = class(AerisMapKit.AWFTileSource, AerisMapKit.IAWFOverlayProvider, AerisMapKit.IAWFMKTileProvider)
-  private
-
-    property overlay: IMKOverlay; public;
-
-    property overlayLevel: MKOverlayLevel; public;
-
-
-  end;
-
-  AerisMapKit.AWFMKAmpTileSource = class(AerisMapKit.AWFAmpTileSource, AerisMapKit.IAWFOverlayProvider, AerisMapKit.IAWFMKTileProvider)
-  private
-
-    property overlay: IMKOverlay; public;
-
-    property overlayLevel: MKOverlayLevel; public;
-
-
-  end;
-
-  AerisMapKit.AWFMKTileOverlay = class(MKTileOverlay)
-  private
-
-    property alpha: CGFloat; public;
-
-    property dataSource: nullable AerisMapKit.IAWFTileDataSource; public;
-
-    method cancelRequests; public;
-
-  end;
-
-  AerisMapKit.AWFMKImageOverlay = class(NSObject, IMKOverlay)
-  private
-
-    [NonSwiftOnly]
-    method initWithBounds(bounds: AerisMapKit.AWFMapCoordinateBounds): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withBounds(bounds: AerisMapKit.AWFMapCoordinateBounds): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFMKAnnotation = class(NSObject, IMKAnnotation, AerisMapKit.IAWFAnnotation, AerisMapKit.IAWFStyledMapItem)
-  private
-
-    property identifier: nullable NSString; public;
-
-    property title: nullable NSString; public;
-
-    property subtitle: nullable NSString; public;
-
-    property coordinate: CLLocationCoordinate2D; public;
-
-    property style: nullable AerisMapKit.AWFAnnotationStyle; public;
-
-    property modelObject: nullable AWFWeatherObject; public;
-
-    property belongsToTimelineAnimation: BOOL; public;
-
-
-  end;
-
-  AerisMapKit.AWFMKAnnotationView = class(MKAnnotationView, AerisMapKit.IAWFAnnotationView)
-  private
-
-    property annotation: AerisMapKit.AWFMKAnnotation; public;
-
-    property style: nullable AerisMapKit.AWFAnnotationStyle; public;
-
-    property pointLayer: CAShapeLayer; public;
-
-    property reduceAnimatedEffects: BOOL; public;
-
-    property needsDisplayBeforeAddingToMap: BOOL; public;
-
-    property hasAnimationCompleted: BOOL; public;
-
-    [NonSwiftOnly]
-    method initWithAnnotation(annotation: AerisMapKit.AWFMKAnnotation) reuseIdentifier(reuseIdentifier: NSString) style(style: nullable AerisMapKit.AWFAnnotationStyle): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withAnnotation(annotation: AerisMapKit.AWFMKAnnotation) reuseIdentifier(reuseIdentifier: NSString) style(style: nullable AerisMapKit.AWFAnnotationStyle): instancetype; public;
-    method startAnimating; public;
-    method stopAnimating; public;
-    method animateOut; public;
-
-  end;
-
-  AerisMapKit.AWFMKMultiShapeOverlay = class(NSObject, IMKOverlay, AerisMapKit.IAWFStyledMapItem, AerisMapKit.IAWFMultiShapeOverlay)
-  private
-
-    property identifier: nullable NSString; public;
-
-    property style: nullable AerisMapKit.AWFMapItemStyle; public;
-
-    property layerType: AWFMapLayer; public;
-
-    property polygons: NSArray<MKPolygon>; public;
-
-    property polylines: NSArray<MKPolyline>; public;
-
-    property coordinate: CLLocationCoordinate2D; public;
-
-    property boundingMapRect: MKMapRect; public;
-
-    [NonSwiftOnly]
-    method initWithPolygons(polygons: NSArray<MKPolygon>) polylines(polylines: NSArray<MKPolyline>): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withPolygons(polygons: NSArray<MKPolygon>) polylines(polylines: NSArray<MKPolyline>): instancetype; public;
-    method updatePolygons(polygons: NSArray<MKPolygon>) polylines(polylines: NSArray<MKPolyline>); public;
-
-  end;
-
-  AerisMapKit.AWFMKMultiShapeOverlayRenderer = class(MKOverlayRenderer)
-  private
-
-    property polygons: NSArray<MKPolygon>; public;
-
-    property polylines: NSArray<MKPolyline>; public;
-
-    property fillColor: nullable UIColor; public;
-
-    property strokeColor: nullable UIColor; public;
-
-    property lineWidth: CGFloat; public;
-
-    property lineJoin: CGLineJoin; public;
-
-    property lineCap: CGLineCap; public;
-
-    property miterLimit: CGFloat; public;
-
-    property lineDashPattern: NSArray<id>; public;
-
-    property lineDashPhase: CGFloat; public;
-
-    property styleProvider: AerisMapKit.AWFDataRepresentableStyle; public;
-
-    property arrowheadType: AerisMapKit.AWFArrowheadType; public;
-
-    property arrowheadWidth: CGFloat; public;
-
-    property arrowheadLength: CGFloat; public;
-
-    property arrowColor: nullable UIColor; public;
-
-    property fill: nullable UIColor; public;
-
-    property stroke: nullable UIColor; public;
-
-
-  end;
-
-  AerisMapKit.AWFMKEarthquakeAnnotationView = class(AerisMapKit.AWFMKAnnotationView)
-  end;
-
-  AerisMapKit.AWFMKLightningStrikeAnnotationView = class(AerisMapKit.AWFMKAnnotationView)
-  end;
-
-  AerisMapKit.AWFMKStormCellAnnotationView = class(AerisMapKit.AWFMKAnnotationView)
-  end;
-
-  AerisMapKit.AWFMKTextLabelAnnotationView = class(AerisMapKit.AWFMKAnnotationView)
-  private
-
-    property labelValue: nullable NSString; public;
-
-    property contentEdgeInsets: UIEdgeInsets; public;
-
-    method applyStyle(style: AerisMapKit.AWFTextAnnotationStyle); public;
-
-  end;
-
-  AerisMapKit.AWFMKArrow = class(MKMultiPoint, IMKOverlay)
-  private
-
-    property coordinate: CLLocationCoordinate2D; public;
-
-    property boundingMapRect: MKMapRect; public;
-
-    [NonSwiftOnly]
-    class method arrowWithCoordinates(coord: ^CLLocationCoordinate2D) count(count: NSUInteger): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method arrow(coord: ^CLLocationCoordinate2D) count(count: NSUInteger): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithCoordinates(coord: ^CLLocationCoordinate2D) count(count: NSUInteger): instancetype; public;
-    [NonSwiftOnly]
-    class method arrowWithPoints(points: ^MKMapPoint) count(count: NSUInteger): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method arrow(points: ^MKMapPoint) count(count: NSUInteger): instancetype; public;
-    [InitFromClassFactoryMethod]
-    [Alias]
-    [SwiftOnly]
-    class constructor withWithPoints(points: ^MKMapPoint) count(count: NSUInteger): instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFMKPolygon = class(MKPolygon, AerisMapKit.IAWFPolygon, AerisMapKit.IAWFStyledMapItem)
-  private
-
-    property identifier: nullable NSString; public;
-
-    property style: nullable AerisMapKit.AWFPolygonStyle; public;
-
-    property modelObject: nullable AWFWeatherObject; public;
-
-    property centroid: CLLocationCoordinate2D; public;
-
-    property area: CGFloat; public;
-
-    class method polygon: instancetype; public;
-
-  end;
-
-  AerisMapKit.AWFMKPolyline = class(MKPolyline, AerisMapKit.IAWFPolyline, AerisMapKit.IAWFStyledMapItem)
-  private
-
-    property identifier: nullable NSString; public;
-
-    property style: nullable AerisMapKit.AWFPolygonStyle; public;
-
-    property modelObject: nullable AWFWeatherObject; public;
-
-
-  end;
-
-  AerisMapKit.AerisMapKitCategory = extension class(MKMapView)
-  private
-
-    method awf_zoomLevel: NSUInteger; public;
-    method awf_zoomScale: MKZoomScale; public;
-    [NonSwiftOnly]
-    method awf_setCenterCoordinate(centerCoordinate: CLLocationCoordinate2D) zoomLevel(zoomLevel: NSUInteger) animated(animated: BOOL); public;
-    [Alias]
-    [SwiftOnly]
-    method awf_setCenter(centerCoordinate: CLLocationCoordinate2D) zoomLevel(zoomLevel: NSUInteger) animated(animated: BOOL); public;
-    [NonSwiftOnly]
-    method awf_coordinateByOffsettingCenterCoordinate(centerCoordinate: CLLocationCoordinate2D) offset(offset: UIOffset) zoomLevel(zoomLevel: NSUInteger): CLLocationCoordinate2D; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_coordinate(centerCoordinate: CLLocationCoordinate2D) offset(offset: UIOffset) zoomLevel(zoomLevel: NSUInteger): CLLocationCoordinate2D; public;
-    method awf_northwestCoordinate: CLLocationCoordinate2D; public;
-    method awf_southwestCoordinate: CLLocationCoordinate2D; public;
-    method awf_northeastCoordinate: CLLocationCoordinate2D; public;
-    method awf_southeastCoordinate: CLLocationCoordinate2D; public;
-    [NonSwiftOnly]
-    method awf_tileXYForCoordinate(coord: CLLocationCoordinate2D) zoomLevel(zoomLevel: NSUInteger): CGPoint; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_tileXY(coord: CLLocationCoordinate2D) zoomLevel(zoomLevel: NSUInteger): CGPoint; public;
-    [NonSwiftOnly]
-    method af_coordinateBoundsForTileAtX(x: NSUInteger) y(y: NSUInteger): AerisMapKit.AWFMapCoordinateBounds; public;
-    [Alias]
-    [SwiftOnly]
-    method af_coordinateBoundsForTile(x: NSUInteger) y(y: NSUInteger): AerisMapKit.AWFMapCoordinateBounds; public;
-
-  end;
-
-  AerisMapKit.NSBundle_AerisMapKitCategory = extension class(NSBundle)
-  private
-
-    class method awf_aerisMapKitBundle: NSBundle; public;
-    class method awf_aerisMapKitResourcesBundle: NSBundle; public;
-    class method awf_aerisMapKitStringsBundle: NSBundle; public;
-
-  end;
-
-  AWFStyleProvider = AerisMapKit.IAWFStyleProvider;
-
-  AWFDataRepresentable = AerisMapKit.IAWFDataRepresentable;
-
-  AWFAnnotation = AerisMapKit.IAWFAnnotation;
-
-  AWFWeatherMapDataSource = AerisMapKit.IAWFWeatherMapDataSource;
-
-  AWFCalloutViewDelegate = AerisMapKit.IAWFCalloutViewDelegate;
-
-  AWFWeatherMapDelegate = AerisMapKit.IAWFWeatherMapDelegate;
-
-  AWFMapOverlayFactory = AerisMapKit.IAWFMapOverlayFactory;
-
-  AWFMapCalloutDataSource = AerisMapKit.IAWFMapCalloutDataSource;
-
-  AWFMapCalloutDelegate = AerisMapKit.IAWFMapCalloutDelegate;
-
-  AWFCalloutAnnotation = AerisMapKit.IAWFCalloutAnnotation;
-
-  AWFMapStrategyDelegate = AerisMapKit.IAWFMapStrategyDelegate;
-
-  AWFMapContentDelegate = AerisMapKit.IAWFMapContentDelegate;
-
-  AWFAnimationDataSource = AerisMapKit.IAWFAnimationDataSource;
-
-  AWFAnimationDelegate = AerisMapKit.IAWFAnimationDelegate;
-
-  AWFAnimatableOverlay = AerisMapKit.IAWFAnimatableOverlay;
-
-  AWFDataAnimationDataSource = AerisMapKit.IAWFDataAnimationDataSource;
-
-  AWFDataAnimationDelegate = AerisMapKit.IAWFDataAnimationDelegate;
-
-  AWFStylable = AerisMapKit.IAWFStylable;
-
-  AWFWeatherMapContainerViewDelegate = AerisMapKit.IAWFWeatherMapContainerViewDelegate;
-
-  AWFTimeDependent = AerisMapKit.IAWFTimeDependent;
-
-  AWFImageAnimationDataSource = AerisMapKit.IAWFImageAnimationDataSource;
-
-  AWFImageAnimationDelegate = AerisMapKit.IAWFImageAnimationDelegate;
-
-  AWFTileDataSource = AerisMapKit.IAWFTileDataSource;
-
-  AWFAmpTileSourceProviderDelegate = AerisMapKit.IAWFAmpTileSourceProviderDelegate;
-
-  AWFStyledMapItem = AerisMapKit.IAWFStyledMapItem;
-
-  AWFMultiShapeOverlay = AerisMapKit.IAWFMultiShapeOverlay;
-
-  AWFAnnotationView = AerisMapKit.IAWFAnnotationView;
-
-  AWFPolyline = AerisMapKit.IAWFPolyline;
-
-  AWFOverlayStylable = AerisMapKit.IAWFOverlayStylable;
-
-  AWFDataRepresentableStyleProvider = AerisMapKit.IAWFDataRepresentableStyleProvider;
-
-  AWFLegendRenderer = AerisMapKit.IAWFLegendRenderer;
-
-  AWFLegendViewDelegate = AerisMapKit.IAWFLegendViewDelegate;
-
-  AWFTimelineViewDelegate = AerisMapKit.IAWFTimelineViewDelegate;
-
-  AWFDataLoading = AerisMapKit.IAWFDataLoading;
-
-  AWFMapArrow = AerisMapKit.IAWFMapArrow;
-
-  AWFMapOptionsViewControllerDelegate = AerisMapKit.IAWFMapOptionsViewControllerDelegate;
-
-  AWFMapLayerOptionsViewControllerDelegate = AerisMapKit.IAWFMapLayerOptionsViewControllerDelegate;
-
-  AWFOverlayProvider = AerisMapKit.IAWFOverlayProvider;
-
-  AWFMKTileProvider = AerisMapKit.IAWFMKTileProvider;
 
 end.

@@ -140,10 +140,4 @@ FOUNDATION_EXPORT AWFPlaceField const AWFPlaceFieldPopulation;
 
 @end
 
-@interface AWFAirports : AWFWeatherEndpoint
-@end
-
-@interface AWFPostalCodes : AWFWeatherEndpoint
-@end
-
 NS_ASSUME_NONNULL_END

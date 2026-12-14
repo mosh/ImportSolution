@@ -34,6 +34,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSString *boundingBoxURLPath;
 
 /**
+ The full URL template required for requesting a tile using a bounding box but excluding layer information.
+ */
+@property (nonatomic, readonly) NSString *boundingBoxURLPathExcludingLayers;
+
+/**
  Returns the tile URL for the specified tile coordinate and zoom level.
 
  @param x The tile column
@@ -42,7 +47,16 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (NSURL *)tileURLForX:(NSInteger)x y:(NSInteger)y zoomLevel:(NSUInteger)zoomLevel;
 
-- (NSURL *)tileURLForX:(NSInteger)x y:(NSInteger)y zoomLevel:(NSUInteger)zoomLevel scaledForScreen:(BOOL)scaledForScreen;
+/**
+ Returns the tile URL for the specified tile coordinate and zoom level.
+
+ @param x The tile column
+ @param y Tile tile row
+ @param zoomLevel The zoom level
+ @param includeLayers Whether the layers string should be included in the URL
+ @param scaledForScreen Whether the tile URL should account for the device's screen scale
+*/
+- (NSURL *)tileURLForX:(NSInteger)x y:(NSInteger)y zoomLevel:(NSUInteger)zoomLevel includingLayers:(BOOL)includeLayers scaledForScreen:(BOOL)scaledForScreen;
 
 /**
  Returns the tile URL for the specified tile coordinate, zoom level and time offset for the data relative to the current time.
@@ -54,7 +68,17 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (NSURL *)tileURLForX:(NSInteger)x y:(NSInteger)y zoomLevel:(NSUInteger)zoomLevel offset:(nullable NSString *)offset;
 
-- (NSURL *)tileURLForX:(NSInteger)x y:(NSInteger)y zoomLevel:(NSUInteger)zoomLevel offset:(nullable NSString *)offset scaledForScreen:(BOOL)scaledForScreen;
+/**
+ Returns the tile URL for the specified tile coordinate, zoom level and time offset for the data relative to the current time.
+
+ @param x The tile column
+ @param y The tile row
+ @param zoomLevel The zoom level
+ @param offset The time offset for the data relative to now
+ @param includeLayers Whether the layers string should be included in the URL
+ @param scaledForScreen Whether the tile URL should account for the device's screen scale
+*/
+- (NSURL *)tileURLForX:(NSInteger)x y:(NSInteger)y zoomLevel:(NSUInteger)zoomLevel offset:(nullable NSString *)offset includingLayers:(BOOL)includeLayers  scaledForScreen:(BOOL)scaledForScreen;
 
 /**
  Returns the tile URL for the region defined by the specified coordinate bounds and image size.
@@ -74,7 +98,17 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (NSURL *)tileURLForBounds:(AWFMapCoordinateBounds *)bounds size:(CGSize)size offset:(nullable NSString *)offset;
 
-- (NSURL *)tileURLForBounds:(AWFMapCoordinateBounds *)bounds size:(CGSize)size offset:(nullable NSString *)offset scaledForScreen:(BOOL)scaledForScreen;
+/**
+ Returns the tile URL for the region defined by the specified coordinate bounds, image size and time offset for the data relative
+ to the current time.
+
+ @param bounds The region's coordinate bounds
+ @param size The image size
+ @param offset The time offset for the data relative to now
+ @param includeLayers Whether the layers string should be included in the URL
+ @param scaledForScreen Whether the tile URL should account for the device's screen scale
+*/
+- (NSURL *)tileURLForBounds:(AWFMapCoordinateBounds *)bounds size:(CGSize)size offset:(nullable NSString *)offset includingLayers:(BOOL)includeLayers scaledForScreen:(BOOL)scaledForScreen;
 
 @end
 

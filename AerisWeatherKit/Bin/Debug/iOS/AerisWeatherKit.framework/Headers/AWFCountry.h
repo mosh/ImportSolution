@@ -6,7 +6,7 @@
 //  Copyright (c) 2013 AerisWeather, LLC. All rights reserved.
 //
 
-#import "AWFWeatherObject.h"
+#import <AerisWeatherKit/AWFWeatherObject.h>
 
 /**
  An `AWFCountry` object that represents data returned by the [*countries* endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/countries/)

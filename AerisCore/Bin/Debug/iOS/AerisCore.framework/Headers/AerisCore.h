@@ -46,6 +46,7 @@ FOUNDATION_EXPORT const unsigned char AerisCoreVersionString[];
 #import <AerisCore/AWFPropertyMapperErrors.h>
 #import <AerisCore/AWFPropertyMappingOperation.h>
 #import <AerisCore/AWFPropertyDescriptor+Validators.h>
+#import <AerisCore/AWFAutoCodingObject.h>
 
 #import <AerisCore/CLLocation+AerisCore.h>
 #import <AerisCore/CLLocationManager+AerisCore.h>

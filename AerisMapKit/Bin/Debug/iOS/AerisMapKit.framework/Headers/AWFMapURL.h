@@ -13,6 +13,26 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+/**
+ Event triggered when layers are about to be added or removed.
+ */
+FOUNDATION_EXPORT NSString * const AWFMapURLLayersWillChange;
+
+/**
+ Event triggered when layers are added or removed.
+ */
+FOUNDATION_EXPORT NSString * const AWFMapURLLayersDidChange;
+
+/**
+ Event triggered when the URL's date is about to change.
+ */
+FOUNDATION_EXPORT NSString * const AWFMapURLDateWillChange;
+
+/**
+ Event triggered when the URL's date changes.
+ */
+FOUNDATION_EXPORT NSString * const AWFMapURLDateDidChange;
+
 @class AWFRasterMapLayer;
 
 /**
@@ -39,6 +59,11 @@ NS_ASSUME_NONNULL_BEGIN
  The full URL path required for the map request for the specified layers and options.
  */
 @property (nonatomic, readonly) NSString *URLPath;
+
+/**
+ The full URL path required for the map request for the specified options but excluding layer information.
+ */
+@property (nonatomic, readonly) NSString *URLPathExcludingLayers;
 
 /**
  The date and time for the map request.

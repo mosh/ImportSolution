@@ -90,7 +90,7 @@ extern NSTimeInterval kAWFCalloutViewRepositionDelayForUIScrollView;
  
  A callout view sends messages to its delegate regarding the presentation and dismissal of a callout view.
  */
-@property (nonatomic, unsafe_unretained) id<AWFCalloutViewDelegate> delegate;
+@property (nonatomic, weak) id<AWFCalloutViewDelegate> delegate;
 
 /**
  The view to display for the title.

@@ -45,6 +45,8 @@
  */
 @interface AWFTimelineView : UIView
 
+typedef NSString * (^AWFTimelineDateFormatter)(NSDate *date);
+
 /**
  The current date and time being displayed. Setting this value will automatically update the day and time labels with the specified date.
  */
@@ -95,7 +97,7 @@
  
  A timeline view informs its delegates about changes to the currently selected date.
  */
-@property (nonatomic, unsafe_unretained) id<AWFTimelineViewDelegate> delegate;
+@property (nonatomic, weak) id<AWFTimelineViewDelegate> delegate;
 
 /**
  Whether or not to display the loading indicator on the timeline view. This is used when data has to be requested from a remote source before an animation
@@ -112,6 +114,21 @@
  @param animated A Boolean indicating whether or not the update should be animated.
  */
 - (void)setProgress:(CGFloat)progress animated:(BOOL)animated;
+
+/**
+ Sets the block to use when formatting the string value displayed in the primary text label. The default formatter displays the current date/time as a
+ 12-hour time value.
+
+ @param formatter The formatter block that formats the provided `NSDate` to the desired string value.
+ */
+- (void)setTextLabelFormatter:(AWFTimelineDateFormatter)formatter;
+
+/**
+ Sets the block to use when formatting the string value displayed in the detail text label. The default formatter displays the current day name.
+
+ @param formatter The formatter block that formats the provided `NSDate` to the desired string value.
+ */
+- (void)setDetailTextLabelFormatter:(AWFTimelineDateFormatter)formatter;
 
 /**
  Updates the timeline's position indicator view to the current date and time along the timeline.

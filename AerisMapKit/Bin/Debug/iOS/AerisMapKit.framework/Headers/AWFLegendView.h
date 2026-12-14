@@ -69,7 +69,7 @@ typedef NS_ENUM(NSInteger, AWFWeatherMapLegendPosition) {
  */
 @property (nonatomic, assign) BOOL showsCloseIndicator;
 
-@property (nonatomic, unsafe_unretained) id<AWFLegendViewDelegate> delegate;
+@property (nonatomic, weak) id<AWFLegendViewDelegate> delegate;
 
 /**
  Initializes and returns a newly allocated `AWFWeatherMapLegendView` associated with the specified weather map's `config`.
@@ -79,6 +79,7 @@ typedef NS_ENUM(NSInteger, AWFWeatherMapLegendPosition) {
  @return An initialized `AWFWeatherMapLegendView`, or `nil` if one couldn't be created
  */
 - (instancetype)initWithMapStyle:(AWFWeatherMapStyle *)style frame:(CGRect)frame;
+- (instancetype)initWithFrame:(CGRect)frame;
 
 /**
  Adds an legend view for the specified layer type.

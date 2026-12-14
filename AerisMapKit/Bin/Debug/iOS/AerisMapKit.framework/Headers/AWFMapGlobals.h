@@ -54,3 +54,18 @@ CGPoint AWFMapPointToTilePoint(MKMapPoint mapPoint, NSUInteger zoomLevel);
  @return The tile x and y indexes that contain the map coordinate.
  */
 CGPoint AWFMapTilePointFromCoordinate(CLLocationCoordinate2D coord, NSUInteger zoomLevel);
+
+
+NSUInteger AWFMapWorldTileWidthForZoomLevel(NSUInteger zoomLevel);
+MKMapRect AWFMapRectForTilePath(MKTileOverlayPath path);
+MKMapRect AWFMapRectForCoordinateBounds(CLLocationCoordinate2D northwest, CLLocationCoordinate2D southeast, NSUInteger zoomLevel);
+MKTileOverlayPath AWFMapTilePathForMapRect(MKMapRect mapRect, NSUInteger zoomLevel);
+MKTileOverlayPath AWFMapTilePathForCoordinate(CLLocationCoordinate2D coordinate, NSUInteger zoomLevel);
+NSUInteger AWFZoomLevelForZoomScale(MKZoomScale zoomScale);
+MKZoomScale AWFMapZoomScale(MKMapView *mapView);
+CGPoint AWFMapMercatorTileOriginForMapRect(MKMapRect mapRect);
+CLLocationCoordinate2D AWFMapTilePathToCoordinate(MKTileOverlayPath path, NSUInteger zoomLevel);
+CLLocationCoordinate2D AWFTopLeftCoordinateForMapRect(MKMapRect mapRect);
+CLLocationCoordinate2D AWFBottomRightCoordinateForMapRect(MKMapRect mapRect);
+CLLocationCoordinate2D AWFCenterCoordinateForMapRect(MKMapRect mapRect);
+CGSize AWFSizeForCoordinateBounds(CLLocationCoordinate2D northwest, CLLocationCoordinate2D southeast, MKZoomScale zoomScale);

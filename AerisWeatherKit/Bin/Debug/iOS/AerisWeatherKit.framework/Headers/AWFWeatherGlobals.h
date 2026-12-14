@@ -145,9 +145,8 @@ CGFloat AWFConvertMBtoIN(CGFloat value);
 CGFloat AWFConvert(CGFloat value, AWFUnit from, AWFUnit to);
 
 /**
- Tests if an object is a non-empty string.
+ Tests if an object is empty.
  */
-BOOL AWFIsNonEmptyString(id object);
 BOOL AWFIsEmpty(id object);
 
 /**

@@ -43,17 +43,17 @@ typedef NSDictionary<NSString *, id> *AWFForecastWeatherCodedItem;
 @property (nonatomic, strong, nullable) NSTimeZone *timeZone;
 
 /**
- The short primary weather phrase for the period.
+ Short primary weather phrase for the period.
  */
 @property (nonatomic, copy, nullable) NSString *weather;
 
 /**
- The primary coded weather type for the period.
+ Primary coded weather type for the period.
  */
 @property (nonatomic, copy, nullable) NSString *weatherCoded;
 
 /**
- The full weather phrase for the period.
+ Full weather phrase for the period.
  */
 @property (nonatomic, copy, nullable) NSString *weatherFull;
 
@@ -78,64 +78,124 @@ typedef NSDictionary<NSString *, id> *AWFForecastWeatherCodedItem;
 @property (nonatomic, copy, nullable) NSString *icon;
 
 /**
- Maximum temperature forecasted for the period in degrees Fahrenheit.
- */
-@property (nonatomic, assign) CGFloat maxTempF;
-
-/**
- Maximum temperature forecasted for the period in degrees Celsius.
- */
-@property (nonatomic, assign) CGFloat maxTempC;
-
-/**
- Minimum temperature forecasted for the period in degrees Fahrenheit.
- */
-@property (nonatomic, assign) CGFloat minTempF;
-
-/**
- Minimum temperature forecasted for the period in degrees Celsius.
- */
-@property (nonatomic, assign) CGFloat minTempC;
-
-/**
- Forecasted temperature for the date specified by `validDate` in degrees Fahrenheit.
+ Forecast temperature for the date specified by `validDate` in degrees Fahrenheit.
  */
 @property (nonatomic, assign) CGFloat tempF;
 
 /**
- Forecasted temperature for the date specified by 'validDate` in degrees Celsius.
+ Forecast temperature for the date specified by 'validDate` in degrees Celsius.
  */
 @property (nonatomic, assign) CGFloat tempC;
 
 /**
- The average temperature across the period in degrees Fahrenheit.
- */
-@property (nonatomic, assign) CGFloat avgTempF;
+ Minimum temperature forecasted for the period in degrees Fahrenheit.
+*/
+@property (nonatomic, assign) CGFloat tempMinF;
 
 /**
- The average temperature across the period in degrees Celsius.
+ Minimum temperature forecasted for the period in degrees Celcius.
  */
-@property (nonatomic, assign) CGFloat avgTempC;
+@property (nonatomic, assign) CGFloat tempMinC;
 
 /**
- The forecasted apparent temperature in degrees Fahrenheit.
+ Maximum temperature forecasted for the period in degrees Fahrenheit.
+*/
+@property (nonatomic, assign) CGFloat tempMaxF;
+
+/**
+ Maximum temperature forecasted for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat tempMaxC;
+
+/**
+ Average temperature forecasted for the period in degrees Fahrenheit.
+*/
+@property (nonatomic, assign) CGFloat tempAvgF;
+
+/**
+ Average temperature forecasted for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat tempAvgC;
+
+/**
+ Forecast apparent temperature in degrees Fahrenheit.
  */
 @property (nonatomic, assign) CGFloat feelslikeF;
 
 /**
- Forecasted apparent temperature in degrees Celsius.
+ Forecast apparent temperature in degrees Celsius.
  */
 @property (nonatomic, assign) CGFloat feelslikeC;
 
 /**
- Forecasted dew point at the start of the period in degrees Fahrenheit.
+ Minimum apparent temperature forecast for the period in degrees Fahrenheit.
+ */
+@property (nonatomic, assign) CGFloat feelslikeMinF;
+
+/**
+ Minimum apparent temperature forecast for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat feelslikeMinC;
+
+/**
+ Maximum apparent temperature forecast for the period in degrees Fahrenheit.
+ */
+@property (nonatomic, assign) CGFloat feelslikeMaxF;
+
+/**
+ Maximum apparent temperature forecast for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat feelslikeMaxC;
+
+/**
+ Average apparent temperature forecast for the period in degrees Fahrenheit.
+ */
+@property (nonatomic, assign) CGFloat feelslikeAvgF;
+
+/**
+ Average apparent temperature forecast for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat feelslikeAvgC;
+
+/**
+ Forecast dew point forecast for the period in degrees Fahrenheit.
  */
 @property (nonatomic, assign) CGFloat dewpointF;
 
 /**
- Forecasted dew point at the start of the period in degrees Celsius.
+ Forecast dew point forecast for the period in degrees Celsius.
  */
 @property (nonatomic, assign) CGFloat dewpointC;
+
+/**
+ Minimum dew point forecast for the period in degrees Fahrenheit.
+ */
+@property (nonatomic, assign) CGFloat dewpointMinF;
+
+/**
+ Minimum dew point forecast for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat dewpointMinC;
+
+/**
+ Maximum dew point forecast for the period in degrees Fahrenheit.
+ */
+@property (nonatomic, assign) CGFloat dewpointMaxF;
+
+/**
+ Maximum dew point forecast for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat dewpointMaxC;
+
+/**
+ Average dew point forecast for the period in degrees Fahrenheit.
+ */
+@property (nonatomic, assign) CGFloat dewpointAvgF;
+
+/**
+ Average dew point forecast for the period in degrees Celcius.
+ */
+@property (nonatomic, assign) CGFloat dewpointAvgC;
 
 /**
  Relative humidity for the period as a percentage.
@@ -143,88 +203,98 @@ typedef NSDictionary<NSString *, id> *AWFForecastWeatherCodedItem;
 @property (nonatomic, assign) CGFloat humidity;
 
 /**
+ Minimum relative humidity for the period as a percentage.
+ */
+@property (nonatomic, assign) CGFloat humidityMin;
+
+/**
+ Maximum relative humidity for the period as a percentage.
+ */
+@property (nonatomic, assign) CGFloat humidityMax;
+
+/**
  Probability of precipitation (POP) for the period as a percentage.
  */
 @property (nonatomic, assign) CGFloat pop;
 
 /**
- Forecasted forecasted precipitation for the period in inches.
+ UV index for the period.
+ */
+@property (nonatomic, assign) CGFloat uvIndex;
+
+/**
+ Forecast forecasted precipitation for the period in inches.
  **/
 @property (nonatomic, assign) CGFloat precipIN;
 
 /**
- Forecasted precipitation for the period in millimeters.
+ Forecast precipitation for the period in millimeters.
  */
 @property (nonatomic, assign) CGFloat precipMM;
 
 /**
- Forecasted snowfall for the period in inches.
+ Forecast ice accumulation for the period in millimeters.
+ */
+@property (nonatomic, assign) CGFloat iceAccumulationMM;
+
+/**
+ Forecast ice accumulation for the period in inches.
+ */
+@property (nonatomic, assign) CGFloat iceAccumulationIN;
+
+/**
+ Forecast snowfall for the period in inches.
  */
 @property (nonatomic, assign) CGFloat snowIN;
 
 /**
- Forecasted snowfall for the period in centimeters.
+ Forecast snowfall for the period in centimeters.
  */
 @property (nonatomic, assign) CGFloat snowCM;
 
 /**
- Forecasted wind speed in knots (KTS).
+ Forecast wind speed in knots (KTS).
  */
 @property (nonatomic, assign) CGFloat windSpeedKTS;
 
 /**
- Forecasted wind speed in miles per hour (MPH).
+ Forecast wind speed in miles per hour (MPH).
  */
 @property (nonatomic, assign) CGFloat windSpeedMPH;
 
 /**
- Forecasted wind speed in kilometers per hour (KMH).
+ Forecast wind speed in kilometers per hour (KMH).
  */
 @property (nonatomic, assign) CGFloat windSpeedKMH;
 
 /**
- Forecasted wind gust speed in knots (KTS).
- */
-@property (nonatomic, assign) CGFloat windGustKTS;
-
-/**
- Forecasted wind gust speed in miles per hour (MPH).
- */
-@property (nonatomic, assign) CGFloat windGustMPH;
-
-/**
- Forecasted wind gust speed in kilometers per hour (KMH).
- */
-@property (nonatomic, assign) CGFloat windGustKMH;
-
-/**
- Forecasted maximum wind speed in knots (KTS).
- */
-@property (nonatomic, assign) CGFloat windSpeedMaxKTS;
-
-/**
- Forecasted maximum wind speed in miles per hour (MPH).
- */
-@property (nonatomic, assign) CGFloat windSpeedMaxMPH;
-
-/**  Forecasted maximum wind speed in kilometers per hour (KMH).
- */
-@property (nonatomic, assign) CGFloat windSpeedMaxKMH;
-
-/**
- Forecasted minimum wind speed in knots (KTS).
+ Forecast minimum wind speed in knots (KTS).
  */
 @property (nonatomic, assign) CGFloat windSpeedMinKTS;
 
 /**
- Forecasted minimum wind speed in miles per hour (MPH).
+ Forecast minimum wind speed in miles per hour (MPH).
  */
 @property (nonatomic, assign) CGFloat windSpeedMinMPH;
 
 /**
- Forecasted minimum wind speed in kilometers per hour (KMH).
+ Forecast minimum wind speed in kilometers per hour (KMH).
  */
 @property (nonatomic, assign) CGFloat windSpeedMinKMH;
+
+/**
+ Forecast maximum wind speed in knots (KTS).
+ */
+@property (nonatomic, assign) CGFloat windSpeedMaxKTS;
+
+/**
+ Forecast maximum wind speed in miles per hour (MPH).
+ */
+@property (nonatomic, assign) CGFloat windSpeedMaxMPH;
+
+/**  Forecast maximum wind speed in kilometers per hour (KMH).
+ */
+@property (nonatomic, assign) CGFloat windSpeedMaxKMH;
 
 /**
  The wind speed range rounded to the nearest interval of 5 miles per hour above and below the forecasted value.
@@ -242,12 +312,27 @@ typedef NSDictionary<NSString *, id> *AWFForecastWeatherCodedItem;
 @property (nonatomic, readonly, nullable) NSString *windSpeedRangeKTS;
 
 /**
- Forecasted cardinal wind direction (e.g., N, E, S, W).
+ Forecast wind gust speed in knots (KTS).
+ */
+@property (nonatomic, assign) CGFloat windGustKTS;
+
+/**
+ Forecast wind gust speed in miles per hour (MPH).
+ */
+@property (nonatomic, assign) CGFloat windGustMPH;
+
+/**
+ Forecast wind gust speed in kilometers per hour (KMH).
+ */
+@property (nonatomic, assign) CGFloat windGustKMH;
+
+/**
+ Forecast cardinal wind direction (e.g., N, E, S, W).
  */
 @property (nonatomic, copy, nullable) NSString *windDirection;
 
 /**
- Forecasted wind direction in degrees (0-359, 0=North).
+ Forecast wind direction in degrees (0-359, 0=North).
  */
 @property (nonatomic, assign) CGFloat windDirectionDEG;
 
@@ -272,14 +357,128 @@ typedef NSDictionary<NSString *, id> *AWFForecastWeatherCodedItem;
 @property (nonatomic, assign) CGFloat windDirMaxDEG;
 
 /**
- Forecasted barometric pressure in inches of mercury.
+ Forecast cardinal wind direction (e.g., N, E, S, W) at a height of 80 meters.
+ */
+@property (nonatomic, copy, nullable) NSString *windDir80m;
+
+/**
+ Forecast wind direction in degrees (0-359, 0=North) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windDir80mDEG;
+
+/**
+ Cardinal wind direction at the time of the forecasted minimum wind speed at a height of 80 meters.
+ */
+@property (nonatomic, copy, nullable) NSString *windDirMin80m;
+
+/**
+ Wind direction in degrees at the time of the forecast minimum wind speed at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windDirMin80mDEG;
+
+/**
+ Cardinal wind direction at the time of the forecasted maximum wind speed at a height of 80 meters.
+ */
+@property (nonatomic, copy, nullable) NSString *windDirMax80m;
+
+/**
+ Wind direction in degrees at the time of the forecast maximum wind speed at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windDirMax80mDEG;
+
+/**
+ Forecast wind speed in knots (KTS) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeed80mKTS;
+
+/**
+ Forecast wind speed in miles per hour (MPH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeed80mMPH;
+
+/**
+ Forecast wind speed in kilometers per hour (KMH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeed80mKMH;
+
+/**
+ Forecast minimum wind speed in knots (KTS) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeedMin80mKTS;
+
+/**
+ Forecast minimum wind speed in miles per hour (MPH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeedMin80mMPH;
+
+/**
+ Forecast minimum wind speed in kilometers per hour (KMH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeedMin80mKMH;
+
+/**
+ Forecast maximum wind speed in knots (KTS) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeedMax80mKTS;
+
+/**
+ Forecast maximum wind speed in miles per hour (MPH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeedMax80mMPH;
+
+/**  Forecast maximum wind speed in kilometers per hour (KMH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windSpeedMax80mKMH;
+
+/**
+ Forecast wind gust speed in knots (KTS) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windGust80mKTS;
+
+/**
+ Forecast wind gust speed in miles per hour (MPH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windGust80mMPH;
+
+/**
+ Forecast wind gust speed in kilometers per hour (KMH) at a height of 80 meters.
+ */
+@property (nonatomic, assign) CGFloat windGust80mKMH;
+
+/**
+ Forecast barometric pressure in inches of mercury.
  */
 @property (nonatomic, assign) CGFloat pressureIN;
 
 /**
- Forecasted barometric pressure in millibars.
+ Forecast barometric pressure in millibars.
  */
 @property (nonatomic, assign) CGFloat pressureMB;
+
+/**
+ Forecast visibility for the period in kilometers.
+ */
+@property (nonatomic, assign) CGFloat visibilityKM;
+
+/**
+ Forecast visibility for the period in miles.
+ */
+@property (nonatomic, assign) CGFloat visibilityMI;
+
+/**
+ Estimated forecast solar radiation for the period.
+ */
+@property (nonatomic, assign) CGFloat solarRadiationWM2;
+
+/**
+ Minimum estimated forecast solar radiation for the period.
+ */
+@property (nonatomic, assign) CGFloat solarRadiationMinWM2;
+
+/**
+ Maximum estimated forecast solar radation for the period.
+ */
+@property (nonatomic, assign) CGFloat solarRadiationMaxWM2;
 
 /**
  GMT date of the sunrise for the period.
@@ -295,5 +494,13 @@ typedef NSDictionary<NSString *, id> *AWFForecastWeatherCodedItem;
  Whether or not the period is during the day (between sunrise and sunset times).
  */
 @property (nonatomic, assign) BOOL isDay;
+
+/** Deprecated Properties */
+@property (nonatomic, assign) CGFloat maxTempF;
+@property (nonatomic, assign) CGFloat maxTempC;
+@property (nonatomic, assign) CGFloat minTempF;
+@property (nonatomic, assign) CGFloat minTempC;
+@property (nonatomic, assign) CGFloat avgTempF;
+@property (nonatomic, assign) CGFloat avgTempC;
 
 @end

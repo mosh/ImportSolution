@@ -189,6 +189,7 @@ extern NSString * const AWFDateFormatTimeZoneLocation;
 - (NSString *)awf_formattedDateWithFormat:(NSString *)format timeZone:(NSTimeZone *)timeZone;
 - (NSString *)awf_formattedDateWithFormat:(NSString *)format locale:(NSLocale *)locale;
 - (NSString *)awf_formattedDateWithFormat:(NSString *)format timeZone:(NSTimeZone *)timeZone locale:(NSLocale *)locale;
+- (NSString *)awf_formattedGMTDateIncludingSeconds:(BOOL)includeSeconds;
 - (NSString *)awf_dateStringRelativeToNowUsingInterval:(NSTimeInterval)interval;
 - (NSString *)awf_dateStringRelativeToDate:(NSDate *)date usingInterval:(NSTimeInterval)interval;
 - (NSString *)awf_dayNameRelativeToNow:(BOOL)includingNight;

@@ -7,13 +7,14 @@
 //
 
 #import <AerisMapKit/AWFPolygonStyle.h>
+#import <AerisMapKit/AWFGroupedStyle.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 /**
  An `AWFConvectiveOutlookPolygonStyle` object provides the style specifications to be used for a convective outlook polygon's representation on a map.
  */
-@interface AWFConvectiveOutlookPolygonStyle : AWFPolygonStyle
+@interface AWFConvectiveOutlookPolygonStyle : AWFPolygonStyle <AWFGroupedStyle>
 
 @end
 

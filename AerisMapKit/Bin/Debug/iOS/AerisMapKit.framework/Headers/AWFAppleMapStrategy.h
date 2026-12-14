@@ -76,19 +76,25 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, nonatomic, strong) AWFMKAnimationContainerView *animationContainerView;
 
 /**
- The map view's delegate.
- 
- Setting this value does not change the primary `MKMapViewDelegate` associated with the map view. Delegate events are forwarded to the delegate 
- assigned by this value. The strategy must remain the only delegate to the map view assocated with this strategy.
- */
-@property (nonatomic, unsafe_unretained, nullable) id<MKMapViewDelegate> mapViewDelegate;
-
-/**
  The receiver's delegate.
  
  The delegate should implement the methods of the `AWFMapStrategyDelegate` protocol.
  */
-@property (nonatomic, unsafe_unretained, nullable) id<AWFMapStrategyDelegate> delegate;
+@property (nonatomic, weak, nullable) id<AWFMapStrategyDelegate> delegate;
+
+/**
+ Returns the default annotation view for the specified annotation as configured and styled by the SDK.
+
+ @param annotation Annotation to return the default MKAnnotationView for
+ */
+- (MKAnnotationView *)defaultAnnotationViewForAnnotation:(id<MKAnnotation>)annotation;
+
+/**
+ Returns the default overlay renderer for the specified overlay as configured and styled by the SDK.
+
+ @param overlay Overlay to return the MKOverlayRenderer or layer for
+ */
+- (MKOverlayRenderer *)defaultRendererForOverlay:(id<MKOverlay>)overlay;
 
 @end
 

@@ -1,1346 +1,1763 @@
 namespace AerisCoreUI;
 
+// This code file is automatically generated to show the contents of 
+// AerisCoreUI.fx, and is not meant to be compiled.
+// 
 // Import of AerisCoreUI (1.0)
 // Frameworks: AerisCoreUI
 // Targets: arm64
-// Dep fx:rtl, AerisCore, UIKit, QuartzCore, Foundation, CoreGraphics, CoreFoundation
-// Dep libs:
 // Platform: iOS
+// Dependencies (.fx): rtl, AerisCore, UIKit, QuartzCore, Foundation, CoreGraphics, CoreFoundation
 // 
 
 type
-  AerisCoreUI.AWFArcEdge = enum ([NonSwiftOnly] AWFArcEdgeInner = 0, [NonSwiftOnly] Inner = 0, [SwiftOnly] inner = 0, [NonSwiftOnly] AWFArcEdgeOuter = 1, [NonSwiftOnly] Outer = 1, [SwiftOnly] outer = 1);
+  __enum_AWFArcEdge = public enum ([NonSwiftOnly] AWFArcEdgeInner = 0, 
+                                  [NonSwiftOnly] Inner = 0, 
+                                  [SwiftOnly] inner = 0, 
+                                  [NonSwiftOnly] AWFArcEdgeOuter = 1, 
+                                  [NonSwiftOnly] Outer = 1, 
+                                  [SwiftOnly] outer = 1);
 
-  AerisCoreUI.AWFArcSide = enum ([NonSwiftOnly] AWFArcSideStart = 0, [NonSwiftOnly] Start = 0, [SwiftOnly] start = 0, [NonSwiftOnly] AWFArcSideEnd = 1, [NonSwiftOnly] &End = 1, [SwiftOnly] &end = 1);
+  __enum_AWFArcSide = public enum ([NonSwiftOnly] AWFArcSideStart = 0, 
+                                  [NonSwiftOnly] Start = 0, 
+                                  [SwiftOnly] start = 0, 
+                                  [NonSwiftOnly] AWFArcSideEnd = 1, 
+                                  [NonSwiftOnly] &End = 1, 
+                                  [SwiftOnly] &end = 1);
 
-  AerisCoreUI.AWFArcLayer = class(CALayer)
-  private
+  __enum_AWFDeviceFamily = public enum ([NonSwiftOnly] AWFDeviceFamilyUnknown = 0, 
+                                        [NonSwiftOnly] FamilyUnknown = 0, 
+                                        [SwiftOnly] familyUnknown = 0, 
+                                        [NonSwiftOnly] AWFDeviceFamilyiPhone = 1, 
+                                        [NonSwiftOnly] FamilyiPhone = 1, 
+                                        [SwiftOnly] familyiPhone = 1, 
+                                        [NonSwiftOnly] AWFDeviceFamilyiPod = 2, 
+                                        [NonSwiftOnly] FamilyiPod = 2, 
+                                        [SwiftOnly] familyiPod = 2, 
+                                        [NonSwiftOnly] AWFDeviceFamilyiPad = 3, 
+                                        [NonSwiftOnly] FamilyiPad = 3, 
+                                        [SwiftOnly] familyiPad = 3, 
+                                        [NonSwiftOnly] AWFDeviceFamilyAppleTV = 4, 
+                                        [NonSwiftOnly] FamilyAppleTV = 4, 
+                                        [SwiftOnly] familyAppleTV = 4, 
+                                        [NonSwiftOnly] AWFDeviceFamilyAppleWatch = 5, 
+                                        [NonSwiftOnly] FamilyAppleWatch = 5, 
+                                        [SwiftOnly] familyAppleWatch = 5);
 
-    property startAngle: CGFloat; public;
+  __enum_AWFDevicePlatform = public enum ([NonSwiftOnly] AWFDevicePlatformUnknown = 0, 
+                                          [NonSwiftOnly] PlatformUnknown = 0, 
+                                          [SwiftOnly] platformUnknown = 0, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone1G = 1, 
+                                          [NonSwiftOnly] PlatformIPhone1G = 1, 
+                                          [SwiftOnly] platformIPhone1G = 1, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone3G = 2, 
+                                          [NonSwiftOnly] PlatformIPhone3G = 2, 
+                                          [SwiftOnly] platformIPhone3G = 2, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone3GS = 3, 
+                                          [NonSwiftOnly] PlatformIPhone3GS = 3, 
+                                          [SwiftOnly] platformIPhone3GS = 3, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone4 = 4, 
+                                          [NonSwiftOnly] PlatformIPhone4 = 4, 
+                                          [SwiftOnly] platformIPhone4 = 4, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone4S = 5, 
+                                          [NonSwiftOnly] PlatformIPhone4S = 5, 
+                                          [SwiftOnly] platformIPhone4S = 5, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone5 = 6, 
+                                          [NonSwiftOnly] PlatformIPhone5 = 6, 
+                                          [SwiftOnly] platformIPhone5 = 6, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone5S = 7, 
+                                          [NonSwiftOnly] PlatformIPhone5S = 7, 
+                                          [SwiftOnly] platformIPhone5S = 7, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone5C = 8, 
+                                          [NonSwiftOnly] PlatformIPhone5C = 8, 
+                                          [SwiftOnly] platformIPhone5C = 8, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone6 = 9, 
+                                          [NonSwiftOnly] PlatformIPhone6 = 9, 
+                                          [SwiftOnly] platformIPhone6 = 9, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone6Plus = 10, 
+                                          [NonSwiftOnly] PlatformIPhone6Plus = 10, 
+                                          [SwiftOnly] platformIPhone6Plus = 10, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone6S = 11, 
+                                          [NonSwiftOnly] PlatformIPhone6S = 11, 
+                                          [SwiftOnly] platformIPhone6S = 11, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPhone6SPlus = 12, 
+                                          [NonSwiftOnly] PlatformIPhone6SPlus = 12, 
+                                          [SwiftOnly] platformIPhone6SPlus = 12, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPad1 = 13, 
+                                          [NonSwiftOnly] PlatformIPad1 = 13, 
+                                          [SwiftOnly] platformIPad1 = 13, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPad2 = 14, 
+                                          [NonSwiftOnly] PlatformIPad2 = 14, 
+                                          [SwiftOnly] platformIPad2 = 14, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPad3 = 15, 
+                                          [NonSwiftOnly] PlatformIPad3 = 15, 
+                                          [SwiftOnly] platformIPad3 = 15, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPad4 = 16, 
+                                          [NonSwiftOnly] PlatformIPad4 = 16, 
+                                          [SwiftOnly] platformIPad4 = 16, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPadAir = 17, 
+                                          [NonSwiftOnly] PlatformIPadAir = 17, 
+                                          [SwiftOnly] platformIPadAir = 17, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPadAir2 = 18, 
+                                          [NonSwiftOnly] PlatformIPadAir2 = 18, 
+                                          [SwiftOnly] platformIPadAir2 = 18, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPadPro = 19, 
+                                          [NonSwiftOnly] PlatformIPadPro = 19, 
+                                          [SwiftOnly] platformIPadPro = 19, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPadMini1 = 20, 
+                                          [NonSwiftOnly] PlatformIPadMini1 = 20, 
+                                          [SwiftOnly] platformIPadMini1 = 20, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPadMini2 = 21, 
+                                          [NonSwiftOnly] PlatformIPadMini2 = 21, 
+                                          [SwiftOnly] platformIPadMini2 = 21, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPadMini3 = 22, 
+                                          [NonSwiftOnly] PlatformIPadMini3 = 22, 
+                                          [SwiftOnly] platformIPadMini3 = 22, 
+                                          [NonSwiftOnly] AWFDevicePlatformiPadMini4 = 23, 
+                                          [NonSwiftOnly] PlatformiPadMini4 = 23, 
+                                          [SwiftOnly] platformiPadMini4 = 23, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPod1G = 24, 
+                                          [NonSwiftOnly] PlatformIPod1G = 24, 
+                                          [SwiftOnly] platformIPod1G = 24, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPod2G = 25, 
+                                          [NonSwiftOnly] PlatformIPod2G = 25, 
+                                          [SwiftOnly] platformIPod2G = 25, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPod3G = 26, 
+                                          [NonSwiftOnly] PlatformIPod3G = 26, 
+                                          [SwiftOnly] platformIPod3G = 26, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPod4G = 27, 
+                                          [NonSwiftOnly] PlatformIPod4G = 27, 
+                                          [SwiftOnly] platformIPod4G = 27, 
+                                          [NonSwiftOnly] AWFDevicePlatformIPod5G = 28, 
+                                          [NonSwiftOnly] PlatformIPod5G = 28, 
+                                          [SwiftOnly] platformIPod5G = 28, 
+                                          [NonSwiftOnly] AWFDevicePlatformAppleWatch = 29, 
+                                          [NonSwiftOnly] PlatformAppleWatch = 29, 
+                                          [SwiftOnly] platformAppleWatch = 29, 
+                                          [NonSwiftOnly] AWFDevicePlatformSimulator = 30, 
+                                          [NonSwiftOnly] PlatformSimulator = 30, 
+                                          [SwiftOnly] platformSimulator = 30);
 
-    property endAngle: CGFloat; public;
+  __enum_AWFEasing = public enum ([NonSwiftOnly] AWFEasingLinear = 0, 
+                                  [NonSwiftOnly] Linear = 0, 
+                                  [SwiftOnly] linear = 0, 
+                                  [NonSwiftOnly] AWFEasingIn = 1, 
+                                  [NonSwiftOnly] &In = 1, 
+                                  [SwiftOnly] &in = 1, 
+                                  [NonSwiftOnly] AWFEasingOut = 2, 
+                                  [NonSwiftOnly] &Out = 2, 
+                                  [SwiftOnly] &out = 2, 
+                                  [NonSwiftOnly] AWFEasingInOut = 3, 
+                                  [NonSwiftOnly] InOut = 3, 
+                                  [SwiftOnly] inOut = 3, 
+                                  [NonSwiftOnly] AWFEasingInQuad = 4, 
+                                  [NonSwiftOnly] InQuad = 4, 
+                                  [SwiftOnly] inQuad = 4, 
+                                  [NonSwiftOnly] AWFEasingOutQuad = 5, 
+                                  [NonSwiftOnly] OutQuad = 5, 
+                                  [SwiftOnly] outQuad = 5, 
+                                  [NonSwiftOnly] AWFEasingInOutQuad = 6, 
+                                  [NonSwiftOnly] InOutQuad = 6, 
+                                  [SwiftOnly] inOutQuad = 6, 
+                                  [NonSwiftOnly] AWFEasingInCubic = 7, 
+                                  [NonSwiftOnly] InCubic = 7, 
+                                  [SwiftOnly] inCubic = 7, 
+                                  [NonSwiftOnly] AWFEasingOutCubic = 8, 
+                                  [NonSwiftOnly] OutCubic = 8, 
+                                  [SwiftOnly] outCubic = 8, 
+                                  [NonSwiftOnly] AWFEasingInOutCubic = 9, 
+                                  [NonSwiftOnly] InOutCubic = 9, 
+                                  [SwiftOnly] inOutCubic = 9, 
+                                  [NonSwiftOnly] AWFEasingInQuartic = 10, 
+                                  [NonSwiftOnly] InQuartic = 10, 
+                                  [SwiftOnly] inQuartic = 10, 
+                                  [NonSwiftOnly] AWFEasingOutQuartic = 11, 
+                                  [NonSwiftOnly] OutQuartic = 11, 
+                                  [SwiftOnly] outQuartic = 11, 
+                                  [NonSwiftOnly] AWFEasingInOutQuartic = 12, 
+                                  [NonSwiftOnly] InOutQuartic = 12, 
+                                  [SwiftOnly] inOutQuartic = 12, 
+                                  [NonSwiftOnly] AWFEasingInQuintic = 13, 
+                                  [NonSwiftOnly] InQuintic = 13, 
+                                  [SwiftOnly] inQuintic = 13, 
+                                  [NonSwiftOnly] AWFEasingOutQuintic = 14, 
+                                  [NonSwiftOnly] OutQuintic = 14, 
+                                  [SwiftOnly] outQuintic = 14, 
+                                  [NonSwiftOnly] AWFEasingInOutQuintic = 15, 
+                                  [NonSwiftOnly] InOutQuintic = 15, 
+                                  [SwiftOnly] inOutQuintic = 15, 
+                                  [NonSwiftOnly] AWFEasingInSine = 16, 
+                                  [NonSwiftOnly] InSine = 16, 
+                                  [SwiftOnly] inSine = 16, 
+                                  [NonSwiftOnly] AWFEasingOutSine = 17, 
+                                  [NonSwiftOnly] OutSine = 17, 
+                                  [SwiftOnly] outSine = 17, 
+                                  [NonSwiftOnly] AWFEasingInOutSine = 18, 
+                                  [NonSwiftOnly] InOutSine = 18, 
+                                  [SwiftOnly] inOutSine = 18, 
+                                  [NonSwiftOnly] AWFEasingInExponential = 19, 
+                                  [NonSwiftOnly] InExponential = 19, 
+                                  [SwiftOnly] inExponential = 19, 
+                                  [NonSwiftOnly] AWFEasingOutExponential = 20, 
+                                  [NonSwiftOnly] OutExponential = 20, 
+                                  [SwiftOnly] outExponential = 20, 
+                                  [NonSwiftOnly] AWFEasingInOutExponential = 21, 
+                                  [NonSwiftOnly] InOutExponential = 21, 
+                                  [SwiftOnly] inOutExponential = 21, 
+                                  [NonSwiftOnly] AWFEasingInCircular = 22, 
+                                  [NonSwiftOnly] InCircular = 22, 
+                                  [SwiftOnly] inCircular = 22, 
+                                  [NonSwiftOnly] AWFEasingOutCircular = 23, 
+                                  [NonSwiftOnly] OutCircular = 23, 
+                                  [SwiftOnly] outCircular = 23, 
+                                  [NonSwiftOnly] AWFEasingInOutCircular = 24, 
+                                  [NonSwiftOnly] InOutCircular = 24, 
+                                  [SwiftOnly] inOutCircular = 24, 
+                                  [NonSwiftOnly] AWFEasingInElastic = 25, 
+                                  [NonSwiftOnly] InElastic = 25, 
+                                  [SwiftOnly] inElastic = 25, 
+                                  [NonSwiftOnly] AWFEasingOutElastic = 26, 
+                                  [NonSwiftOnly] OutElastic = 26, 
+                                  [SwiftOnly] outElastic = 26, 
+                                  [NonSwiftOnly] AWFEasingInOutElastic = 27, 
+                                  [NonSwiftOnly] InOutElastic = 27, 
+                                  [SwiftOnly] inOutElastic = 27, 
+                                  [NonSwiftOnly] AWFEasingInBack = 28, 
+                                  [NonSwiftOnly] InBack = 28, 
+                                  [SwiftOnly] inBack = 28, 
+                                  [NonSwiftOnly] AWFEasingOutBack = 29, 
+                                  [NonSwiftOnly] OutBack = 29, 
+                                  [SwiftOnly] outBack = 29, 
+                                  [NonSwiftOnly] AWFEasingInOutBack = 30, 
+                                  [NonSwiftOnly] InOutBack = 30, 
+                                  [SwiftOnly] inOutBack = 30, 
+                                  [NonSwiftOnly] AWFEasingInBounce = 31, 
+                                  [NonSwiftOnly] InBounce = 31, 
+                                  [SwiftOnly] inBounce = 31, 
+                                  [NonSwiftOnly] AWFEasingOutBounce = 32, 
+                                  [NonSwiftOnly] OutBounce = 32, 
+                                  [SwiftOnly] outBounce = 32, 
+                                  [NonSwiftOnly] AWFEasingInOutBounce = 33, 
+                                  [NonSwiftOnly] InOutBounce = 33, 
+                                  [SwiftOnly] inOutBounce = 33, 
+                                  [NonSwiftOnly] AWFEasingSwiftOut = 34, 
+                                  [NonSwiftOnly] SwiftOut = 34, 
+                                  [SwiftOnly] swiftOut = 34);
 
-    property strokeWidth: CGFloat; public;
+  __enum_AWFEdgeSwipeGestureRecognizerSide = public enum ([NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideLeft = 0, 
+                                                          [NonSwiftOnly] Left = 0, 
+                                                          [SwiftOnly] left = 0, 
+                                                          [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideRight = 1, 
+                                                          [NonSwiftOnly] Right = 1, 
+                                                          [SwiftOnly] right = 1, 
+                                                          [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideTop = 2, 
+                                                          [NonSwiftOnly] Top = 2, 
+                                                          [SwiftOnly] top = 2, 
+                                                          [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideBottom = 3, 
+                                                          [NonSwiftOnly] Bottom = 3, 
+                                                          [SwiftOnly] bottom = 3);
 
-    property thickness: CGFloat; public;
+  __enum_AWFGraphAxisOrientation = public enum ([NonSwiftOnly] AWFGraphAxisOrientationLeft = 0, 
+                                                [NonSwiftOnly] Left = 0, 
+                                                [SwiftOnly] left = 0, 
+                                                [NonSwiftOnly] AWFGraphAxisOrientationRight = 1, 
+                                                [NonSwiftOnly] Right = 1, 
+                                                [SwiftOnly] right = 1, 
+                                                [NonSwiftOnly] AWFGraphAxisOrientationBottom = 2, 
+                                                [NonSwiftOnly] Bottom = 2, 
+                                                [SwiftOnly] bottom = 2, 
+                                                [NonSwiftOnly] AWFGraphAxisOrientationTop = 3, 
+                                                [NonSwiftOnly] Top = 3, 
+                                                [SwiftOnly] top = 3);
 
-    property fillColor: nullable UIColor; public;
+  __enum_AWFGraphAxisType = public enum (AWFGraphAxisTypeX = 0, X = 0, AWFGraphAxisTypeY = 1, Y = 1);
 
-    property strokeColor: nullable UIColor; public;
+  __enum_AWFGraphCalloutArrowDirection = public enum ([NonSwiftOnly] AWFGraphCalloutArrowDirectionUp = 1, 
+                                                      [NonSwiftOnly] Up = 1, 
+                                                      [SwiftOnly] up = 1, 
+                                                      [NonSwiftOnly] AWFGraphCalloutArrowDirectionDown = 2, 
+                                                      [NonSwiftOnly] Down = 2, 
+                                                      [SwiftOnly] down = 2, 
+                                                      [NonSwiftOnly] AWFGraphCalloutArrowDirectionLeft = 4, 
+                                                      [NonSwiftOnly] Left = 4, 
+                                                      [SwiftOnly] left = 4, 
+                                                      [NonSwiftOnly] AWFGraphCalloutArrowDirectionRight = 8, 
+                                                      [NonSwiftOnly] Right = 8, 
+                                                      [SwiftOnly] right = 8, 
+                                                      [NonSwiftOnly] AWFGraphCalloutArrowDirectionHorizontal = 12, 
+                                                      [NonSwiftOnly] Horizontal = 12, 
+                                                      [SwiftOnly] horizontal = 12, 
+                                                      [NonSwiftOnly] AWFGraphCalloutArrowDirectionVertical = 3, 
+                                                      [NonSwiftOnly] Vertical = 3, 
+                                                      [SwiftOnly] vertical = 3);
 
-    property innerShadowColor: nullable UIColor; public;
+  __enum_AWFGraphRendererType = public enum ([NonSwiftOnly] AWFGraphRendererTypeLine = 0, 
+                                            [NonSwiftOnly] Line = 0, 
+                                            [SwiftOnly] line = 0, 
+                                            [NonSwiftOnly] AWFGraphRendererTypeBar = 1, 
+                                            [NonSwiftOnly] Bar = 1, 
+                                            [SwiftOnly] bar = 1);
 
-    property innerShadowRadius: CGFloat; public;
+  __enum_AWFIcon = public enum ([NonSwiftOnly] AWFIconPlay = 0, 
+                                [NonSwiftOnly] Play = 0, 
+                                [SwiftOnly] play = 0, 
+                                [NonSwiftOnly] AWFIconStop = 1, 
+                                [NonSwiftOnly] Stop = 1, 
+                                [SwiftOnly] stop = 1);
 
-    property innerShadowOpacity: CGFloat; public;
+  __enum_AWFSeriesModifier = public enum ([NonSwiftOnly] AWFSeriesModifierNone = 0, 
+                                          [NonSwiftOnly] None = 0, 
+                                          [SwiftOnly] none = 0, 
+                                          [NonSwiftOnly] AWFSeriesModifierSum = 1, 
+                                          [NonSwiftOnly] Sum = 1, 
+                                          [SwiftOnly] sum = 1);
 
-    property shouldAnimate: BOOL; public;
+  __enum_AWFTooltipAnimationType = public enum ([NonSwiftOnly] AWFTooltipAnimationTypeFade = 0, 
+                                                [NonSwiftOnly] Fade = 0, 
+                                                [SwiftOnly] fade = 0);
 
+  __enum_AWFTooltipArrowDirection = public enum ([NonSwiftOnly] AWFTooltipArrowDirectionUp = 1, 
+                                                [NonSwiftOnly] Up = 1, 
+                                                [SwiftOnly] up = 1, 
+                                                [NonSwiftOnly] AWFTooltipArrowDirectionDown = 2, 
+                                                [NonSwiftOnly] Down = 2, 
+                                                [SwiftOnly] down = 2, 
+                                                [NonSwiftOnly] AWFTooltipArrowDirectionLeft = 4, 
+                                                [NonSwiftOnly] Left = 4, 
+                                                [SwiftOnly] left = 4, 
+                                                [NonSwiftOnly] AWFTooltipArrowDirectionRight = 8, 
+                                                [NonSwiftOnly] Right = 8, 
+                                                [SwiftOnly] right = 8, 
+                                                [NonSwiftOnly] AWFTooltipArrowDirectionHorizontal = 12, 
+                                                [NonSwiftOnly] Horizontal = 12, 
+                                                [SwiftOnly] horizontal = 12, 
+                                                [NonSwiftOnly] AWFTooltipArrowDirectionVertical = 3, 
+                                                [NonSwiftOnly] Vertical = 3, 
+                                                [SwiftOnly] vertical = 3, 
+                                                [NonSwiftOnly] AWFTooltipArrowDirectionAny = 15, 
+                                                [NonSwiftOnly] Any = 15, 
+                                                [SwiftOnly] any = 15);
+
+  __enum_AWFValueType = public enum ([NonSwiftOnly] AWFValueTypeNumber = 0, 
+                                    [NonSwiftOnly] Number = 0, 
+                                    [SwiftOnly] number = 0, 
+                                    [NonSwiftOnly] AWFValueTypePoint = 1, 
+                                    [NonSwiftOnly] Point = 1, 
+                                    [SwiftOnly] point = 1, 
+                                    [NonSwiftOnly] AWFValueTypeSize = 2, 
+                                    [NonSwiftOnly] Size = 2, 
+                                    [SwiftOnly] size = 2, 
+                                    [NonSwiftOnly] AWFValueTypeRect = 3, 
+                                    [NonSwiftOnly] Rect = 3, 
+                                    [SwiftOnly] rect = 3, 
+                                    [NonSwiftOnly] AWFValueTypeAffineTransform = 4, 
+                                    [NonSwiftOnly] AffineTransform = 4, 
+                                    [SwiftOnly] affineTransform = 4, 
+                                    [NonSwiftOnly] AWFValueTypeTransform3D = 5, 
+                                    [NonSwiftOnly] Transform3D = 5, 
+                                    [SwiftOnly] transform3D = 5, 
+                                    [NonSwiftOnly] AWFValueTypeUnknown = 6, 
+                                    [NonSwiftOnly] Unknown = 6, 
+                                    [SwiftOnly] unknown = 6);
+
+  __Global = public class
+  public
+    class method AWFRectMakeFromSize(width: CoreFoundation.CGFloat; height: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetOriginX(rect: CoreFoundation.CGRect; xOrigin: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetOriginY(rect: CoreFoundation.CGRect; yOrigin: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetOrigin(rect: CoreFoundation.CGRect; origin: CoreFoundation.CGPoint): CoreFoundation.CGRect;
+    class method AWFRectSetMaxX(rect: CoreFoundation.CGRect; maxX: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetMaxY(rect: CoreFoundation.CGRect; maxY: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetCenterX(rect: CoreFoundation.CGRect; centerX: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetCenterY(rect: CoreFoundation.CGRect; centerY: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetWidth(rect: CoreFoundation.CGRect; width: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetHeight(rect: CoreFoundation.CGRect; height: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectSetSize(rect: CoreFoundation.CGRect; size: CoreFoundation.CGSize): CoreFoundation.CGRect;
+    class method AWFRectStretchWidth(rect: CoreFoundation.CGRect; widthDiff: CoreFoundation.CGFloat; fromCenter: rtl.BOOL): CoreFoundation.CGRect;
+    class method AWFRectStretchHeight(rect: CoreFoundation.CGRect; heightDiff: CoreFoundation.CGFloat; fromCenter: rtl.BOOL): CoreFoundation.CGRect;
+    class method AWFRectShiftOriginX(rect: CoreFoundation.CGRect; shiftX: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectShiftOriginY(rect: CoreFoundation.CGRect; shiftY: CoreFoundation.CGFloat): CoreFoundation.CGRect;
+    class method AWFRectCenteredInRect(rect: CoreFoundation.CGRect; targetRect: CoreFoundation.CGRect): CoreFoundation.CGRect;
+    class method AWFRectFromPoints(point1: CoreFoundation.CGPoint; point2: CoreFoundation.CGPoint): CoreFoundation.CGRect;
+    class method CGPointGetMidpoint(point1: CoreFoundation.CGPoint; point2: CoreFoundation.CGPoint): CoreFoundation.CGPoint;
+    class method CGPointCentroidOfPoints(points: Foundation.NSArray<RemObjects.Oxygene.System.id>): CoreFoundation.CGPoint;
+    class method CGPointGetDistance(point1: CoreFoundation.CGPoint; point2: CoreFoundation.CGPoint): CoreFoundation.CGFloat;
+    class method AWFPointGetAngle(point1: CoreFoundation.CGPoint; point2: CoreFoundation.CGPoint): CoreFoundation.CGFloat;
+    class var AWFColorStopNilValue: CoreFoundation.CGFloat;
+    class var AWFGraphSeriesRangeZero: AWFGraphSeriesRange;
+    class var AWFGraphSeriesDomainZero: AWFGraphSeriesDomain;
+    class method AWFGraphSeriesRangeMake(min: CoreFoundation.CGFloat; max: CoreFoundation.CGFloat): AWFGraphSeriesRange;
+    class method AWFGraphSeriesRangeIsEmpty(range: AWFGraphSeriesRange): rtl.BOOL;
+    class method AWFGraphSeriesDomainMake(xMin: CoreFoundation.CGFloat; xMax: CoreFoundation.CGFloat; yMin: CoreFoundation.CGFloat; yMax: CoreFoundation.CGFloat): AWFGraphSeriesDomain;
+    class method AWFGraphSeriesDomainIsEmpty(domain: AWFGraphSeriesDomain): rtl.BOOL;
+    class var AWFGraphCalloutValueKey: Foundation.NSString;
+    class var AWFGraphCalloutNameKey: Foundation.NSString;
+    class var AWFGraphCalloutColorKey: Foundation.NSString;
+  end;
+
+  AerisCoreUICategory = public extension class(QuartzCore.CALayer)
+  public
+    method awf_addAnimation(animation: QuartzCore.CAAnimation) forKey(key: nullable Foundation.NSString); virtual;
+  end;
+
+  AWFArcEdge = public enum ([NonSwiftOnly] AWFArcEdgeInner = 0, 
+                            [NonSwiftOnly] Inner = 0, 
+                            [SwiftOnly] inner = 0, 
+                            [NonSwiftOnly] AWFArcEdgeOuter = 1, 
+                            [NonSwiftOnly] Outer = 1, 
+                            [SwiftOnly] outer = 1);
+
+  AWFArcLayer = public class(QuartzCore.CALayer)
+  public
+    property startAngle: CoreFoundation.CGFloat read write;
+    property endAngle: CoreFoundation.CGFloat read write;
+    property strokeWidth: CoreFoundation.CGFloat read write;
+    property thickness: CoreFoundation.CGFloat read write;
+    property fillColor: nullable UIKit.UIColor read write;
+    property strokeColor: nullable UIKit.UIColor read write;
+    property innerShadowColor: nullable UIKit.UIColor read write;
+    property innerShadowRadius: CoreFoundation.CGFloat read write;
+    property innerShadowOpacity: CoreFoundation.CGFloat read write;
+    property shouldAnimate: rtl.BOOL read write;
     [NonSwiftOnly]
-    method pointForArcEdge(edge: AerisCoreUI.AWFArcEdge) side(side: AerisCoreUI.AWFArcSide): CGPoint; public;
+    method pointForArcEdge(edge: AWFArcEdge) side(side: AWFArcSide): CoreFoundation.CGPoint; virtual;
     [Alias]
     [SwiftOnly]
-    method point(edge: AerisCoreUI.AWFArcEdge) side(side: AerisCoreUI.AWFArcSide): CGPoint; public;
+    method point(edge: AWFArcEdge) side(side: AWFArcSide): CoreFoundation.CGPoint; virtual;
     [NonSwiftOnly]
-    method pointForArcAngle(angle: CGFloat) edge(edge: AerisCoreUI.AWFArcEdge) radiusOffset(offset: CGFloat): CGPoint; public;
+    method pointForArcAngle(angle: CoreFoundation.CGFloat) edge(edge: AWFArcEdge) radiusOffset(offset: CoreFoundation.CGFloat): CoreFoundation.CGPoint; virtual;
     [Alias]
     [SwiftOnly]
-    method point(angle: CGFloat) edge(edge: AerisCoreUI.AWFArcEdge) radiusOffset(offset: CGFloat): CGPoint; public;
-    property fill: nullable UIColor; public;
-
-    property stroke: nullable UIColor; public;
-
-
+    method point(angle: CoreFoundation.CGFloat) edge(edge: AWFArcEdge) radiusOffset(offset: CoreFoundation.CGFloat): CoreFoundation.CGPoint; virtual;
+    property fill: nullable UIKit.UIColor read write;
+    property stroke: nullable UIKit.UIColor read write;
   end;
 
-  AerisCoreUI.AWFCircularProgressView = class(UIView)
-  private
+  AWFArcSide = public enum ([NonSwiftOnly] AWFArcSideStart = 0, 
+                            [NonSwiftOnly] Start = 0, 
+                            [SwiftOnly] start = 0, 
+                            [NonSwiftOnly] AWFArcSideEnd = 1, 
+                            [NonSwiftOnly] &End = 1, 
+                            [SwiftOnly] &end = 1);
 
-    property progress: CGFloat; public;
-
-    property progressColor: nullable UIColor; public;
-
-    property fillColor: nullable UIColor; public;
-
-    property strokeColor: nullable UIColor; public;
-
-    property strokeWidth: CGFloat; public;
-
-    method setProgress(progress: CGFloat) animated(animated: BOOL); public;
-    property fill: nullable UIColor; public;
-
-    property stroke: nullable UIColor; public;
-
-
+  AWFBarGraphRenderer = public class(AWFGraphRenderer)
+  public
+    property barSpacing: CoreFoundation.CGFloat read write;
+    property intervalSpacing: CoreFoundation.CGFloat read write;
+    property stacked: rtl.BOOL read write;
+    method neededWidthPerInterval: CoreFoundation.CGFloat; virtual;
   end;
 
-  AerisCoreUI.AWFEdgeSwipeGestureRecognizerSide = enum ([NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideLeft = 0, [NonSwiftOnly] Left = 0, [SwiftOnly] left = 0, [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideRight = 1, [NonSwiftOnly] Right = 1, [SwiftOnly] right = 1, [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideTop = 2, [NonSwiftOnly] Top = 2, [SwiftOnly] top = 2, [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideBottom = 3, [NonSwiftOnly] Bottom = 3, [SwiftOnly] bottom = 3);
-
-  AerisCoreUI.AWFEdgeSwipeGestureRecognizer = class(UIPanGestureRecognizer)
-  private
-
-    property side: AerisCoreUI.AWFEdgeSwipeGestureRecognizerSide; public;
-
-    property minimumDistance: CGFloat; public;
-
-    property margin: CGFloat; public;
-
-
+  AWFCircularProgressView = public class(UIKit.UIView)
+  public
+    property progress: CoreFoundation.CGFloat read write;
+    property progressColor: nullable UIKit.UIColor read write;
+    property fillColor: nullable UIKit.UIColor read write;
+    property strokeColor: nullable UIKit.UIColor read write;
+    property strokeWidth: CoreFoundation.CGFloat read write;
+    method setProgress(progress: CoreFoundation.CGFloat) animated(animated: rtl.BOOL); virtual;
+    property fill: nullable UIKit.UIColor read write;
+    property stroke: nullable UIKit.UIColor read write;
   end;
 
-  AerisCoreUI.__Global = class
-  private
-
-    class method AWFRectMakeFromSize(width: CGFloat; height: CGFloat): CGRect; public;
-    class method AWFRectSetOriginX(rect: CGRect; xOrigin: CGFloat): CGRect; public;
-    class method AWFRectSetOriginY(rect: CGRect; yOrigin: CGFloat): CGRect; public;
-    class method AWFRectSetOrigin(rect: CGRect; origin: CGPoint): CGRect; public;
-    class method AWFRectSetMaxX(rect: CGRect; maxX: CGFloat): CGRect; public;
-    class method AWFRectSetMaxY(rect: CGRect; maxY: CGFloat): CGRect; public;
-    class method AWFRectSetCenterX(rect: CGRect; centerX: CGFloat): CGRect; public;
-    class method AWFRectSetCenterY(rect: CGRect; centerY: CGFloat): CGRect; public;
-    class method AWFRectSetWidth(rect: CGRect; width: CGFloat): CGRect; public;
-    class method AWFRectSetHeight(rect: CGRect; height: CGFloat): CGRect; public;
-    class method AWFRectSetSize(rect: CGRect; size: CGSize): CGRect; public;
-    class method AWFRectStretchWidth(rect: CGRect; widthDiff: CGFloat; fromCenter: BOOL): CGRect; public;
-    class method AWFRectStretchHeight(rect: CGRect; heightDiff: CGFloat; fromCenter: BOOL): CGRect; public;
-    class method AWFRectShiftOriginX(rect: CGRect; shiftX: CGFloat): CGRect; public;
-    class method AWFRectShiftOriginY(rect: CGRect; shiftY: CGFloat): CGRect; public;
-    class method AWFRectCenteredInRect(rect: CGRect; targetRect: CGRect): CGRect; public;
-    class method AWFRectFromPoints(point1: CGPoint; point2: CGPoint): CGRect; public;
-    class method CGPointGetMidpoint(point1: CGPoint; point2: CGPoint): CGPoint; public;
-    class method CGPointCentroidOfPoints(points: NSArray<id>): CGPoint; public;
-    class method CGPointGetDistance(point1: CGPoint; point2: CGPoint): CGFloat; public;
-    class method AWFPointGetAngle(point1: CGPoint; point2: CGPoint): CGFloat; public;
-    class var AWFColorStopNilValue: CGFloat; public;
-    class var AWFGraphSeriesRangeZero: AerisCoreUI.AWFGraphSeriesRange; public;
-    class var AWFGraphSeriesDomainZero: AerisCoreUI.AWFGraphSeriesDomain; public;
-    class method AWFGraphSeriesRangeMake(min: CGFloat; max: CGFloat): AerisCoreUI.AWFGraphSeriesRange; public;
-    class method AWFGraphSeriesRangeIsEmpty(range: AerisCoreUI.AWFGraphSeriesRange): BOOL; public;
-    class method AWFGraphSeriesDomainMake(xMin: CGFloat; xMax: CGFloat; yMin: CGFloat; yMax: CGFloat): AerisCoreUI.AWFGraphSeriesDomain; public;
-    class method AWFGraphSeriesDomainIsEmpty(domain: AerisCoreUI.AWFGraphSeriesDomain): BOOL; public;
-    class var AWFGraphCalloutValueKey: NSString; public;
-    class var AWFGraphCalloutNameKey: NSString; public;
-    class var AWFGraphCalloutColorKey: NSString; public;
-
-  end;
-
-  AerisCoreUI.AWFGradientView = class(UIView)
-  private
-
-    property topColor: nullable UIColor; public;
-
-    property bottomColor: nullable UIColor; public;
-
-    property colors: NSArray<id>; public;
-
-    property locations: NSArray<id>; public;
-
-
-  end;
-
-  AerisCoreUI.AWFShapeView = class(UIView)
-  private
-
-    property path: nullable UIBezierPath; public;
-
-    property fillColor: nullable UIColor; public;
-
-    property fillRule: nullable NSString; public;
-
-    property strokeColor: nullable UIColor; public;
-
-    property strokeStart: CGFloat; public;
-
-    property strokeEnd: CGFloat; public;
-
-    property lineWidth: CGFloat; public;
-
-    property miterLimit: CGFloat; public;
-
-    property lineCap: nullable NSString; public;
-
-    property lineJoin: nullable NSString; public;
-
-    property lineDashPhase: CGFloat; public;
-
-    property lineDashPattern: NSArray<id>; public;
-
-    property hitTestUsingPath: BOOL; public;
-
-    property fill: nullable UIColor; public;
-
-    property stroke: nullable UIColor; public;
-
-
-  end;
-
-  AerisCoreUI.AWFTooltipArrowDirection = enum ([NonSwiftOnly] AWFTooltipArrowDirectionUp = 1, [NonSwiftOnly] Up = 1, [SwiftOnly] up = 1, [NonSwiftOnly] AWFTooltipArrowDirectionDown = 2, [NonSwiftOnly] Down = 2, [SwiftOnly] down = 2, [NonSwiftOnly] AWFTooltipArrowDirectionLeft = 4, [NonSwiftOnly] Left = 4, [SwiftOnly] left = 4, [NonSwiftOnly] AWFTooltipArrowDirectionRight = 5, [NonSwiftOnly] Right = 5, [SwiftOnly] right = 5, [NonSwiftOnly] AWFTooltipArrowDirectionHorizontal = 6, [NonSwiftOnly] Horizontal = 6, [SwiftOnly] horizontal = 6, [NonSwiftOnly] AWFTooltipArrowDirectionVertical = 3, [NonSwiftOnly] Vertical = 3, [SwiftOnly] vertical = 3, [NonSwiftOnly] AWFTooltipArrowDirectionAny = 7, [NonSwiftOnly] Any = 7, [SwiftOnly] any = 7);
-
-  AerisCoreUI.AWFTooltipAnimationType = enum ([NonSwiftOnly] AWFTooltipAnimationTypeFade = 0, [NonSwiftOnly] Fade = 0, [SwiftOnly] fade = 0);
-
-  AerisCoreUI.AWFTooltip = class(UIView)
-  private
-
-    property title: nullable NSString; public;
-
-    property message: nullable NSString; public;
-
-    property maxWidth: CGFloat; public;
-
-    property titleTextAttributes: NSDictionary<id,id>; public;
-
-    property messageTextAttributes: NSDictionary<id,id>; public;
-
-    property backgroundFillColor: UIColor; public;
-
-    property cornerRadius: CGFloat; public;
-
-    property contentEdgeInsets: UIEdgeInsets; public;
-
-    property constrainedInsets: UIEdgeInsets; public;
-
-    property anchorSize: CGSize; public;
-
-    property anchorOffset: UIOffset; public;
-
-    property preferredArrowDirection: AerisCoreUI.AWFTooltipArrowDirection; public;
-
-    property tapToDismissEnabled: BOOL; public;
-
-    property tapAnywhereToDismissEnabled: BOOL; public;
-
+  AWFColorRamp = public class(Foundation.NSObject)
+  public
+    property stops: Foundation.NSArray<AWFColorStop> read;
+    property intervals: Foundation.NSArray<AWFColorRampInterval> read;
+    property totalIntervals: Foundation.NSInteger read;
+    property includeValueLabels: rtl.BOOL read write;
+    property colorIntervalRanges: Foundation.NSArray<AWFColorRampIntervalRange> read write;
+    property labelIntervalRanges: Foundation.NSArray<AWFColorRampIntervalRange> read write;
     [NonSwiftOnly]
-    method initWithTitle(title: nullable NSString) message(message: nullable NSString): instancetype; public;
+    method initWithColorStops(stops: Foundation.NSArray<AWFColorStop>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withTitle(title: nullable NSString) message(message: nullable NSString): instancetype; public;
+    class constructor withColorStops(stops: Foundation.NSArray<AWFColorStop>): RemObjects.Oxygene.System.instancetype;
+    method addStop(stop: AWFColorStop); virtual;
+    method addStops(stops: Foundation.NSArray<AWFColorStop>); virtual;
     [NonSwiftOnly]
-    method initWithMessage(message: nullable NSString): instancetype; public;
+    method addStopWithColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat): AWFColorStop; virtual;
+    [Alias]
+    [SwiftOnly]
+    method addStop(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat): AWFColorStop; virtual;
+    [NonSwiftOnly]
+    method addStopWithColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): AWFColorStop; virtual;
+    [Alias]
+    [SwiftOnly]
+    method addStop(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): AWFColorStop; virtual;
+    [NonSwiftOnly]
+    method addStopWithColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString) alpha(alpha: CoreFoundation.CGFloat): AWFColorStop; virtual;
+    [Alias]
+    [SwiftOnly]
+    method addStop(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString) alpha(alpha: CoreFoundation.CGFloat): AWFColorStop; virtual;
+    method removeStop(stop: AWFColorStop); virtual;
+    method removeAllStops; virtual;
+  end;
+
+  AWFColorRampInterval = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property value: CoreFoundation.CGFloat read write;
+    property label: nullable Foundation.NSString read write;
+    property labelAlignment: UIKit.NSTextAlignment read write;
+    property color: UIKit.UIColor read write;
+    [NonSwiftOnly]
+    method initWithValue(value: CoreFoundation.CGFloat) color(color: UIKit.UIColor) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withMessage(message: nullable NSString): instancetype; public;
+    class constructor withValue(value: CoreFoundation.CGFloat) color(color: UIKit.UIColor) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFColorRampIntervalRange = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property minValue: CoreFoundation.CGFloat read write;
+    property maxValue: CoreFoundation.CGFloat read write;
+    property interval: CoreFoundation.CGFloat read write;
+    property isEvery: rtl.BOOL read write;
     [NonSwiftOnly]
-    method initWithContentView(contentView: UIView): instancetype; public;
+    class method rangeFromValue(fromValue: CoreFoundation.CGFloat) toValue(toValue: CoreFoundation.CGFloat) withInterval(interval: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method range(fromValue: CoreFoundation.CGFloat) toValue(toValue: CoreFoundation.CGFloat) withInterval(interval: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withContentView(contentView: UIView): instancetype; public;
+    class constructor withFromValue(fromValue: CoreFoundation.CGFloat) toValue(toValue: CoreFoundation.CGFloat) withInterval(interval: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method presentFromPoint(point: CGPoint) inView(view: UIView) constrainedToView(constrainedView: UIView) animated(animated: BOOL); public;
+    class method rangeFromString(string: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method present(point: CGPoint) &in(view: UIView) constrainedTo(constrainedView: UIView) animated(animated: BOOL); public;
-    [NonSwiftOnly]
-    method presentFromRect(rect: CGRect) inView(view: UIView) constrainedToView(constrainedView: UIView) animated(animated: BOOL); public;
-    [Alias]
-    [SwiftOnly]
-    method present(rect: CGRect) &in(view: UIView) constrainedTo(constrainedView: UIView) animated(animated: BOOL); public;
-    [NonSwiftOnly]
-    method presentFromView(fromView: UIView) inView(view: UIView) constrainedToView(constrainedView: UIView) animated(animated: BOOL); public;
-    [Alias]
-    [SwiftOnly]
-    method present(fromView: UIView) &in(view: UIView) constrainedTo(constrainedView: UIView) animated(animated: BOOL); public;
-    method dismiss(animated: BOOL); public;
-    property backgroundFill: UIColor; public;
-
-
-  end;
-
-  AerisCoreUI.AWFTextStyleSpec = class(AWFAutoCodingObject)
-  private
-
-    property backgroundColor: nullable UIColor; public;
-
-    property font: nullable UIFont; public;
-
-    property textColor: nullable UIColor; public;
-
-    property textAlignment: NSTextAlignment; public;
-
-    property shadowColor: nullable UIColor; public;
-
-    property shadowOffset: CGSize; public;
-
-    property adjustsFontSizeToFitWidth: BOOL; public;
-
-    property minimumScaleFactor: CGFloat; public;
-
-    [NonSwiftOnly]
-    method applyToLabel(label: UILabel); public;
-    [Alias]
-    [SwiftOnly]
-    method apply(label: UILabel); public;
-    [NonSwiftOnly]
-    method applyToLabel(label: UILabel) withFontSize(fontSize: CGFloat); public;
-    [Alias]
-    [SwiftOnly]
-    method apply(label: UILabel) withFontSize(fontSize: CGFloat); public;
-
-  end;
-
-  AerisCoreUI.AWFEasing = enum ([NonSwiftOnly] AWFEasingLinear = 0, [NonSwiftOnly] Linear = 0, [SwiftOnly] linear = 0, [NonSwiftOnly] AWFEasingIn = 1, [NonSwiftOnly] &In = 1, [SwiftOnly] &in = 1, [NonSwiftOnly] AWFEasingOut = 2, [NonSwiftOnly] &Out = 2, [SwiftOnly] &out = 2, [NonSwiftOnly] AWFEasingInOut = 3, [NonSwiftOnly] InOut = 3, [SwiftOnly] inOut = 3, [NonSwiftOnly] AWFEasingInQuad = 4, [NonSwiftOnly] InQuad = 4, [SwiftOnly] inQuad = 4, [NonSwiftOnly] AWFEasingOutQuad = 8, [NonSwiftOnly] OutQuad = 8, [SwiftOnly] outQuad = 8, [NonSwiftOnly] AWFEasingInOutQuad = 9, [NonSwiftOnly] InOutQuad = 9, [SwiftOnly] inOutQuad = 9, [NonSwiftOnly] AWFEasingInCubic = 10, [NonSwiftOnly] InCubic = 10, [SwiftOnly] inCubic = 10, [NonSwiftOnly] AWFEasingOutCubic = 5, [NonSwiftOnly] OutCubic = 5, [SwiftOnly] outCubic = 5, [NonSwiftOnly] AWFEasingInOutCubic = 11, [NonSwiftOnly] InOutCubic = 11, [SwiftOnly] inOutCubic = 11, [NonSwiftOnly] AWFEasingInQuartic = 12, [NonSwiftOnly] InQuartic = 12, [SwiftOnly] inQuartic = 12, [NonSwiftOnly] AWFEasingOutQuartic = 13, [NonSwiftOnly] OutQuartic = 13, [SwiftOnly] outQuartic = 13, [NonSwiftOnly] AWFEasingInOutQuartic = 6, [NonSwiftOnly] InOutQuartic = 6, [SwiftOnly] inOutQuartic = 6, [NonSwiftOnly] AWFEasingInQuintic = 14, [NonSwiftOnly] InQuintic = 14, [SwiftOnly] inQuintic = 14, [NonSwiftOnly] AWFEasingOutQuintic = 15, [NonSwiftOnly] OutQuintic = 15, [SwiftOnly] outQuintic = 15, [NonSwiftOnly] AWFEasingInOutQuintic = 7, [NonSwiftOnly] InOutQuintic = 7, [SwiftOnly] inOutQuintic = 7, [NonSwiftOnly] AWFEasingInSine = 16, [NonSwiftOnly] InSine = 16, [SwiftOnly] inSine = 16, [NonSwiftOnly] AWFEasingOutSine = 17, [NonSwiftOnly] OutSine = 17, [SwiftOnly] outSine = 17, [NonSwiftOnly] AWFEasingInOutSine = 18, [NonSwiftOnly] InOutSine = 18, [SwiftOnly] inOutSine = 18, [NonSwiftOnly] AWFEasingInExponential = 19, [NonSwiftOnly] InExponential = 19, [SwiftOnly] inExponential = 19, [NonSwiftOnly] AWFEasingOutExponential = 20, [NonSwiftOnly] OutExponential = 20, [SwiftOnly] outExponential = 20, [NonSwiftOnly] AWFEasingInOutExponential = 21, 
-[NonSwiftOnly] InOutExponential = 21, [SwiftOnly] inOutExponential = 21, [NonSwiftOnly] AWFEasingInCircular = 22, [NonSwiftOnly] InCircular = 22, [SwiftOnly] inCircular = 22, [NonSwiftOnly] AWFEasingOutCircular = 23, [NonSwiftOnly] OutCircular = 23, [SwiftOnly] outCircular = 23, [NonSwiftOnly] AWFEasingInOutCircular = 24, [NonSwiftOnly] InOutCircular = 24, [SwiftOnly] inOutCircular = 24, [NonSwiftOnly] AWFEasingInElastic = 25, [NonSwiftOnly] InElastic = 25, [SwiftOnly] inElastic = 25, [NonSwiftOnly] AWFEasingOutElastic = 26, [NonSwiftOnly] OutElastic = 26, [SwiftOnly] outElastic = 26, [NonSwiftOnly] AWFEasingInOutElastic = 27, [NonSwiftOnly] InOutElastic = 27, [SwiftOnly] inOutElastic = 27, [NonSwiftOnly] AWFEasingInBack = 28, [NonSwiftOnly] InBack = 28, [SwiftOnly] inBack = 28, [NonSwiftOnly] AWFEasingOutBack = 29, [NonSwiftOnly] OutBack = 29, [SwiftOnly] outBack = 29, [NonSwiftOnly] AWFEasingInOutBack = 30, [NonSwiftOnly] InOutBack = 30, [SwiftOnly] inOutBack = 30, [NonSwiftOnly] AWFEasingInBounce = 31, [NonSwiftOnly] InBounce = 31, [SwiftOnly] inBounce = 31, [NonSwiftOnly] AWFEasingOutBounce = 32, [NonSwiftOnly] OutBounce = 32, [SwiftOnly] outBounce = 32, [NonSwiftOnly] AWFEasingInOutBounce = 33, [NonSwiftOnly] InOutBounce = 33, [SwiftOnly] inOutBounce = 33, [NonSwiftOnly] AWFEasingSwiftOut = 34, [NonSwiftOnly] SwiftOut = 34, [SwiftOnly] swiftOut = 34);
-
-  AerisCoreUI.AWFSpringAnimation = class(CAKeyframeAnimation)
-  private
-
-    property stiffness: CGFloat; public;
-
-    property damping: CGFloat; public;
-
-    property mass: CGFloat; public;
-
-    property fromValue: id; public;
-
-    property toValue: id; public;
-
-    property duration: CFTimeInterval; public;
-
-
-  end;
-
-  AerisCoreUI.AWFColorRamp = class(NSObject)
-  private
-
-    property stops: NSArray<AerisCoreUI.AWFColorStop>; public;
-
-    property intervals: NSArray<AerisCoreUI.AWFColorRampInterval>; public;
-
-    property totalIntervals: NSInteger; public;
-
-    property includeValueLabels: BOOL; public;
-
-    property colorIntervalRanges: NSArray<AerisCoreUI.AWFColorRampIntervalRange>; public;
-
-    property labelIntervalRanges: NSArray<AerisCoreUI.AWFColorRampIntervalRange>; public;
-
-    [NonSwiftOnly]
-    method initWithColorStops(stops: NSArray<AerisCoreUI.AWFColorStop>): instancetype; public;
+    class method range(string: Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withColorStops(stops: NSArray<AerisCoreUI.AWFColorStop>): instancetype; public;
-    method addStop(stop: AerisCoreUI.AWFColorStop); public;
-    method addStops(stops: NSArray<AerisCoreUI.AWFColorStop>); public;
+    class constructor withFrom(string: Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method addStopWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat): AerisCoreUI.AWFColorStop; public;
+    class method arrayOfRangesFromString(string: Foundation.NSString): Foundation.NSArray<AWFColorRampIntervalRange>; virtual;
     [Alias]
     [SwiftOnly]
-    method addStop(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat): AerisCoreUI.AWFColorStop; public;
-    [NonSwiftOnly]
-    method addStopWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString): AerisCoreUI.AWFColorStop; public;
-    [Alias]
-    [SwiftOnly]
-    method addStop(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString): AerisCoreUI.AWFColorStop; public;
-    [NonSwiftOnly]
-    method addStopWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString) alpha(alpha: CGFloat): AerisCoreUI.AWFColorStop; public;
-    [Alias]
-    [SwiftOnly]
-    method addStop(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString) alpha(alpha: CGFloat): AerisCoreUI.AWFColorStop; public;
-    method removeStop(stop: AerisCoreUI.AWFColorStop); public;
-    method removeAllStops; public;
-
+    class method arrayOfRanges(string: Foundation.NSString): Foundation.NSArray<AWFColorRampIntervalRange>; virtual;
   end;
 
-  AerisCoreUI.AWFColorRampInterval = class(AWFAutoCodingObject)
-  private
-
-    property value: CGFloat; public;
-
-    property label: nullable NSString; public;
-
-    property labelAlignment: NSTextAlignment; public;
-
-    property color: UIColor; public;
-
+  AWFColorStop = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property color: UIKit.UIColor read write;
+    property alpha: CoreFoundation.CGFloat read write;
+    property totalSteps: Foundation.NSUInteger read write;
+    property value: CoreFoundation.CGFloat read write;
+    property labelValue: nullable Foundation.NSString read write;
     [NonSwiftOnly]
-    method initWithValue(value: CGFloat) color(color: UIColor) label(label: nullable NSString): instancetype; public;
+    class method stopWithColor(color: UIKit.UIColor) value(value: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method stop(color: UIKit.UIColor) value(value: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withValue(value: CGFloat) color(color: UIColor) label(label: nullable NSString): instancetype; public;
-
-  end;
-
-  AerisCoreUI.AWFColorRampIntervalRange = class(AWFAutoCodingObject)
-  private
-
-    property minValue: CGFloat; public;
-
-    property maxValue: CGFloat; public;
-
-    property interval: CGFloat; public;
-
-    property isEvery: BOOL; public;
-
+    class constructor withColor(color: UIKit.UIColor) value(value: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method rangeFromValue(fromValue: CGFloat) toValue(toValue: CGFloat) withInterval(interval: CGFloat): instancetype; public;
+    class method stopWithColor(color: UIKit.UIColor) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method range(fromValue: CGFloat) toValue(toValue: CGFloat) withInterval(interval: CGFloat): instancetype; public;
+    class method stop(color: UIKit.UIColor) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withFromValue(fromValue: CGFloat) toValue(toValue: CGFloat) withInterval(interval: CGFloat): instancetype; public;
+    class constructor withColor(color: UIKit.UIColor) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method rangeFromString(string: NSString): instancetype; public;
+    class method stopWithColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method range(string: NSString): instancetype; public;
+    class method stop(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withFrom(string: NSString): instancetype; public;
+    class constructor withColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method arrayOfRangesFromString(string: NSString): NSArray<AerisCoreUI.AWFColorRampIntervalRange>; public;
+    class method stopWithColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method arrayOfRanges(string: NSString): NSArray<AerisCoreUI.AWFColorRampIntervalRange>; public;
-
-  end;
-
-  AerisCoreUI.AWFColorStop = class(AWFAutoCodingObject)
-  private
-
-    property color: UIColor; public;
-
-    property alpha: CGFloat; public;
-
-    property totalSteps: NSUInteger; public;
-
-    property value: CGFloat; public;
-
-    property labelValue: nullable NSString; public;
-
-    [NonSwiftOnly]
-    class method stopWithColor(color: UIColor) value(value: CGFloat): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method stop(color: UIColor) value(value: CGFloat): instancetype; public;
+    class method stop(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithColor(color: UIColor) value(value: CGFloat): instancetype; public;
+    class constructor withColor(color: UIKit.UIColor) steps(steps: Foundation.NSUInteger) value(value: CoreFoundation.CGFloat) label(label: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
+  end;
+
+  AWFControlActionBlock = public block(sender: rtl.id);
+
+  AWFDeviceFamily = public enum ([NonSwiftOnly] AWFDeviceFamilyUnknown = 0, 
+                                [NonSwiftOnly] FamilyUnknown = 0, 
+                                [SwiftOnly] familyUnknown = 0, 
+                                [NonSwiftOnly] AWFDeviceFamilyiPhone = 1, 
+                                [NonSwiftOnly] FamilyiPhone = 1, 
+                                [SwiftOnly] familyiPhone = 1, 
+                                [NonSwiftOnly] AWFDeviceFamilyiPod = 2, 
+                                [NonSwiftOnly] FamilyiPod = 2, 
+                                [SwiftOnly] familyiPod = 2, 
+                                [NonSwiftOnly] AWFDeviceFamilyiPad = 3, 
+                                [NonSwiftOnly] FamilyiPad = 3, 
+                                [SwiftOnly] familyiPad = 3, 
+                                [NonSwiftOnly] AWFDeviceFamilyAppleTV = 4, 
+                                [NonSwiftOnly] FamilyAppleTV = 4, 
+                                [SwiftOnly] familyAppleTV = 4, 
+                                [NonSwiftOnly] AWFDeviceFamilyAppleWatch = 5, 
+                                [NonSwiftOnly] FamilyAppleWatch = 5, 
+                                [SwiftOnly] familyAppleWatch = 5);
+
+  AWFDevicePlatform = public enum ([NonSwiftOnly] AWFDevicePlatformUnknown = 0, 
+                                  [NonSwiftOnly] PlatformUnknown = 0, 
+                                  [SwiftOnly] platformUnknown = 0, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone1G = 1, 
+                                  [NonSwiftOnly] PlatformIPhone1G = 1, 
+                                  [SwiftOnly] platformIPhone1G = 1, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone3G = 2, 
+                                  [NonSwiftOnly] PlatformIPhone3G = 2, 
+                                  [SwiftOnly] platformIPhone3G = 2, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone3GS = 3, 
+                                  [NonSwiftOnly] PlatformIPhone3GS = 3, 
+                                  [SwiftOnly] platformIPhone3GS = 3, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone4 = 4, 
+                                  [NonSwiftOnly] PlatformIPhone4 = 4, 
+                                  [SwiftOnly] platformIPhone4 = 4, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone4S = 5, 
+                                  [NonSwiftOnly] PlatformIPhone4S = 5, 
+                                  [SwiftOnly] platformIPhone4S = 5, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone5 = 6, 
+                                  [NonSwiftOnly] PlatformIPhone5 = 6, 
+                                  [SwiftOnly] platformIPhone5 = 6, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone5S = 7, 
+                                  [NonSwiftOnly] PlatformIPhone5S = 7, 
+                                  [SwiftOnly] platformIPhone5S = 7, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone5C = 8, 
+                                  [NonSwiftOnly] PlatformIPhone5C = 8, 
+                                  [SwiftOnly] platformIPhone5C = 8, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone6 = 9, 
+                                  [NonSwiftOnly] PlatformIPhone6 = 9, 
+                                  [SwiftOnly] platformIPhone6 = 9, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone6Plus = 10, 
+                                  [NonSwiftOnly] PlatformIPhone6Plus = 10, 
+                                  [SwiftOnly] platformIPhone6Plus = 10, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone6S = 11, 
+                                  [NonSwiftOnly] PlatformIPhone6S = 11, 
+                                  [SwiftOnly] platformIPhone6S = 11, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPhone6SPlus = 12, 
+                                  [NonSwiftOnly] PlatformIPhone6SPlus = 12, 
+                                  [SwiftOnly] platformIPhone6SPlus = 12, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPad1 = 13, 
+                                  [NonSwiftOnly] PlatformIPad1 = 13, 
+                                  [SwiftOnly] platformIPad1 = 13, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPad2 = 14, 
+                                  [NonSwiftOnly] PlatformIPad2 = 14, 
+                                  [SwiftOnly] platformIPad2 = 14, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPad3 = 15, 
+                                  [NonSwiftOnly] PlatformIPad3 = 15, 
+                                  [SwiftOnly] platformIPad3 = 15, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPad4 = 16, 
+                                  [NonSwiftOnly] PlatformIPad4 = 16, 
+                                  [SwiftOnly] platformIPad4 = 16, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPadAir = 17, 
+                                  [NonSwiftOnly] PlatformIPadAir = 17, 
+                                  [SwiftOnly] platformIPadAir = 17, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPadAir2 = 18, 
+                                  [NonSwiftOnly] PlatformIPadAir2 = 18, 
+                                  [SwiftOnly] platformIPadAir2 = 18, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPadPro = 19, 
+                                  [NonSwiftOnly] PlatformIPadPro = 19, 
+                                  [SwiftOnly] platformIPadPro = 19, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPadMini1 = 20, 
+                                  [NonSwiftOnly] PlatformIPadMini1 = 20, 
+                                  [SwiftOnly] platformIPadMini1 = 20, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPadMini2 = 21, 
+                                  [NonSwiftOnly] PlatformIPadMini2 = 21, 
+                                  [SwiftOnly] platformIPadMini2 = 21, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPadMini3 = 22, 
+                                  [NonSwiftOnly] PlatformIPadMini3 = 22, 
+                                  [SwiftOnly] platformIPadMini3 = 22, 
+                                  [NonSwiftOnly] AWFDevicePlatformiPadMini4 = 23, 
+                                  [NonSwiftOnly] PlatformiPadMini4 = 23, 
+                                  [SwiftOnly] platformiPadMini4 = 23, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPod1G = 24, 
+                                  [NonSwiftOnly] PlatformIPod1G = 24, 
+                                  [SwiftOnly] platformIPod1G = 24, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPod2G = 25, 
+                                  [NonSwiftOnly] PlatformIPod2G = 25, 
+                                  [SwiftOnly] platformIPod2G = 25, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPod3G = 26, 
+                                  [NonSwiftOnly] PlatformIPod3G = 26, 
+                                  [SwiftOnly] platformIPod3G = 26, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPod4G = 27, 
+                                  [NonSwiftOnly] PlatformIPod4G = 27, 
+                                  [SwiftOnly] platformIPod4G = 27, 
+                                  [NonSwiftOnly] AWFDevicePlatformIPod5G = 28, 
+                                  [NonSwiftOnly] PlatformIPod5G = 28, 
+                                  [SwiftOnly] platformIPod5G = 28, 
+                                  [NonSwiftOnly] AWFDevicePlatformAppleWatch = 29, 
+                                  [NonSwiftOnly] PlatformAppleWatch = 29, 
+                                  [SwiftOnly] platformAppleWatch = 29, 
+                                  [NonSwiftOnly] AWFDevicePlatformSimulator = 30, 
+                                  [NonSwiftOnly] PlatformSimulator = 30, 
+                                  [SwiftOnly] platformSimulator = 30);
+
+  AWFEasing = public enum ([NonSwiftOnly] AWFEasingLinear = 0, 
+                          [NonSwiftOnly] Linear = 0, 
+                          [SwiftOnly] linear = 0, 
+                          [NonSwiftOnly] AWFEasingIn = 1, 
+                          [NonSwiftOnly] &In = 1, 
+                          [SwiftOnly] &in = 1, 
+                          [NonSwiftOnly] AWFEasingOut = 2, 
+                          [NonSwiftOnly] &Out = 2, 
+                          [SwiftOnly] &out = 2, 
+                          [NonSwiftOnly] AWFEasingInOut = 3, 
+                          [NonSwiftOnly] InOut = 3, 
+                          [SwiftOnly] inOut = 3, 
+                          [NonSwiftOnly] AWFEasingInQuad = 4, 
+                          [NonSwiftOnly] InQuad = 4, 
+                          [SwiftOnly] inQuad = 4, 
+                          [NonSwiftOnly] AWFEasingOutQuad = 5, 
+                          [NonSwiftOnly] OutQuad = 5, 
+                          [SwiftOnly] outQuad = 5, 
+                          [NonSwiftOnly] AWFEasingInOutQuad = 6, 
+                          [NonSwiftOnly] InOutQuad = 6, 
+                          [SwiftOnly] inOutQuad = 6, 
+                          [NonSwiftOnly] AWFEasingInCubic = 7, 
+                          [NonSwiftOnly] InCubic = 7, 
+                          [SwiftOnly] inCubic = 7, 
+                          [NonSwiftOnly] AWFEasingOutCubic = 8, 
+                          [NonSwiftOnly] OutCubic = 8, 
+                          [SwiftOnly] outCubic = 8, 
+                          [NonSwiftOnly] AWFEasingInOutCubic = 9, 
+                          [NonSwiftOnly] InOutCubic = 9, 
+                          [SwiftOnly] inOutCubic = 9, 
+                          [NonSwiftOnly] AWFEasingInQuartic = 10, 
+                          [NonSwiftOnly] InQuartic = 10, 
+                          [SwiftOnly] inQuartic = 10, 
+                          [NonSwiftOnly] AWFEasingOutQuartic = 11, 
+                          [NonSwiftOnly] OutQuartic = 11, 
+                          [SwiftOnly] outQuartic = 11, 
+                          [NonSwiftOnly] AWFEasingInOutQuartic = 12, 
+                          [NonSwiftOnly] InOutQuartic = 12, 
+                          [SwiftOnly] inOutQuartic = 12, 
+                          [NonSwiftOnly] AWFEasingInQuintic = 13, 
+                          [NonSwiftOnly] InQuintic = 13, 
+                          [SwiftOnly] inQuintic = 13, 
+                          [NonSwiftOnly] AWFEasingOutQuintic = 14, 
+                          [NonSwiftOnly] OutQuintic = 14, 
+                          [SwiftOnly] outQuintic = 14, 
+                          [NonSwiftOnly] AWFEasingInOutQuintic = 15, 
+                          [NonSwiftOnly] InOutQuintic = 15, 
+                          [SwiftOnly] inOutQuintic = 15, 
+                          [NonSwiftOnly] AWFEasingInSine = 16, 
+                          [NonSwiftOnly] InSine = 16, 
+                          [SwiftOnly] inSine = 16, 
+                          [NonSwiftOnly] AWFEasingOutSine = 17, 
+                          [NonSwiftOnly] OutSine = 17, 
+                          [SwiftOnly] outSine = 17, 
+                          [NonSwiftOnly] AWFEasingInOutSine = 18, 
+                          [NonSwiftOnly] InOutSine = 18, 
+                          [SwiftOnly] inOutSine = 18, 
+                          [NonSwiftOnly] AWFEasingInExponential = 19, 
+                          [NonSwiftOnly] InExponential = 19, 
+                          [SwiftOnly] inExponential = 19, 
+                          [NonSwiftOnly] AWFEasingOutExponential = 20, 
+                          [NonSwiftOnly] OutExponential = 20, 
+                          [SwiftOnly] outExponential = 20, 
+                          [NonSwiftOnly] AWFEasingInOutExponential = 21, 
+                          [NonSwiftOnly] InOutExponential = 21, 
+                          [SwiftOnly] inOutExponential = 21, 
+                          [NonSwiftOnly] AWFEasingInCircular = 22, 
+                          [NonSwiftOnly] InCircular = 22, 
+                          [SwiftOnly] inCircular = 22, 
+                          [NonSwiftOnly] AWFEasingOutCircular = 23, 
+                          [NonSwiftOnly] OutCircular = 23, 
+                          [SwiftOnly] outCircular = 23, 
+                          [NonSwiftOnly] AWFEasingInOutCircular = 24, 
+                          [NonSwiftOnly] InOutCircular = 24, 
+                          [SwiftOnly] inOutCircular = 24, 
+                          [NonSwiftOnly] AWFEasingInElastic = 25, 
+                          [NonSwiftOnly] InElastic = 25, 
+                          [SwiftOnly] inElastic = 25, 
+                          [NonSwiftOnly] AWFEasingOutElastic = 26, 
+                          [NonSwiftOnly] OutElastic = 26, 
+                          [SwiftOnly] outElastic = 26, 
+                          [NonSwiftOnly] AWFEasingInOutElastic = 27, 
+                          [NonSwiftOnly] InOutElastic = 27, 
+                          [SwiftOnly] inOutElastic = 27, 
+                          [NonSwiftOnly] AWFEasingInBack = 28, 
+                          [NonSwiftOnly] InBack = 28, 
+                          [SwiftOnly] inBack = 28, 
+                          [NonSwiftOnly] AWFEasingOutBack = 29, 
+                          [NonSwiftOnly] OutBack = 29, 
+                          [SwiftOnly] outBack = 29, 
+                          [NonSwiftOnly] AWFEasingInOutBack = 30, 
+                          [NonSwiftOnly] InOutBack = 30, 
+                          [SwiftOnly] inOutBack = 30, 
+                          [NonSwiftOnly] AWFEasingInBounce = 31, 
+                          [NonSwiftOnly] InBounce = 31, 
+                          [SwiftOnly] inBounce = 31, 
+                          [NonSwiftOnly] AWFEasingOutBounce = 32, 
+                          [NonSwiftOnly] OutBounce = 32, 
+                          [SwiftOnly] outBounce = 32, 
+                          [NonSwiftOnly] AWFEasingInOutBounce = 33, 
+                          [NonSwiftOnly] InOutBounce = 33, 
+                          [SwiftOnly] inOutBounce = 33, 
+                          [NonSwiftOnly] AWFEasingSwiftOut = 34, 
+                          [NonSwiftOnly] SwiftOut = 34, 
+                          [SwiftOnly] swiftOut = 34);
+
+  AWFEdgeSwipeGestureRecognizer = public class(UIKit.UIPanGestureRecognizer)
+  public
+    property side: AWFEdgeSwipeGestureRecognizerSide read write;
+    property minimumDistance: CoreFoundation.CGFloat read write;
+    property margin: CoreFoundation.CGFloat read write;
+  end;
+
+  AWFEdgeSwipeGestureRecognizerSide = public enum ([NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideLeft = 0, 
+                                                  [NonSwiftOnly] Left = 0, 
+                                                  [SwiftOnly] left = 0, 
+                                                  [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideRight = 1, 
+                                                  [NonSwiftOnly] Right = 1, 
+                                                  [SwiftOnly] right = 1, 
+                                                  [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideTop = 2, 
+                                                  [NonSwiftOnly] Top = 2, 
+                                                  [SwiftOnly] top = 2, 
+                                                  [NonSwiftOnly] AWFEdgeSwipeGestureRecognizerSideBottom = 3, 
+                                                  [NonSwiftOnly] Bottom = 3, 
+                                                  [SwiftOnly] bottom = 3);
+
+  AWFGradientView = public class(UIKit.UIView)
+  public
+    property topColor: nullable UIKit.UIColor read write;
+    property bottomColor: nullable UIKit.UIColor read write;
+    property colors: Foundation.NSArray<RemObjects.Oxygene.System.id> read write;
+    property locations: Foundation.NSArray<RemObjects.Oxygene.System.id> read write;
+  end;
+
+  AWFGraphAxis = public class(Foundation.NSObject)
+  public
+    property view: UIKit.UIView read;
+    property gridView: nullable UIKit.UIView read;
+    property orientation: AWFGraphAxisOrientation read write;
+    property totalTicks: Foundation.NSInteger read write;
+    property tickInterval: CoreFoundation.CGFloat read write;
+    property tickValues: Foundation.NSArray<RemObjects.Oxygene.System.id> read write;
+    property minimumPixelsPerTick: CoreFoundation.CGFloat read write;
+    property tickColor: nullable UIKit.UIColor read write;
+    property gridColor: nullable UIKit.UIColor read write;
+    property &unit: nullable Foundation.NSString read write;
+    property textStyle: nullable AWFTextStyleSpec read write;
+    property staticPosition: rtl.BOOL read write;
+    property graphView: nullable AWFGraphView read write;
+    method setTickFormatter(formatter: method(value: CoreFoundation.CGFloat): Foundation.NSString); virtual;
+    method renderAxis; virtual;
+    method updateLayout; virtual;
     [NonSwiftOnly]
-    class method stopWithColor(color: UIColor) value(value: CGFloat) label(label: nullable NSString): instancetype; public;
+    method adjustForZoomScale(zoomScale: CoreFoundation.CGFloat); virtual;
     [Alias]
     [SwiftOnly]
-    class method stop(color: UIColor) value(value: CGFloat) label(label: nullable NSString): instancetype; public;
+    method adjust(zoomScale: CoreFoundation.CGFloat); virtual;
+    property tick: nullable UIKit.UIColor read write;
+    property tickFormatter: method(value: CoreFoundation.CGFloat): Foundation.NSString write;
+  end;
+
+  AWFGraphAxisOrientation = public enum ([NonSwiftOnly] AWFGraphAxisOrientationLeft = 0, 
+                                        [NonSwiftOnly] Left = 0, 
+                                        [SwiftOnly] left = 0, 
+                                        [NonSwiftOnly] AWFGraphAxisOrientationRight = 1, 
+                                        [NonSwiftOnly] Right = 1, 
+                                        [SwiftOnly] right = 1, 
+                                        [NonSwiftOnly] AWFGraphAxisOrientationBottom = 2, 
+                                        [NonSwiftOnly] Bottom = 2, 
+                                        [SwiftOnly] bottom = 2, 
+                                        [NonSwiftOnly] AWFGraphAxisOrientationTop = 3, 
+                                        [NonSwiftOnly] Top = 3, 
+                                        [SwiftOnly] top = 3);
+
+  AWFGraphAxisType = public enum (AWFGraphAxisTypeX = 0, X = 0, AWFGraphAxisTypeY = 1, Y = 1);
+
+  AWFGraphCalloutArrowDirection = public enum ([NonSwiftOnly] AWFGraphCalloutArrowDirectionUp = 1, 
+                                              [NonSwiftOnly] Up = 1, 
+                                              [SwiftOnly] up = 1, 
+                                              [NonSwiftOnly] AWFGraphCalloutArrowDirectionDown = 2, 
+                                              [NonSwiftOnly] Down = 2, 
+                                              [SwiftOnly] down = 2, 
+                                              [NonSwiftOnly] AWFGraphCalloutArrowDirectionLeft = 4, 
+                                              [NonSwiftOnly] Left = 4, 
+                                              [SwiftOnly] left = 4, 
+                                              [NonSwiftOnly] AWFGraphCalloutArrowDirectionRight = 8, 
+                                              [NonSwiftOnly] Right = 8, 
+                                              [SwiftOnly] right = 8, 
+                                              [NonSwiftOnly] AWFGraphCalloutArrowDirectionHorizontal = 12, 
+                                              [NonSwiftOnly] Horizontal = 12, 
+                                              [SwiftOnly] horizontal = 12, 
+                                              [NonSwiftOnly] AWFGraphCalloutArrowDirectionVertical = 3, 
+                                              [NonSwiftOnly] Vertical = 3, 
+                                              [SwiftOnly] vertical = 3);
+
+  AWFGraphCalloutView = public class(UIKit.UIView)
+  public
+    property titleLabel: nullable UIKit.UILabel read;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
+    property arrowDirection: AWFGraphCalloutArrowDirection read write;
+    [NonSwiftOnly]
+    method updateWithTitle(title: nullable Foundation.NSString) value(value: nullable Foundation.NSString) label(label: nullable Foundation.NSString) color(color: nullable UIKit.UIColor); virtual;
+    [Alias]
+    [SwiftOnly]
+    method update(title: nullable Foundation.NSString) value(value: nullable Foundation.NSString) label(label: nullable Foundation.NSString) color(color: nullable UIKit.UIColor); virtual;
+    [NonSwiftOnly]
+    method updateWithTitle(title: nullable Foundation.NSString) items(items: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    [Alias]
+    [SwiftOnly]
+    method update(title: nullable Foundation.NSString) items(items: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    [NonSwiftOnly]
+    method presentFromPoint(point: CoreFoundation.CGPoint) constrainedToView(constrainedView: UIKit.UIView); virtual;
+    [Alias]
+    [SwiftOnly]
+    method present(point: CoreFoundation.CGPoint) constrainedTo(constrainedView: UIKit.UIView); virtual;
+    method dismiss(animated: rtl.BOOL); virtual;
+  end;
+
+  AWFGraphRenderer = public class(Foundation.NSObject)
+  public
+    property graphView: nullable AWFGraphView read write;
+    property &delegate: nullable IAWFGraphRendererDelegate read write;
+    [NonSwiftOnly]
+    method drawSeriesItem(seriesItem: AWFSeriesItem); virtual;
+    [Alias]
+    [SwiftOnly]
+    method draw(seriesItem: AWFSeriesItem); virtual;
+    method update; virtual;
+    method reset; virtual;
+    [NonSwiftOnly]
+    method adjustForZoomScale(zoomScale: CoreFoundation.CGFloat); virtual;
+    [Alias]
+    [SwiftOnly]
+    method adjust(zoomScale: CoreFoundation.CGFloat); virtual;
+    [NonSwiftOnly]
+    method hitTest(point: CoreFoundation.CGPoint) inView(view: UIKit.UIView): QuartzCore.CALayer; virtual;
+    [Alias]
+    [SwiftOnly]
+    method hitTest(point: CoreFoundation.CGPoint) &in(view: UIKit.UIView): QuartzCore.CALayer; virtual;
+    [NonSwiftOnly]
+    method selectItemAtIndex(&index: Foundation.NSInteger) inSeriesItem(seriesItem: AWFSeriesItem); virtual;
+    [Alias]
+    [SwiftOnly]
+    method selectItem(&index: Foundation.NSInteger) &in(seriesItem: AWFSeriesItem); virtual;
+    method deselectAllItems; virtual;
+  end;
+
+  AWFGraphRendererDelegate = public IAWFGraphRendererDelegate;
+
+  AWFGraphRendererType = public enum ([NonSwiftOnly] AWFGraphRendererTypeLine = 0, 
+                                      [NonSwiftOnly] Line = 0, 
+                                      [SwiftOnly] line = 0, 
+                                      [NonSwiftOnly] AWFGraphRendererTypeBar = 1, 
+                                      [NonSwiftOnly] Bar = 1, 
+                                      [SwiftOnly] bar = 1);
+
+  AWFGraphSeries = public class(Foundation.NSObject)
+  public
+    property items: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property containsTimeBasedData: rtl.BOOL read write;
+    property roundingTimeInterval: Foundation.NSTimeInterval read write;
+    property &delegate: nullable IAWFGraphSeriesDelegate read write;
+    [NonSwiftOnly]
+    class method seriesWithItems(items: Foundation.NSArray<RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method series(items: Foundation.NSArray<RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithColor(color: UIColor) value(value: CGFloat) label(label: nullable NSString): instancetype; public;
+    class constructor withItems(items: Foundation.NSArray<RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method stopWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat): instancetype; public;
+    method addSeriesItem(item: AWFSeriesItem); virtual;
     [Alias]
     [SwiftOnly]
-    class method stop(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat): instancetype; public;
+    method &add(item: AWFSeriesItem); virtual;
+    [NonSwiftOnly]
+    method addSeriesItems(items: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    [Alias]
+    [SwiftOnly]
+    method addItems(items: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    [NonSwiftOnly]
+    method removeSeriesItem(item: AWFSeriesItem); virtual;
+    [Alias]
+    [SwiftOnly]
+    method &remove(item: AWFSeriesItem); virtual;
+    [NonSwiftOnly]
+    method loadSeriesDataWithCompletion(completionBlock: method()); virtual;
+    [Alias]
+    [SwiftOnly]
+    method loadData(completionBlock: method()); virtual;
+    [NonSwiftOnly]
+    method rangeForAxis(axis: AWFGraphAxisType): AWFGraphSeriesRange; virtual;
+    [Alias]
+    [SwiftOnly]
+    method range(axis: AWFGraphAxisType): AWFGraphSeriesRange; virtual;
+    [NonSwiftOnly]
+    method valueIntervalForAxis(axis: AWFGraphAxisType): CoreFoundation.CGFloat; virtual;
+    [Alias]
+    [SwiftOnly]
+    method valueInterval(axis: AWFGraphAxisType): CoreFoundation.CGFloat; virtual;
+    [NonSwiftOnly]
+    method closestPointForAllSeriesToValue(value: CoreFoundation.CGFloat) forAxis(axis: AWFGraphAxisType): nullable AWFSeriesPoint; virtual;
+    [Alias]
+    [SwiftOnly]
+    method closestPointForAllSeries(value: CoreFoundation.CGFloat) &for(axis: AWFGraphAxisType): nullable AWFSeriesPoint; virtual;
+    method containsData: rtl.BOOL; virtual;
+    method cancelLoading; virtual;
+  end;
+
+  AWFGraphSeriesDelegate = public IAWFGraphSeriesDelegate;
+
+  AWFGraphSeriesDomain = public record
+  public
+    var xMin: CoreFoundation.CGFloat;
+    var xMax: CoreFoundation.CGFloat;
+    var yMin: CoreFoundation.CGFloat;
+    var yMax: CoreFoundation.CGFloat;
+  end;
+
+  AWFGraphSeriesRange = public record
+  public
+    var min: CoreFoundation.CGFloat;
+    var max: CoreFoundation.CGFloat;
+  end;
+
+  AWFGraphTickFormatter = public block(value: CoreFoundation.CGFloat): Foundation.NSString;
+
+  AWFGraphTimeAxis = public class(AWFGraphAxis)
+  public
+    property timeZone: Foundation.NSTimeZone read write;
+  end;
+
+  AWFGraphTimeFormatter = public block(date: Foundation.NSDate): Foundation.NSString;
+
+  AWFGraphTimeUnit = public class(Foundation.NSObject)
+  public
+    property name: Foundation.NSString read write;
+    property interval: Foundation.NSTimeInterval read write;
+    class method &unit: RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    class method unitWithName(name: Foundation.NSString) interval(interval: Foundation.NSTimeInterval): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method &unit(name: Foundation.NSString) interval(interval: Foundation.NSTimeInterval): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat): instancetype; public;
+    class constructor withName(name: Foundation.NSString) interval(interval: Foundation.NSTimeInterval): RemObjects.Oxygene.System.instancetype;
+    method setFormatter(formatter: method(date: Foundation.NSDate): Foundation.NSString); virtual;
+    method formattedDate(date: Foundation.NSDate): nullable Foundation.NSString; virtual;
+    property formatter: method(date: Foundation.NSDate): Foundation.NSString write;
+  end;
+
+  AWFGraphValueFormatter = public block(value: CoreFoundation.CGFloat): Foundation.NSString;
+
+  AWFGraphView = public class(UIKit.UIView)
+  public
+    property series: nullable AWFGraphSeries read write;
+    property xAxis: AWFGraphAxis read write;
+    property xAxisRange: AWFGraphSeriesRange read write;
+    property yAxis: AWFGraphAxis read write;
+    property yAxisRange: AWFGraphSeriesRange read write;
+    property seriesEdgeInsets: UIKit.UIEdgeInsets read write;
+    property seriesInnerEdgeInsets: UIKit.UIEdgeInsets read write;
+    property seriesContainerView: UIKit.UIView read;
+    property calloutView: AWFGraphCalloutView read;
+    property calloutPositionLine: QuartzCore.CALayer read;
+    property loadingView: RemObjects.Oxygene.System.id read;
+    property constrainedViewForCallout: UIKit.UIView read write;
+    property zoomEnabled: rtl.BOOL read write;
+    property zoomScale: CoreFoundation.CGFloat read write;
+    property &delegate: nullable IAWFGraphViewDelegate read write;
+    method reloadData; virtual;
+    method resetGraph; virtual;
+    method showLoading(loading: rtl.BOOL); virtual;
     [NonSwiftOnly]
-    class method stopWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString): instancetype; public;
+    method containerViewForSeries: UIKit.UIView; virtual;
     [Alias]
     [SwiftOnly]
-    class method stop(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString): instancetype; public;
+    method containerView: UIKit.UIView; virtual;
+    [NonSwiftOnly]
+    method containerViewForAxis: UIKit.UIView; virtual;
+    [Alias]
+    [SwiftOnly]
+    method containerView: UIKit.UIView; virtual;
+    [NonSwiftOnly]
+    method containerViewForStaticAxis: UIKit.UIView; virtual;
+    [Alias]
+    [SwiftOnly]
+    method containerView: UIKit.UIView; virtual;
+    [NonSwiftOnly]
+    method seriesItemsForRendererType(rendererType: AWFGraphRendererType): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method seriesItems(rendererType: AWFGraphRendererType): Foundation.NSArray<RemObjects.Oxygene.System.id>; virtual;
+    [NonSwiftOnly]
+    method rendererForType(rendererType: AWFGraphRendererType): nullable AWFGraphRenderer; virtual;
+    [Alias]
+    [SwiftOnly]
+    method renderer(rendererType: AWFGraphRendererType): nullable AWFGraphRenderer; virtual;
+    [NonSwiftOnly]
+    method scaleForAxis(axis: AWFGraphAxisType): CoreFoundation.CGFloat; virtual;
+    [Alias]
+    [SwiftOnly]
+    method scale(axis: AWFGraphAxisType): CoreFoundation.CGFloat; virtual;
+    [NonSwiftOnly]
+    method interpolationForValueAtX(xValue: CoreFoundation.CGFloat) y(yValue: CoreFoundation.CGFloat): CoreFoundation.CGPoint; virtual;
+    [Alias]
+    [SwiftOnly]
+    method interpolationForValue(xValue: CoreFoundation.CGFloat) y(yValue: CoreFoundation.CGFloat): CoreFoundation.CGPoint; virtual;
+    [NonSwiftOnly]
+    method valueForPosition(position: CoreFoundation.CGPoint) onAxis(axis: AWFGraphAxisType): CoreFoundation.CGFloat; virtual;
+    [Alias]
+    [SwiftOnly]
+    method value(position: CoreFoundation.CGPoint) &on(axis: AWFGraphAxisType): CoreFoundation.CGFloat; virtual;
+    [NonSwiftOnly]
+    method sizeForSeriesRange: CoreFoundation.CGSize; virtual;
+    [Alias]
+    [SwiftOnly]
+    method size: CoreFoundation.CGSize; virtual;
+    [NonSwiftOnly]
+    method domainForAllSeries: AWFGraphSeriesDomain; virtual;
+    [Alias]
+    [SwiftOnly]
+    method domain: AWFGraphSeriesDomain; virtual;
+    method visibleDomain: AWFGraphSeriesDomain; virtual;
+    [NonSwiftOnly]
+    method selectItemAtIndex(&index: Foundation.NSInteger) inSeriesItem(seriesItem: AWFSeriesItem); virtual;
+    [Alias]
+    [SwiftOnly]
+    method selectItem(&index: Foundation.NSInteger) &in(seriesItem: AWFSeriesItem); virtual;
+    method deselectAllItems; virtual;
+    property XAxis:: RemObjects.Oxygene.System.id write;
+    property XAxisRange:: AWFGraphSeriesRange write;
+    property YAxis:: RemObjects.Oxygene.System.id write;
+    property YAxisRange:: AWFGraphSeriesRange write;
+  end;
+
+  AWFGraphViewDelegate = public IAWFGraphViewDelegate;
+
+  AWFIcon = public enum ([NonSwiftOnly] AWFIconPlay = 0, 
+                        [NonSwiftOnly] Play = 0, 
+                        [SwiftOnly] play = 0, 
+                        [NonSwiftOnly] AWFIconStop = 1, 
+                        [NonSwiftOnly] Stop = 1, 
+                        [SwiftOnly] stop = 1);
+
+  AWFLineGraphRenderer = public class(AWFGraphRenderer)
+  public
+    property showPoints: rtl.BOOL read write;
+    property showLines: rtl.BOOL read write;
+    property fillPoints: rtl.BOOL read write;
+    property smoothed: rtl.BOOL read write;
+  end;
+
+  AWFSeriesItem = public class(Foundation.NSObject, Foundation.INSCopying)
+  public
+    property title: Foundation.NSString read write;
+    property identifier: Foundation.NSString read write;
+    property data: Foundation.NSArray<RemObjects.Oxygene.System.id> read write;
+    property xAxisPropertyName: Foundation.NSString read write;
+    property yAxisPropertyName: Foundation.NSString read write;
+    property interval: CoreFoundation.CGFloat read write;
+    property constrainToPositiveValues: rtl.BOOL read write;
+    property ignoreTime: rtl.BOOL read write;
+    property ignoreZeroValues: rtl.BOOL read write;
+    property modifier: AWFSeriesModifier read write;
+    property rendererType: AWFGraphRendererType read write;
+    property fillColor: nullable UIKit.UIColor read write;
+    property strokeColor: nullable UIKit.UIColor read write;
+    property strokeWidth: CoreFoundation.CGFloat read write;
+    property pointRadius: CoreFoundation.CGFloat read write;
+    property points: Foundation.NSArray<RemObjects.Oxygene.System.id> read;
+    property minDate: nullable Foundation.NSDate read;
+    property maxDate: nullable Foundation.NSDate read;
+    [NonSwiftOnly]
+    method rangeForAxis(axis: AWFGraphAxisType): AWFGraphSeriesRange; virtual;
+    [Alias]
+    [SwiftOnly]
+    method range(axis: AWFGraphAxisType): AWFGraphSeriesRange; virtual;
+    [NonSwiftOnly]
+    method closestPointToValue(value: CoreFoundation.CGFloat) forAxis(axis: AWFGraphAxisType): nullable AWFSeriesPoint; virtual;
+    [Alias]
+    [SwiftOnly]
+    method closestPoint(value: CoreFoundation.CGFloat) &for(axis: AWFGraphAxisType): nullable AWFSeriesPoint; virtual;
+    method setValueFormatter(formatter: method(value: CoreFoundation.CGFloat): Foundation.NSString); virtual;
+    method formatValue(value: CoreFoundation.CGFloat): Foundation.NSString; virtual;
+    method containsData: rtl.BOOL; virtual;
+    property fill: nullable UIKit.UIColor read write;
+    property stroke: nullable UIKit.UIColor read write;
+    property valueFormatter: method(value: CoreFoundation.CGFloat): Foundation.NSString write;
+    property XAxisPropertyName:: Foundation.NSString write;
+    property YAxisPropertyName:: Foundation.NSString write;
+  end;
+
+  AWFSeriesModifier = public enum ([NonSwiftOnly] AWFSeriesModifierNone = 0, 
+                                  [NonSwiftOnly] None = 0, 
+                                  [SwiftOnly] none = 0, 
+                                  [NonSwiftOnly] AWFSeriesModifierSum = 1, 
+                                  [NonSwiftOnly] Sum = 1, 
+                                  [SwiftOnly] sum = 1);
+
+  AWFSeriesPoint = public class(Foundation.NSObject)
+  public
+    property x: CoreFoundation.CGFloat read write;
+    property y: CoreFoundation.CGFloat read write;
+    class method point: RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    class method pointWithX(x: CoreFoundation.CGFloat) y(y: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method point(x: CoreFoundation.CGFloat) y(y: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithColor(color: UIColor) steps(steps: NSUInteger) value(value: CGFloat) label(label: nullable NSString): instancetype; public;
-
+    class constructor withX(x: CoreFoundation.CGFloat) y(y: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype;
   end;
 
-  AerisCoreUI.AWFTableSection = class(AWFAutoCodingObject)
-  private
+  AWFShapeView = public class(UIKit.UIView)
+  public
+    property path: nullable UIKit.UIBezierPath read write;
+    property fillColor: nullable UIKit.UIColor read write;
+    property fillRule: nullable Foundation.NSString read write;
+    property strokeColor: nullable UIKit.UIColor read write;
+    property strokeStart: CoreFoundation.CGFloat read write;
+    property strokeEnd: CoreFoundation.CGFloat read write;
+    property lineWidth: CoreFoundation.CGFloat read write;
+    property miterLimit: CoreFoundation.CGFloat read write;
+    property lineCap: nullable Foundation.NSString read write;
+    property lineJoin: nullable Foundation.NSString read write;
+    property lineDashPhase: CoreFoundation.CGFloat read write;
+    property lineDashPattern: Foundation.NSArray<RemObjects.Oxygene.System.id> read write;
+    property hitTestUsingPath: rtl.BOOL read write;
+    property fill: nullable UIKit.UIColor read write;
+    property stroke: nullable UIKit.UIColor read write;
+  end;
 
-    property title: nullable NSString; public;
+  AWFSpringAnimation = public class(QuartzCore.CAKeyframeAnimation)
+  public
+    property stiffness: CoreFoundation.CGFloat read write;
+    property damping: CoreFoundation.CGFloat read write;
+    property mass: CoreFoundation.CGFloat read write;
+    property fromValue: rtl.id read write;
+    property toValue: rtl.id read write;
+    property duration: CoreFoundation.CFTimeInterval read;
+  end;
 
-    property footerTitle: nullable NSString; public;
-
-    property rows: NSArray<AerisCoreUI.AWFTableSectionRow>; public;
-
+  AWFTableSection = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property title: nullable Foundation.NSString read write;
+    property footerTitle: nullable Foundation.NSString read write;
+    property rows: Foundation.NSArray<AWFTableSectionRow> read;
     [NonSwiftOnly]
-    class method sectionWithTitle(title: nullable NSString): instancetype; public;
+    class method sectionWithTitle(title: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method section(title: nullable NSString): instancetype; public;
+    class method section(title: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithTitle(title: nullable NSString): instancetype; public;
+    class constructor withTitle(title: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method sectionWithTitle(title: nullable NSString) rows(rows: NSArray<id>): instancetype; public;
+    class method sectionWithTitle(title: nullable Foundation.NSString) rows(rows: Foundation.NSArray<RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method section(title: nullable NSString) rows(rows: NSArray<id>): instancetype; public;
+    class method section(title: nullable Foundation.NSString) rows(rows: Foundation.NSArray<RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithTitle(title: nullable NSString) rows(rows: NSArray<id>): instancetype; public;
-    method addRow(row: AerisCoreUI.AWFTableSectionRow); public;
-    method addRows(rows: NSArray<id>); public;
+    class constructor withTitle(title: nullable Foundation.NSString) rows(rows: Foundation.NSArray<RemObjects.Oxygene.System.id>): RemObjects.Oxygene.System.instancetype;
+    method addRow(row: AWFTableSectionRow); virtual;
+    method addRows(rows: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
     [NonSwiftOnly]
-    method addRowWithTitle(title: NSString) value(value: nullable id): AerisCoreUI.AWFTableSectionRow; public;
+    method addRowWithTitle(title: Foundation.NSString) value(value: nullable rtl.id): AWFTableSectionRow; virtual;
     [Alias]
     [SwiftOnly]
-    method addRow(title: NSString) value(value: nullable id): AerisCoreUI.AWFTableSectionRow; public;
-    method rowAtIndex(&index: NSUInteger): nullable AerisCoreUI.AWFTableSectionRow; public;
-    method removeRow(row: AerisCoreUI.AWFTableSectionRow); public;
-    method removeRows(rows: NSArray<id>); public;
-    method removeAllRows; public;
-
+    method addRow(title: Foundation.NSString) value(value: nullable rtl.id): AWFTableSectionRow; virtual;
+    method rowAtIndex(&index: Foundation.NSUInteger): nullable AWFTableSectionRow; virtual;
+    method removeRow(row: AWFTableSectionRow); virtual;
+    method removeRows(rows: Foundation.NSArray<RemObjects.Oxygene.System.id>); virtual;
+    method removeAllRows; virtual;
   end;
 
-  AerisCoreUI.AWFTableSectionRow = class(AWFAutoCodingObject)
-  private
-
-    property title: NSString; public;
-
-    property value: nullable id; public;
-
-    property cellIdentifier: nullable NSString; public;
-
+  AWFTableSectionRow = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property title: Foundation.NSString read write;
+    property value: nullable rtl.id read write;
+    property cellIdentifier: nullable Foundation.NSString read write;
     [NonSwiftOnly]
-    class method rowWithTitle(title: NSString) value(value: nullable id): instancetype; public;
+    class method rowWithTitle(title: Foundation.NSString) value(value: nullable rtl.id): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method row(title: NSString) value(value: nullable id): instancetype; public;
+    class method row(title: Foundation.NSString) value(value: nullable rtl.id): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithTitle(title: NSString) value(value: nullable id): instancetype; public;
+    class constructor withTitle(title: Foundation.NSString) value(value: nullable rtl.id): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    class method rowWithTitle(title: NSString) value(value: nullable id) cellIdentifier(cellIdentifier: nullable NSString): instancetype; public;
+    class method rowWithTitle(title: Foundation.NSString) value(value: nullable rtl.id) cellIdentifier(cellIdentifier: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method row(title: NSString) value(value: nullable id) cellIdentifier(cellIdentifier: nullable NSString): instancetype; public;
+    class method row(title: Foundation.NSString) value(value: nullable rtl.id) cellIdentifier(cellIdentifier: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithTitle(title: NSString) value(value: nullable id) cellIdentifier(cellIdentifier: nullable NSString): instancetype; public;
-
+    class constructor withTitle(title: Foundation.NSString) value(value: nullable rtl.id) cellIdentifier(cellIdentifier: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
   end;
 
-  AerisCoreUI.AWFGraphSeriesRange = record
-  private
-
-    var min: CGFloat; public;
-    var max: CGFloat; public;
-
-  end;
-
-  AerisCoreUI.AWFGraphSeriesDomain = record
-  private
-
-    var xMin: CGFloat; public;
-    var xMax: CGFloat; public;
-    var yMin: CGFloat; public;
-    var yMax: CGFloat; public;
-
-  end;
-
-  AerisCoreUI.AWFGraphAxisType = enum (AWFGraphAxisTypeX = 0, X = 0, AWFGraphAxisTypeY = 1, Y = 1);
-
-  AerisCoreUI.AWFGraphSeries = class(NSObject)
-  private
-
-    property items: NSArray<id>; public;
-
-    property containsTimeBasedData: BOOL; public;
-
-    property roundingTimeInterval: NSTimeInterval; public;
-
-    property &delegate: nullable AerisCoreUI.IAWFGraphSeriesDelegate; public;
-
+  AWFTextStyleSpec = public class(AerisCore.AWFAutoCodingObject)
+  public
+    property backgroundColor: nullable UIKit.UIColor read write;
+    property font: nullable UIKit.UIFont read write;
+    property textColor: nullable UIKit.UIColor read write;
+    property textAlignment: UIKit.NSTextAlignment read write;
+    property shadowColor: nullable UIKit.UIColor read write;
+    property shadowOffset: CoreFoundation.CGSize read write;
+    property adjustsFontSizeToFitWidth: rtl.BOOL read write;
+    property minimumScaleFactor: CoreFoundation.CGFloat read write;
     [NonSwiftOnly]
-    class method seriesWithItems(items: NSArray<id>): instancetype; public;
+    method applyToLabel(label: UIKit.UILabel); virtual;
     [Alias]
     [SwiftOnly]
-    class method series(items: NSArray<id>): instancetype; public;
+    method apply(label: UIKit.UILabel); virtual;
+    [NonSwiftOnly]
+    method applyToLabel(label: UIKit.UILabel) withFontSize(fontSize: CoreFoundation.CGFloat); virtual;
+    [Alias]
+    [SwiftOnly]
+    method apply(label: UIKit.UILabel) withFontSize(fontSize: CoreFoundation.CGFloat); virtual;
+  end;
+
+  AWFTooltip = public class(UIKit.UIView)
+  public
+    property title: nullable Foundation.NSString read write;
+    property message: nullable Foundation.NSString read write;
+    property maxWidth: CoreFoundation.CGFloat read write;
+    property titleTextAttributes: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id> read write;
+    property messageTextAttributes: Foundation.NSDictionary<RemObjects.Oxygene.System.id,RemObjects.Oxygene.System.id> read write;
+    property backgroundFillColor: UIKit.UIColor read write;
+    property cornerRadius: CoreFoundation.CGFloat read write;
+    property contentEdgeInsets: UIKit.UIEdgeInsets read write;
+    property constrainedInsets: UIKit.UIEdgeInsets read write;
+    property anchorSize: CoreFoundation.CGSize read write;
+    property anchorOffset: UIKit.UIOffset read write;
+    property preferredArrowDirection: AWFTooltipArrowDirection read write;
+    property tapToDismissEnabled: rtl.BOOL read write;
+    property tapAnywhereToDismissEnabled: rtl.BOOL read write;
+    [NonSwiftOnly]
+    method initWithTitle(title: nullable Foundation.NSString) message(message: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithItems(items: NSArray<id>): instancetype; public;
+    class constructor withTitle(title: nullable Foundation.NSString) message(message: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method addSeriesItem(item: AerisCoreUI.AWFSeriesItem); public;
-    [Alias]
-    [SwiftOnly]
-    method &add(item: AerisCoreUI.AWFSeriesItem); public;
-    [NonSwiftOnly]
-    method addSeriesItems(items: NSArray<id>); public;
-    [Alias]
-    [SwiftOnly]
-    method addItems(items: NSArray<id>); public;
-    [NonSwiftOnly]
-    method removeSeriesItem(item: AerisCoreUI.AWFSeriesItem); public;
-    [Alias]
-    [SwiftOnly]
-    method &remove(item: AerisCoreUI.AWFSeriesItem); public;
-    [NonSwiftOnly]
-    method loadSeriesDataWithCompletion(completionBlock: method()); public;
-    [Alias]
-    [SwiftOnly]
-    method loadData(completionBlock: method()); public;
-    [NonSwiftOnly]
-    method rangeForAxis(axis: AerisCoreUI.AWFGraphAxisType): AerisCoreUI.AWFGraphSeriesRange; public;
-    [Alias]
-    [SwiftOnly]
-    method range(axis: AerisCoreUI.AWFGraphAxisType): AerisCoreUI.AWFGraphSeriesRange; public;
-    [NonSwiftOnly]
-    method valueIntervalForAxis(axis: AerisCoreUI.AWFGraphAxisType): CGFloat; public;
-    [Alias]
-    [SwiftOnly]
-    method valueInterval(axis: AerisCoreUI.AWFGraphAxisType): CGFloat; public;
-    [NonSwiftOnly]
-    method closestPointForAllSeriesToValue(value: CGFloat) forAxis(axis: AerisCoreUI.AWFGraphAxisType): nullable AerisCoreUI.AWFSeriesPoint; public;
-    [Alias]
-    [SwiftOnly]
-    method closestPointForAllSeries(value: CGFloat) &for(axis: AerisCoreUI.AWFGraphAxisType): nullable AerisCoreUI.AWFSeriesPoint; public;
-    method containsData: BOOL; public;
-    method cancelLoading; public;
-
-  end;
-
-  AerisCoreUI.IAWFGraphSeriesDelegate = interface(INSObject)
-    method graphSeriesDidStartLoading(series: AerisCoreUI.AWFGraphSeries); public;
-    method graphSeriesDidFinishLoading(series: AerisCoreUI.AWFGraphSeries); public;
-    [NonSwiftOnly]
-    method graphSeries(series: AerisCoreUI.AWFGraphSeries) didFailLoadingWithError(error: NSError); public;
-    [Alias]
-    [SwiftOnly]
-    method graphSeries(series: AerisCoreUI.AWFGraphSeries) didFailLoadingWith(error: NSError); public;
-
-  end;
-
-  AerisCoreUI.AWFGraphRendererType = enum ([NonSwiftOnly] AWFGraphRendererTypeLine = 0, [NonSwiftOnly] Line = 0, [SwiftOnly] line = 0, [NonSwiftOnly] AWFGraphRendererTypeBar = 1, [NonSwiftOnly] Bar = 1, [SwiftOnly] bar = 1);
-
-  AerisCoreUI.AWFGraphRenderer = class(NSObject)
-  private
-
-    property graphView: nullable AerisCoreUI.AWFGraphView; public;
-
-    property &delegate: nullable AerisCoreUI.IAWFGraphRendererDelegate; public;
-
-    [NonSwiftOnly]
-    method drawSeriesItem(seriesItem: AerisCoreUI.AWFSeriesItem); public;
-    [Alias]
-    [SwiftOnly]
-    method draw(seriesItem: AerisCoreUI.AWFSeriesItem); public;
-    method update; public;
-    method reset; public;
-    [NonSwiftOnly]
-    method adjustForZoomScale(zoomScale: CGFloat); public;
-    [Alias]
-    [SwiftOnly]
-    method adjust(zoomScale: CGFloat); public;
-    [NonSwiftOnly]
-    method hitTest(point: CGPoint) inView(view: UIView): CALayer; public;
-    [Alias]
-    [SwiftOnly]
-    method hitTest(point: CGPoint) &in(view: UIView): CALayer; public;
-    [NonSwiftOnly]
-    method selectItemAtIndex(&index: NSInteger) inSeriesItem(seriesItem: AerisCoreUI.AWFSeriesItem); public;
-    [Alias]
-    [SwiftOnly]
-    method selectItem(&index: NSInteger) &in(seriesItem: AerisCoreUI.AWFSeriesItem); public;
-    method deselectAllItems; public;
-
-  end;
-
-  AerisCoreUI.IAWFGraphRendererDelegate = interface(INSObject)
-    method graphRenderer(renderer: AerisCoreUI.AWFGraphRenderer) didSelectItemForSeries(seriesItem: AerisCoreUI.AWFSeriesItem) atIndex(&index: NSInteger); public;
-    method graphRenderer(renderer: AerisCoreUI.AWFGraphRenderer) didDeselectItemForSeries(seriesItem: AerisCoreUI.AWFSeriesItem) atIndex(&index: NSInteger); public;
-
-  end;
-
-  AerisCoreUI.AWFGraphView = class(UIView)
-  private
-
-    property series: nullable AerisCoreUI.AWFGraphSeries; public;
-
-    property xAxis: AerisCoreUI.AWFGraphAxis; public;
-
-    property xAxisRange: AerisCoreUI.AWFGraphSeriesRange; public;
-
-    property yAxis: AerisCoreUI.AWFGraphAxis; public;
-
-    property yAxisRange: AerisCoreUI.AWFGraphSeriesRange; public;
-
-    property seriesEdgeInsets: UIEdgeInsets; public;
-
-    property seriesInnerEdgeInsets: UIEdgeInsets; public;
-
-    property calloutView: AerisCoreUI.AWFGraphCalloutView; public;
-
-    property constrainedViewForCallout: UIView; public;
-
-    property zoomEnabled: BOOL; public;
-
-    property zoomScale: CGFloat; public;
-
-    property &delegate: nullable AerisCoreUI.IAWFGraphViewDelegate; public;
-
-    method reloadData; public;
-    method resetGraph; public;
-    method showLoading(loading: BOOL); public;
-    [NonSwiftOnly]
-    method containerViewForSeries: UIView; public;
-    [Alias]
-    [SwiftOnly]
-    method containerView: UIView; public;
-    [NonSwiftOnly]
-    method containerViewForAxis: UIView; public;
-    [Alias]
-    [SwiftOnly]
-    method containerView: UIView; public;
-    [NonSwiftOnly]
-    method containerViewForStaticAxis: UIView; public;
-    [Alias]
-    [SwiftOnly]
-    method containerView: UIView; public;
-    [NonSwiftOnly]
-    method seriesItemsForRendererType(rendererType: AerisCoreUI.AWFGraphRendererType): NSArray<id>; public;
-    [Alias]
-    [SwiftOnly]
-    method seriesItems(rendererType: AerisCoreUI.AWFGraphRendererType): NSArray<id>; public;
-    [NonSwiftOnly]
-    method rendererForType(rendererType: AerisCoreUI.AWFGraphRendererType): nullable AerisCoreUI.AWFGraphRenderer; public;
-    [Alias]
-    [SwiftOnly]
-    method renderer(rendererType: AerisCoreUI.AWFGraphRendererType): nullable AerisCoreUI.AWFGraphRenderer; public;
-    [NonSwiftOnly]
-    method scaleForAxis(axis: AerisCoreUI.AWFGraphAxisType): CGFloat; public;
-    [Alias]
-    [SwiftOnly]
-    method scale(axis: AerisCoreUI.AWFGraphAxisType): CGFloat; public;
-    [NonSwiftOnly]
-    method interpolationForValueAtX(xValue: CGFloat) y(yValue: CGFloat): CGPoint; public;
-    [Alias]
-    [SwiftOnly]
-    method interpolationForValue(xValue: CGFloat) y(yValue: CGFloat): CGPoint; public;
-    [NonSwiftOnly]
-    method valueForPosition(position: CGPoint) onAxis(axis: AerisCoreUI.AWFGraphAxisType): CGFloat; public;
-    [Alias]
-    [SwiftOnly]
-    method value(position: CGPoint) &on(axis: AerisCoreUI.AWFGraphAxisType): CGFloat; public;
-    [NonSwiftOnly]
-    method sizeForSeriesRange: CGSize; public;
-    [Alias]
-    [SwiftOnly]
-    method size: CGSize; public;
-    [NonSwiftOnly]
-    method domainForAllSeries: AerisCoreUI.AWFGraphSeriesDomain; public;
-    [Alias]
-    [SwiftOnly]
-    method domain: AerisCoreUI.AWFGraphSeriesDomain; public;
-    method visibleDomain: AerisCoreUI.AWFGraphSeriesDomain; public;
-    [NonSwiftOnly]
-    method selectItemAtIndex(&index: NSInteger) inSeriesItem(seriesItem: AerisCoreUI.AWFSeriesItem); public;
-    [Alias]
-    [SwiftOnly]
-    method selectItem(&index: NSInteger) &in(seriesItem: AerisCoreUI.AWFSeriesItem); public;
-    method deselectAllItems; public;
-    property XAxis:: id; public;
-
-    property XAxisRange:: AerisCoreUI.AWFGraphSeriesRange; public;
-
-    property YAxis:: id; public;
-
-    property YAxisRange:: AerisCoreUI.AWFGraphSeriesRange; public;
-
-
-  end;
-
-  AerisCoreUI.IAWFGraphViewDelegate = interface(INSObject)
-    method graphViewDidStartLoading(graphView: AerisCoreUI.AWFGraphView); public;
-    method graphViewDidFinishLoading(graphView: AerisCoreUI.AWFGraphView); public;
-    [NonSwiftOnly]
-    method graphView(graphView: AerisCoreUI.AWFGraphView) didFailLoadingWithError(error: NSError); public;
-    [Alias]
-    [SwiftOnly]
-    method graphView(graphView: AerisCoreUI.AWFGraphView) didFailLoadingWith(error: NSError); public;
-    method graphView(graphView: AerisCoreUI.AWFGraphView) didSelectItemForSeries(seriesItem: AerisCoreUI.AWFSeriesItem) atIndex(&index: NSInteger); public;
-    method graphView(graphView: AerisCoreUI.AWFGraphView) didDeselectItemForSeries(seriesItem: AerisCoreUI.AWFSeriesItem) atIndex(&index: NSInteger); public;
-    method graphView(graphView: AerisCoreUI.AWFGraphView) didPanToValueOnXAxis(xValue: CGFloat); public;
-
-  end;
-
-  AerisCoreUI.AWFSeriesModifier = enum ([NonSwiftOnly] AWFSeriesModifierNone = 0, [NonSwiftOnly] None = 0, [SwiftOnly] none = 0, [NonSwiftOnly] AWFSeriesModifierSum = 1, [NonSwiftOnly] Sum = 1, [SwiftOnly] sum = 1);
-
-  AerisCoreUI.AWFGraphValueFormatter = block(value: CGFloat): NSString;
-
-  AerisCoreUI.AWFSeriesItem = class(NSObject, INSCopying)
-  private
-
-    property title: NSString; public;
-
-    property identifier: NSString; public;
-
-    property data: NSArray<id>; public;
-
-    property xAxisPropertyName: NSString; public;
-
-    property yAxisPropertyName: NSString; public;
-
-    property interval: CGFloat; public;
-
-    property constrainToPositiveValues: BOOL; public;
-
-    property ignoreTime: BOOL; public;
-
-    property ignoreZeroValues: BOOL; public;
-
-    property modifier: AerisCoreUI.AWFSeriesModifier; public;
-
-    property rendererType: AerisCoreUI.AWFGraphRendererType; public;
-
-    property fillColor: nullable UIColor; public;
-
-    property strokeColor: nullable UIColor; public;
-
-    property strokeWidth: CGFloat; public;
-
-    property pointRadius: CGFloat; public;
-
-    property points: NSArray<id>; public;
-
-    property minDate: nullable NSDate; public;
-
-    property maxDate: nullable NSDate; public;
-
-    [NonSwiftOnly]
-    method rangeForAxis(axis: AerisCoreUI.AWFGraphAxisType): AerisCoreUI.AWFGraphSeriesRange; public;
-    [Alias]
-    [SwiftOnly]
-    method range(axis: AerisCoreUI.AWFGraphAxisType): AerisCoreUI.AWFGraphSeriesRange; public;
-    [NonSwiftOnly]
-    method closestPointToValue(value: CGFloat) forAxis(axis: AerisCoreUI.AWFGraphAxisType): nullable AerisCoreUI.AWFSeriesPoint; public;
-    [Alias]
-    [SwiftOnly]
-    method closestPoint(value: CGFloat) &for(axis: AerisCoreUI.AWFGraphAxisType): nullable AerisCoreUI.AWFSeriesPoint; public;
-    method setValueFormatter(formatter: method(value: CGFloat): NSString); public;
-    method formatValue(value: CGFloat): NSString; public;
-    method containsData: BOOL; public;
-    property fill: nullable UIColor; public;
-
-    property stroke: nullable UIColor; public;
-
-    property valueFormatter: method(value: CGFloat): NSString; public;
-
-    property XAxisPropertyName:: NSString; public;
-
-    property YAxisPropertyName:: NSString; public;
-
-
-  end;
-
-  AerisCoreUI.AWFSeriesPoint = class(NSObject)
-  private
-
-    property x: CGFloat; public;
-
-    property y: CGFloat; public;
-
-    class method point: instancetype; public;
-    [NonSwiftOnly]
-    class method pointWithX(x: CGFloat) y(y: CGFloat): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method point(x: CGFloat) y(y: CGFloat): instancetype; public;
+    method initWithMessage(message: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithX(x: CGFloat) y(y: CGFloat): instancetype; public;
-
-  end;
-
-  AerisCoreUI.AWFLineGraphRenderer = class(AerisCoreUI.AWFGraphRenderer)
-  private
-
-    property showPoints: BOOL; public;
-
-    property showLines: BOOL; public;
-
-    property fillPoints: BOOL; public;
-
-    property smoothed: BOOL; public;
-
-
-  end;
-
-  AerisCoreUI.AWFBarGraphRenderer = class(AerisCoreUI.AWFGraphRenderer)
-  private
-
-    property barSpacing: CGFloat; public;
-
-    property intervalSpacing: CGFloat; public;
-
-    property stacked: BOOL; public;
-
-    method neededWidthPerInterval: CGFloat; public;
-
-  end;
-
-  AerisCoreUI.AWFGraphAxisOrientation = enum ([NonSwiftOnly] AWFGraphAxisOrientationLeft = 0, [NonSwiftOnly] Left = 0, [SwiftOnly] left = 0, [NonSwiftOnly] AWFGraphAxisOrientationRight = 1, [NonSwiftOnly] Right = 1, [SwiftOnly] right = 1, [NonSwiftOnly] AWFGraphAxisOrientationBottom = 2, [NonSwiftOnly] Bottom = 2, [SwiftOnly] bottom = 2, [NonSwiftOnly] AWFGraphAxisOrientationTop = 3, [NonSwiftOnly] Top = 3, [SwiftOnly] top = 3);
-
-  AerisCoreUI.AWFGraphAxis = class(NSObject)
-  private
-
-    property view: UIView; public;
-
-    property gridView: nullable UIView; public;
-
-    property orientation: AerisCoreUI.AWFGraphAxisOrientation; public;
-
-    property totalTicks: NSInteger; public;
-
-    property tickInterval: CGFloat; public;
-
-    property tickValues: NSArray<id>; public;
-
-    property minimumPixelsPerTick: CGFloat; public;
-
-    property tickColor: nullable UIColor; public;
-
-    property gridColor: nullable UIColor; public;
-
-    property &unit: nullable NSString; public;
-
-    property textStyle: nullable AerisCoreUI.AWFTextStyleSpec; public;
-
-    property staticPosition: BOOL; public;
-
-    property graphView: nullable AerisCoreUI.AWFGraphView; public;
-
-    method setTickFormatter(formatter: method(value: CGFloat): NSString); public;
-    method renderAxis; public;
-    method updateLayout; public;
+    class constructor withMessage(message: nullable Foundation.NSString): RemObjects.Oxygene.System.instancetype;
     [NonSwiftOnly]
-    method adjustForZoomScale(zoomScale: CGFloat); public;
-    [Alias]
-    [SwiftOnly]
-    method adjust(zoomScale: CGFloat); public;
-    property tick: nullable UIColor; public;
-
-    property tickFormatter: method(value: CGFloat): NSString; public;
-
-
-  end;
-
-  AerisCoreUI.AWFGraphTimeFormatter = block(date: NSDate): NSString;
-
-  AerisCoreUI.AWFGraphTimeAxis = class(AerisCoreUI.AWFGraphAxis)
-  private
-
-    property timeZone: NSTimeZone; public;
-
-
-  end;
-
-  AerisCoreUI.AWFGraphTimeUnit = class(NSObject)
-  private
-
-    property name: NSString; public;
-
-    property interval: NSTimeInterval; public;
-
-    class method &unit: instancetype; public;
-    [NonSwiftOnly]
-    class method unitWithName(name: NSString) interval(interval: NSTimeInterval): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method &unit(name: NSString) interval(interval: NSTimeInterval): instancetype; public;
+    method initWithContentView(contentView: UIKit.UIView): RemObjects.Oxygene.System.instancetype; virtual;
     [InitFromClassFactoryMethod]
     [Alias]
     [SwiftOnly]
-    class constructor withWithName(name: NSString) interval(interval: NSTimeInterval): instancetype; public;
-    method setFormatter(formatter: method(date: NSDate): NSString); public;
-    method formattedDate(date: NSDate): nullable NSString; public;
-    property formatter: method(date: NSDate): NSString; public;
-
-
+    class constructor withContentView(contentView: UIKit.UIView): RemObjects.Oxygene.System.instancetype;
+    [NonSwiftOnly]
+    method presentFromPoint(point: CoreFoundation.CGPoint) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method present(point: CoreFoundation.CGPoint) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method presentFromRect(rect: CoreFoundation.CGRect) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method present(rect: CoreFoundation.CGRect) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [NonSwiftOnly]
+    method presentFromView(fromView: UIKit.UIView) inView(view: UIKit.UIView) constrainedToView(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    [Alias]
+    [SwiftOnly]
+    method present(fromView: UIKit.UIView) &in(view: UIKit.UIView) constrainedTo(constrainedView: UIKit.UIView) animated(animated: rtl.BOOL); virtual;
+    method dismiss(animated: rtl.BOOL); virtual;
+    property backgroundFill: UIKit.UIColor read write;
   end;
 
-  AerisCoreUI.AWFGraphCalloutArrowDirection = enum ([NonSwiftOnly] AWFGraphCalloutArrowDirectionUp = 1, [NonSwiftOnly] Up = 1, [SwiftOnly] up = 1, [NonSwiftOnly] AWFGraphCalloutArrowDirectionDown = 2, [NonSwiftOnly] Down = 2, [SwiftOnly] down = 2, [NonSwiftOnly] AWFGraphCalloutArrowDirectionLeft = 4, [NonSwiftOnly] Left = 4, [SwiftOnly] left = 4, [NonSwiftOnly] AWFGraphCalloutArrowDirectionRight = 5, [NonSwiftOnly] Right = 5, [SwiftOnly] right = 5, [NonSwiftOnly] AWFGraphCalloutArrowDirectionHorizontal = 6, [NonSwiftOnly] Horizontal = 6, [SwiftOnly] horizontal = 6, [NonSwiftOnly] AWFGraphCalloutArrowDirectionVertical = 3, [NonSwiftOnly] Vertical = 3, [SwiftOnly] vertical = 3);
+  AWFTooltipAnimationType = public enum ([NonSwiftOnly] AWFTooltipAnimationTypeFade = 0, 
+                                        [NonSwiftOnly] Fade = 0, 
+                                        [SwiftOnly] fade = 0);
 
-  AerisCoreUI.AWFGraphCalloutView = class(UIView)
-  private
+  AWFTooltipArrowDirection = public enum ([NonSwiftOnly] AWFTooltipArrowDirectionUp = 1, 
+                                          [NonSwiftOnly] Up = 1, 
+                                          [SwiftOnly] up = 1, 
+                                          [NonSwiftOnly] AWFTooltipArrowDirectionDown = 2, 
+                                          [NonSwiftOnly] Down = 2, 
+                                          [SwiftOnly] down = 2, 
+                                          [NonSwiftOnly] AWFTooltipArrowDirectionLeft = 4, 
+                                          [NonSwiftOnly] Left = 4, 
+                                          [SwiftOnly] left = 4, 
+                                          [NonSwiftOnly] AWFTooltipArrowDirectionRight = 8, 
+                                          [NonSwiftOnly] Right = 8, 
+                                          [SwiftOnly] right = 8, 
+                                          [NonSwiftOnly] AWFTooltipArrowDirectionHorizontal = 12, 
+                                          [NonSwiftOnly] Horizontal = 12, 
+                                          [SwiftOnly] horizontal = 12, 
+                                          [NonSwiftOnly] AWFTooltipArrowDirectionVertical = 3, 
+                                          [NonSwiftOnly] Vertical = 3, 
+                                          [SwiftOnly] vertical = 3, 
+                                          [NonSwiftOnly] AWFTooltipArrowDirectionAny = 15, 
+                                          [NonSwiftOnly] Any = 15, 
+                                          [SwiftOnly] any = 15);
 
-    property titleLabel: nullable UILabel; public;
+  AWFValueType = public enum ([NonSwiftOnly] AWFValueTypeNumber = 0, 
+                              [NonSwiftOnly] Number = 0, 
+                              [SwiftOnly] number = 0, 
+                              [NonSwiftOnly] AWFValueTypePoint = 1, 
+                              [NonSwiftOnly] Point = 1, 
+                              [SwiftOnly] point = 1, 
+                              [NonSwiftOnly] AWFValueTypeSize = 2, 
+                              [NonSwiftOnly] Size = 2, 
+                              [SwiftOnly] size = 2, 
+                              [NonSwiftOnly] AWFValueTypeRect = 3, 
+                              [NonSwiftOnly] Rect = 3, 
+                              [SwiftOnly] rect = 3, 
+                              [NonSwiftOnly] AWFValueTypeAffineTransform = 4, 
+                              [NonSwiftOnly] AffineTransform = 4, 
+                              [SwiftOnly] affineTransform = 4, 
+                              [NonSwiftOnly] AWFValueTypeTransform3D = 5, 
+                              [NonSwiftOnly] Transform3D = 5, 
+                              [SwiftOnly] transform3D = 5, 
+                              [NonSwiftOnly] AWFValueTypeUnknown = 6, 
+                              [NonSwiftOnly] Unknown = 6, 
+                              [SwiftOnly] unknown = 6);
 
-    property contentEdgeInsets: UIEdgeInsets; public;
-
-    property arrowDirection: AerisCoreUI.AWFGraphCalloutArrowDirection; public;
-
+  CAKeyframeAnimation_AerisCoreUICategory = public extension class(QuartzCore.CAKeyframeAnimation)
+  public
     [NonSwiftOnly]
-    method updateWithTitle(title: nullable NSString) value(value: nullable NSString) label(label: nullable NSString) color(color: nullable UIColor); public;
+    class method awf_animationWithKeyPath(keyPath: Foundation.NSString) fromDouble(fromValue: Double) toDouble(toValue: Double) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method update(title: nullable NSString) value(value: nullable NSString) label(label: nullable NSString) color(color: nullable UIColor); public;
+    class method awf_animation(keyPath: Foundation.NSString) &from(fromValue: Double) &to(toValue: Double) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
     [NonSwiftOnly]
-    method updateWithTitle(title: nullable NSString) items(items: NSArray<id>); public;
+    class method awf_animationFromPoint(fromValue: CoreFoundation.CGPoint) toPoint(toValue: CoreFoundation.CGPoint) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method update(title: nullable NSString) items(items: NSArray<id>); public;
+    class method awf_animation(fromValue: CoreFoundation.CGPoint) &to(toValue: CoreFoundation.CGPoint) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
     [NonSwiftOnly]
-    method presentFromPoint(point: CGPoint) constrainedToView(constrainedView: UIView); public;
+    class method awf_animationFromSize(fromValue: CoreFoundation.CGSize) toSize(toValue: CoreFoundation.CGSize) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    method present(point: CGPoint) constrainedTo(constrainedView: UIView); public;
-    method dismiss(animated: BOOL); public;
-
+    class method awf_animation(fromValue: CoreFoundation.CGSize) &to(toValue: CoreFoundation.CGSize) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    class method awf_animationFromRect(fromValue: CoreFoundation.CGRect) toRect(toValue: CoreFoundation.CGRect) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_animation(fromValue: CoreFoundation.CGRect) &to(toValue: CoreFoundation.CGRect) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    class method awf_animationFromColor(fromValue: UIKit.UIColor) toColor(toValue: UIKit.UIColor) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_animation(fromValue: UIKit.UIColor) &to(toValue: UIKit.UIColor) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [NonSwiftOnly]
+    class method awf_animationFromTransform(fromValue: QuartzCore.CATransform3D) toTransform(toValue: QuartzCore.CATransform3D) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_animation(fromValue: QuartzCore.CATransform3D) &to(toValue: QuartzCore.CATransform3D) easing(easing: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
   end;
 
-  AerisCoreUI.AerisCoreUICategory = extension class(CALayer)
-  private
-
-    method awf_addAnimation(animation: CAAnimation) forKey(key: nullable NSString); public;
-
+  CAMediaTimingFunction_AerisCoreUICategory = public extension class(QuartzCore.CAMediaTimingFunction)
+  public
+    [NonSwiftOnly]
+    class method awf_functionWithEasing(easingFunction: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_function(easingFunction: AWFEasing): RemObjects.Oxygene.System.instancetype; virtual;
   end;
 
-  AerisCoreUI.CAKeyframeAnimation_AerisCoreUICategory = extension class(CAKeyframeAnimation)
-  private
-
+  CATransaction_AerisCoreUICategory = public extension class(QuartzCore.CATransaction)
+  public
     [NonSwiftOnly]
-    class method awf_animationWithKeyPath(keyPath: NSString) fromDouble(fromValue: Double) toDouble(toValue: Double) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
+    class method awf_transactionByDisablingActions(&block: method()); virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_animation(keyPath: NSString) &from(fromValue: Double) &to(toValue: Double) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
+    class method awf_transaction(&block: method()); virtual;
     [NonSwiftOnly]
-    class method awf_animationFromPoint(fromValue: CGPoint) toPoint(toValue: CGPoint) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
+    class method awf_beginTransactionWithCompletionBlock(&block: method()); virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_animation(fromValue: CGPoint) &to(toValue: CGPoint) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [NonSwiftOnly]
-    class method awf_animationFromSize(fromValue: CGSize) toSize(toValue: CGSize) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_animation(fromValue: CGSize) &to(toValue: CGSize) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [NonSwiftOnly]
-    class method awf_animationFromRect(fromValue: CGRect) toRect(toValue: CGRect) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_animation(fromValue: CGRect) &to(toValue: CGRect) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [NonSwiftOnly]
-    class method awf_animationFromColor(fromValue: UIColor) toColor(toValue: UIColor) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_animation(fromValue: UIColor) &to(toValue: UIColor) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [NonSwiftOnly]
-    class method awf_animationFromTransform(fromValue: CATransform3D) toTransform(toValue: CATransform3D) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_animation(fromValue: CATransform3D) &to(toValue: CATransform3D) easing(easing: AerisCoreUI.AWFEasing): instancetype; public;
-
+    class method awf_beginTransaction(&block: method()); virtual;
+    class method awf_performTransaction(&block: method()) completionBlock(completionBlock: method()); virtual;
   end;
 
-  AerisCoreUI.CAMediaTimingFunction_AerisCoreUICategory = extension class(CAMediaTimingFunction)
-  private
-
-    [NonSwiftOnly]
-    class method awf_functionWithEasing(easingFunction: AerisCoreUI.AWFEasing): instancetype; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_function(easingFunction: AerisCoreUI.AWFEasing): instancetype; public;
-
+  IAWFGraphRendererDelegate = public interface(Foundation.INSObject)
+    method graphRenderer(renderer: AWFGraphRenderer) didSelectItemForSeries(seriesItem: AWFSeriesItem) atIndex(&index: Foundation.NSInteger); virtual;
+    method graphRenderer(renderer: AWFGraphRenderer) didDeselectItemForSeries(seriesItem: AWFSeriesItem) atIndex(&index: Foundation.NSInteger); virtual;
   end;
 
-  AerisCoreUI.CATransaction_AerisCoreUICategory = extension class(CATransaction)
-  private
-
+  IAWFGraphSeriesDelegate = public interface(Foundation.INSObject)
+    method graphSeriesDidStartLoading(series: AWFGraphSeries); virtual;
+    method graphSeriesDidFinishLoading(series: AWFGraphSeries); virtual;
     [NonSwiftOnly]
-    class method awf_transactionByDisablingActions(&block: method()); public;
+    method graphSeries(series: AWFGraphSeries) didFailLoadingWithError(error: Foundation.NSError); virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_transaction(&block: method()); public;
-    [NonSwiftOnly]
-    class method awf_beginTransactionWithCompletionBlock(&block: method()); public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_beginTransaction(&block: method()); public;
-    class method awf_performTransaction(&block: method()) completionBlock(completionBlock: method()); public;
-
+    method graphSeries(series: AWFGraphSeries) didFailLoadingWith(error: Foundation.NSError); virtual;
   end;
 
-  AerisCoreUI.AWFValueType = enum ([NonSwiftOnly] AWFValueTypeNumber = 0, [NonSwiftOnly] Number = 0, [SwiftOnly] number = 0, [NonSwiftOnly] AWFValueTypePoint = 1, [NonSwiftOnly] Point = 1, [SwiftOnly] point = 1, [NonSwiftOnly] AWFValueTypeSize = 2, [NonSwiftOnly] Size = 2, [SwiftOnly] size = 2, [NonSwiftOnly] AWFValueTypeRect = 3, [NonSwiftOnly] Rect = 3, [SwiftOnly] rect = 3, [NonSwiftOnly] AWFValueTypeAffineTransform = 4, [NonSwiftOnly] AffineTransform = 4, [SwiftOnly] affineTransform = 4, [NonSwiftOnly] AWFValueTypeTransform3D = 8, [NonSwiftOnly] Transform3D = 8, [SwiftOnly] transform3D = 8, [NonSwiftOnly] AWFValueTypeUnknown = 9, [NonSwiftOnly] Unknown = 9, [SwiftOnly] unknown = 9);
-
-  AerisCoreUI.NSValue_AerisCoreUICategory = extension class(NSValue)
-  private
-
-    method awf_rectValue: CGRect; public;
-    method awf_sizeValue: CGSize; public;
-    method awf_pointValue: CGPoint; public;
+  IAWFGraphViewDelegate = public interface(Foundation.INSObject)
+    method graphViewDidStartLoading(graphView: AWFGraphView); virtual;
+    method graphViewDidFinishLoading(graphView: AWFGraphView); virtual;
     [NonSwiftOnly]
-    method awf_affineTransformValue: CGAffineTransform; public;
+    method graphView(graphView: AWFGraphView) didFailLoadingWithError(error: Foundation.NSError); virtual;
     [Alias]
     [SwiftOnly]
-    method awf_affineTransform: CGAffineTransform; public;
-    [NonSwiftOnly]
-    class method awf_valueWithRect(rect: CGRect): NSValue; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_value(rect: CGRect): NSValue; public;
-    [NonSwiftOnly]
-    class method awf_valueWithSize(size: CGSize): NSValue; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_value(size: CGSize): NSValue; public;
-    [NonSwiftOnly]
-    class method awf_valueWithPoint(point: CGPoint): NSValue; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_value(point: CGPoint): NSValue; public;
-    [NonSwiftOnly]
-    class method awf_valueWithAffineTransform(transform: CGAffineTransform): NSValue; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_value(transform: CGAffineTransform): NSValue; public;
-    method awf_type: AerisCoreUI.AWFValueType; public;
-
+    method graphView(graphView: AWFGraphView) didFailLoadingWith(error: Foundation.NSError); virtual;
+    method graphView(graphView: AWFGraphView) didSelectItemForSeries(seriesItem: AWFSeriesItem) atIndex(&index: Foundation.NSInteger); virtual;
+    method graphView(graphView: AWFGraphView) didDeselectItemForSeries(seriesItem: AWFSeriesItem) atIndex(&index: Foundation.NSInteger); virtual;
+    method graphView(graphView: AWFGraphView) didPanToValueOnXAxis(xValue: CoreFoundation.CGFloat); virtual;
   end;
 
-  AerisCoreUI.UIBezierPath_AerisCoreUICategory = extension class(UIBezierPath)
-  private
-
+  NSValue_AerisCoreUICategory = public extension class(Foundation.NSValue)
+  public
+    method awf_rectValue: CoreFoundation.CGRect; virtual;
+    method awf_sizeValue: CoreFoundation.CGSize; virtual;
+    method awf_pointValue: CoreFoundation.CGPoint; virtual;
     [NonSwiftOnly]
-    class method awf_pointsForArrowFromPoint(startPoint: CGPoint) toPoint(endPoint: CGPoint) tailWidth(tailWidth: CGFloat) headWidth(headWidth: CGFloat) headLength(headLength: CGFloat) points(points: ^CGPoint) count(count: NSUInteger); public;
+    method awf_affineTransformValue: CoreFoundation.CGAffineTransform; virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_pointsForArrow(startPoint: CGPoint) &to(endPoint: CGPoint) tailWidth(tailWidth: CGFloat) headWidth(headWidth: CGFloat) headLength(headLength: CGFloat) points(points: ^CGPoint) count(count: NSUInteger); public;
+    method awf_affineTransform: CoreFoundation.CGAffineTransform; virtual;
     [NonSwiftOnly]
-    class method awf_bezierPathWithArrowFromPoint(startPoint: CGPoint) toPoint(endPoint: CGPoint) tailWidth(tailWidth: CGFloat) headWidth(headWidth: CGFloat) headLength(headLength: CGFloat): instancetype; public;
+    class method awf_valueWithRect(rect: CoreFoundation.CGRect): Foundation.NSValue; virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_bezierPathWithArrow(startPoint: CGPoint) &to(endPoint: CGPoint) tailWidth(tailWidth: CGFloat) headWidth(headWidth: CGFloat) headLength(headLength: CGFloat): instancetype; public;
+    class method awf_value(rect: CoreFoundation.CGRect): Foundation.NSValue; virtual;
     [NonSwiftOnly]
-    method awf_smoothedPathWithGranularity(granularity: NSInteger): UIBezierPath; public;
+    class method awf_valueWithSize(size: CoreFoundation.CGSize): Foundation.NSValue; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_smoothedPath(granularity: NSInteger): UIBezierPath; public;
-
+    class method awf_value(size: CoreFoundation.CGSize): Foundation.NSValue; virtual;
+    [NonSwiftOnly]
+    class method awf_valueWithPoint(point: CoreFoundation.CGPoint): Foundation.NSValue; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_value(point: CoreFoundation.CGPoint): Foundation.NSValue; virtual;
+    [NonSwiftOnly]
+    class method awf_valueWithAffineTransform(transform: CoreFoundation.CGAffineTransform): Foundation.NSValue; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_value(transform: CoreFoundation.CGAffineTransform): Foundation.NSValue; virtual;
+    method awf_type: AWFValueType; virtual;
   end;
 
-  AerisCoreUI.UIColor_AerisCoreUICategory = extension class(UIColor)
-  private
-
+  UIBezierPath_AerisCoreUICategory = public extension class(UIKit.UIBezierPath)
+  public
     [NonSwiftOnly]
-    class method awf_colorWithRed(red: CGFloat) green(green: CGFloat) blue(blue: CGFloat) alpha(alpha: CGFloat): UIColor; public;
+    class method awf_pointsForArrowFromPoint(startPoint: CoreFoundation.CGPoint) toPoint(endPoint: CoreFoundation.CGPoint) tailWidth(tailWidth: CoreFoundation.CGFloat) headWidth(headWidth: CoreFoundation.CGFloat) headLength(headLength: CoreFoundation.CGFloat) points(points: ^CoreFoundation.CGPoint) count(count: Foundation.NSUInteger); virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_color(red: CGFloat) green(green: CGFloat) blue(blue: CGFloat) alpha(alpha: CGFloat): UIColor; public;
+    class method awf_pointsForArrow(startPoint: CoreFoundation.CGPoint) &to(endPoint: CoreFoundation.CGPoint) tailWidth(tailWidth: CoreFoundation.CGFloat) headWidth(headWidth: CoreFoundation.CGFloat) headLength(headLength: CoreFoundation.CGFloat) points(points: ^CoreFoundation.CGPoint) count(count: Foundation.NSUInteger); virtual;
     [NonSwiftOnly]
-    class method awf_colorWithRGB(rgb: NSString): UIColor; public;
+    class method awf_bezierPathWithArrowFromPoint(startPoint: CoreFoundation.CGPoint) toPoint(endPoint: CoreFoundation.CGPoint) tailWidth(tailWidth: CoreFoundation.CGFloat) headWidth(headWidth: CoreFoundation.CGFloat) headLength(headLength: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_color(rgb: NSString): UIColor; public;
+    class method awf_bezierPathWithArrow(startPoint: CoreFoundation.CGPoint) &to(endPoint: CoreFoundation.CGPoint) tailWidth(tailWidth: CoreFoundation.CGFloat) headWidth(headWidth: CoreFoundation.CGFloat) headLength(headLength: CoreFoundation.CGFloat): RemObjects.Oxygene.System.instancetype; virtual;
     [NonSwiftOnly]
-    class method awf_colorWithHue(hue: CGFloat) saturation(saturation: CGFloat) brightness(brightness: CGFloat) alpha(alpha: CGFloat): UIColor; public;
+    method awf_smoothedPathWithGranularity(granularity: Foundation.NSInteger): UIKit.UIBezierPath; virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_color(hue: CGFloat) saturation(saturation: CGFloat) brightness(brightness: CGFloat) alpha(alpha: CGFloat): UIColor; public;
-    [NonSwiftOnly]
-    class method awf_colorWithHSL(hsl: NSString): UIColor; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_color(hsl: NSString): UIColor; public;
-    [NonSwiftOnly]
-    method awf_isEqualToColor(otherColor: UIColor): BOOL; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_isEqual(otherColor: UIColor): BOOL; public;
-    method awf_adjustAlpha(alpha: CGFloat): UIColor; public;
-    [NonSwiftOnly]
-    method awf_interpolatedToColor(toColor: UIColor) position(position: CGFloat): UIColor; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_interpolated(toColor: UIColor) position(position: CGFloat): UIColor; public;
-    [NonSwiftOnly]
-    class method awf_colorWithHex(hex: NSString): UIColor; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_color(hex: NSString): UIColor; public;
-    method awf_hexValue: nullable NSString; public;
-    [NonSwiftOnly]
-    method awf_hexValueWithAlpha(includeAlpha: BOOL): nullable NSString; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_hexValue(includeAlpha: BOOL): nullable NSString; public;
-    method awf_adjustBrightness(amount: CGFloat): nullable UIColor; public;
-    method awf_grayscale: UIColor; public;
-    method awf_isLightColor: BOOL; public;
-    method awf_red: CGFloat; public;
-    method awf_green: CGFloat; public;
-    method awf_blue: CGFloat; public;
-    method awf_alpha: CGFloat; public;
-
+    method awf_smoothedPath(granularity: Foundation.NSInteger): UIKit.UIBezierPath; virtual;
   end;
 
-  AerisCoreUI.AWFControlActionBlock = block(sender: id);
-
-  AerisCoreUI.UIControl_AerisCoreUICategory = extension class(UIControl)
-  private
-
+  UIColor_AerisCoreUICategory = public extension class(UIKit.UIColor)
+  public
     [NonSwiftOnly]
-    method addEventHandler(handler: method(sender: id)) forControlEvents(controlEvents: UIControlEvents); public;
+    class method awf_colorWithRed(red: CoreFoundation.CGFloat) green(green: CoreFoundation.CGFloat) blue(blue: CoreFoundation.CGFloat) alpha(alpha: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
     [Alias]
     [SwiftOnly]
-    method addEventHandler(handler: method(sender: id)) &for(controlEvents: UIControlEvents); public;
-
+    class method awf_color(red: CoreFoundation.CGFloat) green(green: CoreFoundation.CGFloat) blue(blue: CoreFoundation.CGFloat) alpha(alpha: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
+    [NonSwiftOnly]
+    class method awf_colorWithRGB(rgb: Foundation.NSString): UIKit.UIColor; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_color(rgb: Foundation.NSString): UIKit.UIColor; virtual;
+    [NonSwiftOnly]
+    class method awf_colorWithHue(hue: CoreFoundation.CGFloat) saturation(saturation: CoreFoundation.CGFloat) brightness(brightness: CoreFoundation.CGFloat) alpha(alpha: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_color(hue: CoreFoundation.CGFloat) saturation(saturation: CoreFoundation.CGFloat) brightness(brightness: CoreFoundation.CGFloat) alpha(alpha: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
+    [NonSwiftOnly]
+    class method awf_colorWithHSL(hsl: Foundation.NSString): UIKit.UIColor; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_color(hsl: Foundation.NSString): UIKit.UIColor; virtual;
+    [NonSwiftOnly]
+    method awf_isEqualToColor(otherColor: UIKit.UIColor): rtl.BOOL; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_isEqual(otherColor: UIKit.UIColor): rtl.BOOL; virtual;
+    method awf_adjustAlpha(alpha: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
+    [NonSwiftOnly]
+    method awf_interpolatedToColor(toColor: UIKit.UIColor) position(position: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_interpolated(toColor: UIKit.UIColor) position(position: CoreFoundation.CGFloat): UIKit.UIColor; virtual;
+    [NonSwiftOnly]
+    class method awf_colorWithHex(hex: Foundation.NSString): UIKit.UIColor; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_color(hex: Foundation.NSString): UIKit.UIColor; virtual;
+    method awf_hexValue: nullable Foundation.NSString; virtual;
+    [NonSwiftOnly]
+    method awf_hexValueWithAlpha(includeAlpha: rtl.BOOL): nullable Foundation.NSString; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_hexValue(includeAlpha: rtl.BOOL): nullable Foundation.NSString; virtual;
+    method awf_adjustBrightness(amount: CoreFoundation.CGFloat): nullable UIKit.UIColor; virtual;
+    method awf_grayscale: UIKit.UIColor; virtual;
+    method awf_isLightColor: rtl.BOOL; virtual;
+    method awf_red: CoreFoundation.CGFloat; virtual;
+    method awf_green: CoreFoundation.CGFloat; virtual;
+    method awf_blue: CoreFoundation.CGFloat; virtual;
+    method awf_alpha: CoreFoundation.CGFloat; virtual;
   end;
 
-  AerisCoreUI.AWFDevicePlatform = enum ([NonSwiftOnly] AWFDevicePlatformUnknown = 0, [NonSwiftOnly] PlatformUnknown = 0, [SwiftOnly] platformUnknown = 0, [NonSwiftOnly] AWFDevicePlatformIPhone1G = 1, [NonSwiftOnly] PlatformIPhone1G = 1, [SwiftOnly] platformIPhone1G = 1, [NonSwiftOnly] AWFDevicePlatformIPhone3G = 2, [NonSwiftOnly] PlatformIPhone3G = 2, [SwiftOnly] platformIPhone3G = 2, [NonSwiftOnly] AWFDevicePlatformIPhone3GS = 3, [NonSwiftOnly] PlatformIPhone3GS = 3, [SwiftOnly] platformIPhone3GS = 3, [NonSwiftOnly] AWFDevicePlatformIPhone4 = 4, [NonSwiftOnly] PlatformIPhone4 = 4, [SwiftOnly] platformIPhone4 = 4, [NonSwiftOnly] AWFDevicePlatformIPhone4S = 8, [NonSwiftOnly] PlatformIPhone4S = 8, [SwiftOnly] platformIPhone4S = 8, [NonSwiftOnly] AWFDevicePlatformIPhone5 = 9, [NonSwiftOnly] PlatformIPhone5 = 9, [SwiftOnly] platformIPhone5 = 9, [NonSwiftOnly] AWFDevicePlatformIPhone5S = 10, [NonSwiftOnly] PlatformIPhone5S = 10, [SwiftOnly] platformIPhone5S = 10, [NonSwiftOnly] AWFDevicePlatformIPhone5C = 5, [NonSwiftOnly] PlatformIPhone5C = 5, [SwiftOnly] platformIPhone5C = 5, [NonSwiftOnly] AWFDevicePlatformIPhone6 = 11, [NonSwiftOnly] PlatformIPhone6 = 11, [SwiftOnly] platformIPhone6 = 11, [NonSwiftOnly] AWFDevicePlatformIPhone6Plus = 12, [NonSwiftOnly] PlatformIPhone6Plus = 12, [SwiftOnly] platformIPhone6Plus = 12, [NonSwiftOnly] AWFDevicePlatformIPhone6S = 13, [NonSwiftOnly] PlatformIPhone6S = 13, [SwiftOnly] platformIPhone6S = 13, [NonSwiftOnly] AWFDevicePlatformIPhone6SPlus = 6, [NonSwiftOnly] PlatformIPhone6SPlus = 6, [SwiftOnly] platformIPhone6SPlus = 6, [NonSwiftOnly] AWFDevicePlatformIPad1 = 14, [NonSwiftOnly] PlatformIPad1 = 14, [SwiftOnly] platformIPad1 = 14, [NonSwiftOnly] AWFDevicePlatformIPad2 = 15, [NonSwiftOnly] PlatformIPad2 = 15, [SwiftOnly] platformIPad2 = 15, [NonSwiftOnly] AWFDevicePlatformIPad3 = 7, [NonSwiftOnly] PlatformIPad3 = 7, [SwiftOnly] platformIPad3 = 7, [NonSwiftOnly] AWFDevicePlatformIPad4 = 16, [NonSwiftOnly] PlatformIPad4 = 16, [SwiftOnly] platformIPad4 = 16, [NonSwiftOnly] AWFDevicePlatformIPadAir = 17, 
-[NonSwiftOnly] PlatformIPadAir = 17, [SwiftOnly] platformIPadAir = 17, [NonSwiftOnly] AWFDevicePlatformIPadAir2 = 18, [NonSwiftOnly] PlatformIPadAir2 = 18, [SwiftOnly] platformIPadAir2 = 18, [NonSwiftOnly] AWFDevicePlatformIPadPro = 19, [NonSwiftOnly] PlatformIPadPro = 19, [SwiftOnly] platformIPadPro = 19, [NonSwiftOnly] AWFDevicePlatformIPadMini1 = 20, [NonSwiftOnly] PlatformIPadMini1 = 20, [SwiftOnly] platformIPadMini1 = 20, [NonSwiftOnly] AWFDevicePlatformIPadMini2 = 21, [NonSwiftOnly] PlatformIPadMini2 = 21, [SwiftOnly] platformIPadMini2 = 21, [NonSwiftOnly] AWFDevicePlatformIPadMini3 = 22, [NonSwiftOnly] PlatformIPadMini3 = 22, [SwiftOnly] platformIPadMini3 = 22, [NonSwiftOnly] AWFDevicePlatformiPadMini4 = 23, [NonSwiftOnly] PlatformiPadMini4 = 23, [SwiftOnly] platformiPadMini4 = 23, [NonSwiftOnly] AWFDevicePlatformIPod1G = 24, [NonSwiftOnly] PlatformIPod1G = 24, [SwiftOnly] platformIPod1G = 24, [NonSwiftOnly] AWFDevicePlatformIPod2G = 25, [NonSwiftOnly] PlatformIPod2G = 25, [SwiftOnly] platformIPod2G = 25, [NonSwiftOnly] AWFDevicePlatformIPod3G = 26, [NonSwiftOnly] PlatformIPod3G = 26, [SwiftOnly] platformIPod3G = 26, [NonSwiftOnly] AWFDevicePlatformIPod4G = 27, [NonSwiftOnly] PlatformIPod4G = 27, [SwiftOnly] platformIPod4G = 27, [NonSwiftOnly] AWFDevicePlatformIPod5G = 28, [NonSwiftOnly] PlatformIPod5G = 28, [SwiftOnly] platformIPod5G = 28, [NonSwiftOnly] AWFDevicePlatformAppleWatch = 29, [NonSwiftOnly] PlatformAppleWatch = 29, [SwiftOnly] platformAppleWatch = 29, [NonSwiftOnly] AWFDevicePlatformSimulator = 30, [NonSwiftOnly] PlatformSimulator = 30, [SwiftOnly] platformSimulator = 30);
-
-  AerisCoreUI.AWFDeviceFamily = enum ([NonSwiftOnly] AWFDeviceFamilyUnknown = 0, [NonSwiftOnly] FamilyUnknown = 0, [SwiftOnly] familyUnknown = 0, [NonSwiftOnly] AWFDeviceFamilyiPhone = 1, [NonSwiftOnly] FamilyiPhone = 1, [SwiftOnly] familyiPhone = 1, [NonSwiftOnly] AWFDeviceFamilyiPod = 2, [NonSwiftOnly] FamilyiPod = 2, [SwiftOnly] familyiPod = 2, [NonSwiftOnly] AWFDeviceFamilyiPad = 3, [NonSwiftOnly] FamilyiPad = 3, [SwiftOnly] familyiPad = 3, [NonSwiftOnly] AWFDeviceFamilyAppleTV = 4, [NonSwiftOnly] FamilyAppleTV = 4, [SwiftOnly] familyAppleTV = 4, [NonSwiftOnly] AWFDeviceFamilyAppleWatch = 8, [NonSwiftOnly] FamilyAppleWatch = 8, [SwiftOnly] familyAppleWatch = 8);
-
-  AerisCoreUI.UIDevice_AerisCoreUICategory = extension class(UIDevice)
-  private
-
-    method awf_modelIdentifier: NSString; public;
-    method awf_modelName: NSString; public;
-    method awf_devicePlatform: AerisCoreUI.AWFDevicePlatform; public;
-    method awf_deviceFamily: AerisCoreUI.AWFDeviceFamily; public;
-    method awf_isMoreRecentThanPlatform(otherPlatform: AerisCoreUI.AWFDevicePlatform): BOOL; public;
-
+  UIControl_AerisCoreUICategory = public extension class(UIKit.UIControl)
+  public
+    [NonSwiftOnly]
+    method addEventHandler(handler: method(sender: rtl.id)) forControlEvents(controlEvents: UIKit.UIControlEvents); virtual;
+    [Alias]
+    [SwiftOnly]
+    method addEventHandler(handler: method(sender: rtl.id)) &for(controlEvents: UIKit.UIControlEvents); virtual;
   end;
 
-  AerisCoreUI.UIFont_AerisCoreUICategory = extension class(UIFont)
-  private
-
-    [NonSwiftOnly]
-    method awf_sizeNeededForString(string: NSString) maxWidth(maxWidth: CGFloat): CGSize; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_sizeNeeded(string: NSString) maxWidth(maxWidth: CGFloat): CGSize; public;
-    [NonSwiftOnly]
-    method awf_sizeNeededForString(string: NSString) maxWidth(maxWidth: CGFloat) lineBreakMode(lineBreakMode: NSLineBreakMode): CGSize; public;
-    [Alias]
-    [SwiftOnly]
-    method awf_sizeNeeded(string: NSString) maxWidth(maxWidth: CGFloat) lineBreakMode(lineBreakMode: NSLineBreakMode): CGSize; public;
-    [NonSwiftOnly]
-    class method awf_fontScaleForContentSize(contentSize: UIContentSizeCategory) fontSize(fontSize: CGFloat): CGFloat; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_fontScale(contentSize: UIContentSizeCategory) fontSize(fontSize: CGFloat): CGFloat; public;
-
+  UIDevice_AerisCoreUICategory = public extension class(UIKit.UIDevice)
+  public
+    method awf_modelIdentifier: Foundation.NSString; virtual;
+    method awf_modelName: Foundation.NSString; virtual;
+    method awf_devicePlatform: AWFDevicePlatform; virtual;
+    method awf_deviceFamily: AWFDeviceFamily; virtual;
+    method awf_isMoreRecentThanPlatform(otherPlatform: AWFDevicePlatform): rtl.BOOL; virtual;
   end;
 
-  AerisCoreUI.AWFIcon = enum ([NonSwiftOnly] AWFIconPlay = 0, [NonSwiftOnly] Play = 0, [SwiftOnly] play = 0, [NonSwiftOnly] AWFIconStop = 1, [NonSwiftOnly] Stop = 1, [SwiftOnly] stop = 1);
-
-  AerisCoreUI.UIImage_AerisCoreUICategory = extension class(UIImage)
-  private
-
-    class method awf_uncachedImageNamed(name: NSString): nullable UIImage; public;
+  UIFont_AerisCoreUICategory = public extension class(UIKit.UIFont)
+  public
     [NonSwiftOnly]
-    method awf_imageScaledToSize(destinationSize: CGSize): nullable UIImage; public;
+    method awf_sizeNeededForString(string: Foundation.NSString) maxWidth(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_imageScaled(destinationSize: CGSize): nullable UIImage; public;
-    method awf_desaturatedImage: nullable UIImage; public;
+    method awf_sizeNeeded(string: Foundation.NSString) maxWidth(maxWidth: CoreFoundation.CGFloat): CoreFoundation.CGSize; virtual;
     [NonSwiftOnly]
-    method awf_imageTintedWithColor(tintColor: UIColor): nullable UIImage; public;
+    method awf_sizeNeededForString(string: Foundation.NSString) maxWidth(maxWidth: CoreFoundation.CGFloat) lineBreakMode(lineBreakMode: UIKit.NSLineBreakMode): CoreFoundation.CGSize; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_imageTinted(tintColor: UIColor): nullable UIImage; public;
-    method awf_averageColor: nullable UIColor; public;
+    method awf_sizeNeeded(string: Foundation.NSString) maxWidth(maxWidth: CoreFoundation.CGFloat) lineBreakMode(lineBreakMode: UIKit.NSLineBreakMode): CoreFoundation.CGSize; virtual;
     [NonSwiftOnly]
-    class method awf_imageWithSize(size: CGSize) drawing(drawingBlock: method()): nullable UIImage; public;
+    class method awf_fontScaleForContentSize(contentSize: UIKit.UIContentSizeCategory) fontSize(fontSize: CoreFoundation.CGFloat): CoreFoundation.CGFloat; virtual;
     [Alias]
     [SwiftOnly]
-    class method awf_image(size: CGSize) drawing(drawingBlock: method()): nullable UIImage; public;
-    [NonSwiftOnly]
-    class method awf_imageWithIdentifier(identifier: NSString) size(size: CGSize) drawing(drawingBlock: method()): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_image(identifier: NSString) size(size: CGSize) drawing(drawingBlock: method()): nullable UIImage; public;
-    [NonSwiftOnly]
-    class method awf_imageWithIdentifier(identifier: NSString): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_image(identifier: NSString): nullable UIImage; public;
-    class method awf_cacheImage(image: UIImage) withIdentifier(identifier: NSString); public;
-    [NonSwiftOnly]
-    class method awf_removeImageWithIdentifier(identifier: NSString); public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_removeImage(identifier: NSString); public;
-    class method awf_removeAllImages; public;
-    [NonSwiftOnly]
-    class method awf_iconWithType(icon: AerisCoreUI.AWFIcon) size(size: CGSize) color(color: UIColor): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_icon(icon: AerisCoreUI.AWFIcon) size(size: CGSize) color(color: UIColor): nullable UIImage; public;
-    [NonSwiftOnly]
-    class method awf_iconWithType(icon: AerisCoreUI.AWFIcon) width(width: CGFloat) color(color: UIColor): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_icon(icon: AerisCoreUI.AWFIcon) width(width: CGFloat) color(color: UIColor): nullable UIImage; public;
-    [NonSwiftOnly]
-    class method awf_iconWithType(icon: AerisCoreUI.AWFIcon) height(height: CGFloat) color(color: UIColor): nullable UIImage; public;
-    [Alias]
-    [SwiftOnly]
-    class method awf_icon(icon: AerisCoreUI.AWFIcon) height(height: CGFloat) color(color: UIColor): nullable UIImage; public;
-
+    class method awf_fontScale(contentSize: UIKit.UIContentSizeCategory) fontSize(fontSize: CoreFoundation.CGFloat): CoreFoundation.CGFloat; virtual;
   end;
 
-  AerisCoreUI.UIView_AerisCoreUICategory = extension class(UIView)
-  private
-
+  UIImage_AerisCoreUICategory = public extension class(UIKit.UIImage)
+  public
+    class method awf_uncachedImageNamed(name: Foundation.NSString): nullable UIKit.UIImage; virtual;
     [NonSwiftOnly]
-    method awf_constraintsByCenteringInView(view: UIView): NSArray<NSLayoutConstraint>; public;
+    method awf_imageScaledToSize(destinationSize: CoreFoundation.CGSize): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_constraintsByCentering(view: UIView): NSArray<NSLayoutConstraint>; public;
+    method awf_imageScaled(destinationSize: CoreFoundation.CGSize): nullable UIKit.UIImage; virtual;
+    method awf_desaturatedImage: nullable UIKit.UIImage; virtual;
     [NonSwiftOnly]
-    method awf_constraintsByPinningToEdgesOfView(view: UIView): NSArray<NSLayoutConstraint>; public;
+    method awf_imageTintedWithColor(tintColor: UIKit.UIColor): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_constraintsByPinningToEdges(view: UIView): NSArray<NSLayoutConstraint>; public;
+    method awf_imageTinted(tintColor: UIKit.UIColor): nullable UIKit.UIImage; virtual;
+    method awf_averageColor: nullable UIKit.UIColor; virtual;
     [NonSwiftOnly]
-    method awf_constraintsByPinningToEdgesOfView(view: UIView) inset(inset: CGFloat): NSArray<NSLayoutConstraint>; public;
+    class method awf_imageWithSize(size: CoreFoundation.CGSize) drawing(drawingBlock: method()): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_constraintsByPinningToEdges(view: UIView) inset(inset: CGFloat): NSArray<NSLayoutConstraint>; public;
+    class method awf_image(size: CoreFoundation.CGSize) drawing(drawingBlock: method()): nullable UIKit.UIImage; virtual;
     [NonSwiftOnly]
-    method awf_constraintsByPinningToEdgesOfView(view: UIView) insets(insets: UIEdgeInsets): NSArray<NSLayoutConstraint>; public;
+    class method awf_imageWithIdentifier(identifier: Foundation.NSString) size(size: CoreFoundation.CGSize) drawing(drawingBlock: method()): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_constraintsByPinningToEdges(view: UIView) insets(insets: UIEdgeInsets): NSArray<NSLayoutConstraint>; public;
+    class method awf_image(identifier: Foundation.NSString) size(size: CoreFoundation.CGSize) drawing(drawingBlock: method()): nullable UIKit.UIImage; virtual;
     [NonSwiftOnly]
-    method awf_constraintsBySettingDimensionsToSize(size: CGSize): NSArray<NSLayoutConstraint>; public;
+    class method awf_imageWithIdentifier(identifier: Foundation.NSString): nullable UIKit.UIImage; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_constraintsBySettingDimensions(size: CGSize): NSArray<NSLayoutConstraint>; public;
-    method awf_screenshot: nullable UIImage; public;
-    method awf_debug; public;
-
+    class method awf_image(identifier: Foundation.NSString): nullable UIKit.UIImage; virtual;
+    class method awf_cacheImage(image: UIKit.UIImage) withIdentifier(identifier: Foundation.NSString); virtual;
+    [NonSwiftOnly]
+    class method awf_removeImageWithIdentifier(identifier: Foundation.NSString); virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_removeImage(identifier: Foundation.NSString); virtual;
+    class method awf_removeAllImages; virtual;
+    [NonSwiftOnly]
+    class method awf_iconWithType(icon: AWFIcon) size(size: CoreFoundation.CGSize) color(color: UIKit.UIColor): nullable UIKit.UIImage; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_icon(icon: AWFIcon) size(size: CoreFoundation.CGSize) color(color: UIKit.UIColor): nullable UIKit.UIImage; virtual;
+    [NonSwiftOnly]
+    class method awf_iconWithType(icon: AWFIcon) width(width: CoreFoundation.CGFloat) color(color: UIKit.UIColor): nullable UIKit.UIImage; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_icon(icon: AWFIcon) width(width: CoreFoundation.CGFloat) color(color: UIKit.UIColor): nullable UIKit.UIImage; virtual;
+    [NonSwiftOnly]
+    class method awf_iconWithType(icon: AWFIcon) height(height: CoreFoundation.CGFloat) color(color: UIKit.UIColor): nullable UIKit.UIImage; virtual;
+    [Alias]
+    [SwiftOnly]
+    class method awf_icon(icon: AWFIcon) height(height: CoreFoundation.CGFloat) color(color: UIKit.UIColor): nullable UIKit.UIImage; virtual;
   end;
 
-  AerisCoreUI.UIViewController_AerisCoreUICategory = extension class(UIViewController)
-  private
-
+  UIView_AerisCoreUICategory = public extension class(UIKit.UIView)
+  public
     [NonSwiftOnly]
-    method awf_topSafeAreaLayoutGuideWithFallback: NSLayoutYAxisAnchor; public;
+    method awf_constraintsByCenteringInView(view: UIKit.UIView): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_topSafeAreaLayoutGuide: NSLayoutYAxisAnchor; public;
+    method awf_constraintsByCentering(view: UIKit.UIView): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
     [NonSwiftOnly]
-    method awf_bottomSafeAreaLayoutGuideWithFallback: NSLayoutYAxisAnchor; public;
+    method awf_constraintsByPinningToEdgesOfView(view: UIKit.UIView): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
     [Alias]
     [SwiftOnly]
-    method awf_bottomSafeAreaLayoutGuide: NSLayoutYAxisAnchor; public;
-    method awf_isModal: BOOL; public;
-
+    method awf_constraintsByPinningToEdges(view: UIKit.UIView): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    [NonSwiftOnly]
+    method awf_constraintsByPinningToEdgesOfView(view: UIKit.UIView) inset(inset: CoreFoundation.CGFloat): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_constraintsByPinningToEdges(view: UIKit.UIView) inset(inset: CoreFoundation.CGFloat): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    [NonSwiftOnly]
+    method awf_constraintsByPinningToEdgesOfView(view: UIKit.UIView) insets(insets: UIKit.UIEdgeInsets): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_constraintsByPinningToEdges(view: UIKit.UIView) insets(insets: UIKit.UIEdgeInsets): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    [NonSwiftOnly]
+    method awf_constraintsBySettingDimensionsToSize(size: CoreFoundation.CGSize): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_constraintsBySettingDimensions(size: CoreFoundation.CGSize): Foundation.NSArray<UIKit.NSLayoutConstraint>; virtual;
+    method awf_screenshot: nullable UIKit.UIImage; virtual;
+    method awf_debug; virtual;
   end;
 
-  AWFGraphSeriesDelegate = AerisCoreUI.IAWFGraphSeriesDelegate;
-
-  AWFGraphRendererDelegate = AerisCoreUI.IAWFGraphRendererDelegate;
-
-  AWFGraphViewDelegate = AerisCoreUI.IAWFGraphViewDelegate;
+  UIViewController_AerisCoreUICategory = public extension class(UIKit.UIViewController)
+  public
+    [NonSwiftOnly]
+    method awf_topSafeAreaLayoutGuideWithFallback: UIKit.NSLayoutYAxisAnchor; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_topSafeAreaLayoutGuide: UIKit.NSLayoutYAxisAnchor; virtual;
+    [NonSwiftOnly]
+    method awf_bottomSafeAreaLayoutGuideWithFallback: UIKit.NSLayoutYAxisAnchor; virtual;
+    [Alias]
+    [SwiftOnly]
+    method awf_bottomSafeAreaLayoutGuide: UIKit.NSLayoutYAxisAnchor; virtual;
+    method awf_isModal: rtl.BOOL; virtual;
+  end;
 
 end.

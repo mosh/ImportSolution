@@ -6,7 +6,7 @@
 //  Copyright (c) 2014 AerisWeather, LLC. All rights reserved.
 //
 
-#import "AWFAnnotationStyle.h"
+#import <AerisMapKit/AWFAnnotationStyle.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

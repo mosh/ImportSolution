@@ -12,6 +12,8 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+FOUNDATION_EXPORT NSString * const AWFMKTileSourceNeedsRedraw;
+
 /**
  The `AWFMKTileProvider` protocol defines the properties required by overlay sources rendered on an `MKMapView` instance.
  */
@@ -39,24 +41,6 @@ NS_ASSUME_NONNULL_BEGIN
  for displaying a tile overlay on an `MKMapView` instance.
  */
 @interface AWFMKTileSource : AWFTileSource <AWFOverlayProvider, AWFMKTileProvider>
-
-/**
- The `MKTileOverlay` instance managed by the layer.
- */
-@property (readonly, nonatomic, strong) id<MKOverlay> overlay;
-
-/**
- The position of the overlay relative to other content on the map.
- */
-@property (nonatomic, assign) MKOverlayLevel overlayLevel;
-
-@end
-
-/**
- An `AWFMKAmpTileSource` object is a subclass of `AWFAmpTileSource` that provides the necessary `MKOverlay` instance to use with Apple's 
- MapKit for displaying a tile overlay using imagery from the Aeris Maps Platform (AMP) on an `MKMapView` instance.
- */
-@interface AWFMKAmpTileSource : AWFAmpTileSource <AWFOverlayProvider, AWFMKTileProvider>
 
 /**
  The `MKTileOverlay` instance managed by the layer.

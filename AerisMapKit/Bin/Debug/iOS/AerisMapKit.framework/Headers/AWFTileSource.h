@@ -13,6 +13,11 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+/**
+ Event triggered when a tile associated with the tile source failed loading.
+ */
+FOUNDATION_EXPORT NSString * const AWFTileDidFailLoading;
+
 @class AWFOverlayMetadata, AWFMapStrategy, AWFTileOverlayPath;
 
 /**
@@ -71,9 +76,14 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, nullable) NSString *offset;
 
 /**
- A Boolean value that determine whether the data being maintained by this content source represents data in the future.
+ A Boolean value that determine whether the data being maintained by this content source represents data in the future. Default value is `NO`.
  */
 @property (nonatomic, assign) BOOL isFutureLayer;
+
+/**
+ A Boolean value that determines whether the layer should always remain visible regardless of its past/future state. Default value is `NO`.
+ */
+@property (nonatomic, assign) BOOL shouldAlwaysShow;
 
 /**
  The animation object associated with the content source.
@@ -90,6 +100,11 @@ NS_ASSUME_NONNULL_BEGIN
  times for raster tiles and animation data requests. The default is `YES`.
  */
 @property (nonatomic, assign) BOOL shouldUseRetinaImagery;
+
+/**
+ Returns whether higher-quality raster overlay animation imagery should be requested for retina devices. Note that enabling this will result in sightly
+ longer response times for raster tiles and animation data requests. The default is `NO`.
+ */
 @property (nonatomic, assign) BOOL shouldUseRetinaImageryForAnimation;
 
 /**
@@ -108,6 +123,15 @@ NS_ASSUME_NONNULL_BEGIN
  @return The URL to use to retrive the tile.
  */
 - (NSURL *)URLForTilePath:(AWFTileOverlayPath *)path;
+
+
+/**
+ Returns the URL for the specified tile path structure, optionally scaled for the current device screen scale.
+
+ @param path The path structure that identifies the specific tile
+ @param scaledForScreen Whether the url should be adjusted to account for the device screen scale
+ @return The URL to use to retrive the tile
+ */
 - (NSURL *)URLForTilePath:(AWFTileOverlayPath *)path scaledForScreen:(BOOL)scaledForScreen;
 
 /**
@@ -119,6 +143,16 @@ NS_ASSUME_NONNULL_BEGIN
  @param timestamp The time string to use for the data.
  */
 - (NSURL *)URLForBounds:(AWFMapCoordinateBounds *)bounds size:(CGSize)size timestamp:(NSString *)timestamp;
+
+/**
+ Returns the tile URL for the region defined by the specified coordinate bounds, image size and time string for the data relative
+ to the current time. The URL can optionally be adjusted to account for the device screen scale.
+ 
+ @param bounds The region's coordinate bounds.
+ @param size The image size.
+ @param timestamp The time string to use for the data.
+ @param scaledForScreen Whether the url should be adjusted to account for the device screen scale
+ */
 - (NSURL *)URLForBounds:(AWFMapCoordinateBounds *)bounds size:(CGSize)size timestamp:(NSString *)timestamp scaledForScreen:(BOOL)scaledForScreen;
 
 /**

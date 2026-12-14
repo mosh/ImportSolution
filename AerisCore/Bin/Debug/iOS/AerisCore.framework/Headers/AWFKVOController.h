@@ -55,8 +55,10 @@ typedef void (^AWFKVONotificationBlock)(id _Nullable observer, id object, NSDict
 @property (nullable, nonatomic, weak, readonly) id observer;
 
 + (instancetype)controllerWithObserver:(nullable id)observer;
++ (instancetype)controllerWithObserver:(nullable id)observer retainObserved:(BOOL)retainObserved;
 
 - (instancetype)initWithObserver:(nullable id)observer;
+- (instancetype)initWithObserver:(id)observer retainObserved:(BOOL)retainObserved;
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new NS_UNAVAILABLE;
 

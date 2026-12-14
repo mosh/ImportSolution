@@ -56,10 +56,21 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) MKOverlayLevel tileOverlayLevel;
 
 /**
+ The opacity to apply to the weather map tile overlays. Default value is `0.9`.
+ */
+@property (nonatomic, assign) CGFloat tileOverlayAlpha;
+
+/**
  Returns whether higher-quality raster overlay imagery should be requested for retina devices. Note that enabling this will result in sightly longer response
- times for raster tiles and animation data requests. The default is `YES`.
+ times for raster tile requests. The default is `YES`.
  */
 @property (nonatomic, assign) BOOL shouldUseRetinaImagery;
+
+/**
+ Returns whether higher-quality raster overlay imagery should be requested for retina devices for animations. Note that enabling this will result
+ in sightly longer response times for raster tiles and animation data requests. The default is `YES`.
+ */
+@property (nonatomic, assign) BOOL shouldUseRetinaImageryForAnimation;
 
 /**
  Whether to display state province lines over the weather layers. The default value is `NO`.
@@ -76,6 +87,21 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, assign) BOOL shouldApplyWaterMaskToSurfaceLayers;
 
+/**
+ Whether past layers should always remain visible, even for future time intervals. Default value is `NO`.
+ */
+@property (nonatomic, assign) BOOL shouldAlwaysShowPastLayers;
+
+/**
+ Whether future layers should always remain visible, even for past time intervals. Default value is `NO`.
+ */
+@property (nonatomic, assign) BOOL shouldAlwaysShowFutureLayers;
+
+/**
+ A Boolean value indicating whether data values should be displayed using Metric values when applicable. The default value is `NO`.
+ */
+@property (nonatomic, assign, getter=isMetric) BOOL metric;
+
 //-----------------------------------------------------------------------------
 // @name Annotations
 //-----------------------------------------------------------------------------
@@ -84,8 +110,6 @@ NS_ASSUME_NONNULL_BEGIN
  Determines whether point and shape data should be reloaded when the visible map region changes.
  */
 @property (nonatomic, assign) BOOL shouldReloadDataOnRegionChange;
-
-@property (nonatomic, assign) BOOL shouldUseRetinaImageryForAnimation;
 
 /**
  The minimum distance required in screen points the map region must change before point and shape data is reloaded.
@@ -164,11 +188,29 @@ NS_ASSUME_NONNULL_BEGIN
  the overlay is invalidated and redrawn at each interval. This applies to image and tile data layers only.
  */
 @property (nonatomic, assign) BOOL timelineScrubbingEnabled;
-/**
 
+/// A Boolean value that determines whether the weather map should show animation loading progress, meaning the visible data will update to the last
+/// loaded interval during the loading process. Default value is `YES`.
+@property (nonatomic, assign) BOOL showAnimationLoadingProgress;
+
+/**
  A Boolean value indicating whether to display text point data on the map while tile data is animating. The default is `NO`.
  */
 @property (nonatomic, assign) BOOL showTextDataWhileAnimating;
+
+/// A Boolean value that determines if the animation should automatically begin playing when all required data has loaded. Default value is `YES`.
+@property (nonatomic, assign) BOOL automaticallyStartAnimationOnLoad;
+
+/// A Boolean value indicating whether an active animation should reload and restart when the visible map region changes. Default value is `YES`.
+@property (nonatomic, assign) BOOL shouldRestartAnimationOnRegionChange;
+
+
+/// A Boolean value indicating whether existing animation data should be removed from the map and replaced by the latest data when the animation
+/// is stopped. This option pertains primarily with raster data, such as image and tile overlays. Default value is `NO`.
+///
+/// Note that existin animation data will still be removed and reset whenever the visible region of the map changes regardless of the value for this
+/// property.
+@property (nonatomic, assign) BOOL shouldRemoveAnimationDataWhenStopped;
 
 //-----------------------------------------------------------------------------
 // @name Long Press Gesture

@@ -30,11 +30,6 @@
     <SubMode>Darwin</SubMode>
     <SDK>macOS</SDK>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Target)' == 'Island.Darwin.watchOS'">
-    <Mode>Island</Mode>
-    <SubMode>Darwin</SubMode>
-    <SDK>watchOS</SDK>
-  </PropertyGroup>
   <PropertyGroup Condition="'$(Target)' == 'Toffee.watchOS'">
     <Mode>Toffee</Mode>
     <SubMode>watchOS</SubMode>

@@ -23,6 +23,11 @@ typedef void (^AWFDataLoadingCompletion)(void);
 @property (nonatomic, readonly) BOOL isLoading;
 
 /**
+ A Boolean value indicating whether data values should be displayed using Metric values when applicable. The default value is `NO`.
+ */
+@property (nonatomic, assign, getter=isMetric) BOOL metric;
+
+/**
  Tells the object to load data for the specified coordinate.
 
  @param coord The coordinate to request data for.

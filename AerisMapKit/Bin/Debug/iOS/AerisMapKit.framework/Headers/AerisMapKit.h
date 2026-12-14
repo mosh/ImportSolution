@@ -18,6 +18,7 @@
 #import <AerisMapKit/AWFWeatherMapDataSource.h>
 #import <AerisMapKit/AWFWeatherMapContainerView.h>
 #import <AerisMapKit/AWFMapStrategy.h>
+#import <AerisMapKit/AWFDelegateProxy.h>
 
 #import <AerisMapKit/AWFMapLayersMetadata.h>
 #import <AerisMapKit/AWFMapLayer.h>
@@ -75,6 +76,7 @@
 #import <AerisMapKit/AWFDroughtIndexPolygonStyle.h>
 #import <AerisMapKit/AWFFireOutlookPolygonStyle.h>
 #import <AerisMapKit/AWFWarningPolygonStyle.h>
+#import <AerisMapKit/AWFTropicalBreakpointPolygonStyle.h>
 
 #import <AerisMapKit/AWFLegendConfig.h>
 #import <AerisMapKit/AWFLegendMetadata.h>
@@ -108,11 +110,14 @@
 #import <AerisMapKit/AWFAppleMapStrategy.h>
 #import <AerisMapKit/AWFMKRasterSource.h>
 #import <AerisMapKit/AWFMKTileSource.h>
+#import <AerisMapKit/AWFMKAmpTileSource.h>
 #import <AerisMapKit/AWFMKTileOverlay.h>
+#import <AerisMapKit/AWFMKAmpTileOverlay.h>
 #import <AerisMapKit/AWFMKImageOverlay.h>
 #import <AerisMapKit/AWFMKAnnotationView.h>
 #import <AerisMapKit/AWFMKMultiShapeOverlay.h>
 #import <AerisMapKit/AWFMKMultiShapeOverlayRenderer.h>
+#import <AerisMapKit/AWFMKDebugOverlay.h>
 #import <AerisMapKit/AWFMKEarthquakeAnnotationView.h>
 #import <AerisMapKit/AWFMKLightningStrikeAnnotationView.h>
 #import <AerisMapKit/AWFMKStormCellAnnotationView.h>

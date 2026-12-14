@@ -124,7 +124,7 @@ extern NSString * const AWFLegendMetadataLoaded;
  The singleton instance.
  */
 + (instancetype)sharedInstance;
-- (instancetype)init NS_UNAVAILABLE;
+//- (instancetype)init NS_UNAVAILABLE;
 
 @end
 

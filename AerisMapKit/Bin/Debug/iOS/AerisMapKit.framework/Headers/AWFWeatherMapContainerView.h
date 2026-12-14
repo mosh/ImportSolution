@@ -38,7 +38,7 @@
  A map container view delegate is notified about the successful completion of gesture recognizers necessary to perform certain weather map
  functionality.
  */
-@property (nonatomic, unsafe_unretained) id<AWFWeatherMapContainerViewDelegate> delegate;
+@property (nonatomic, weak) id<AWFWeatherMapContainerViewDelegate> delegate;
 
 @end
 

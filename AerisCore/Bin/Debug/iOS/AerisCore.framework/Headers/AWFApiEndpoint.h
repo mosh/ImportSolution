@@ -42,7 +42,7 @@ typedef void (^AWFApiEndpointObjectCompletionBlock)(AWFApiObject *result, NSErro
 - (void)getFromResource:(NSString *)resource options:(nullable id)options expires:(NSTimeInterval)expirationInterval completion:(AWFApiEndpointCompletionBlock)completionBlock NS_SWIFT_NAME(get(resource:options:expires:completion:));
 - (void)getFromResource:(NSString *)resource options:(nullable id)options mappingClass:(Class)mappingClass completion:(AWFApiEndpointCompletionBlock)completionBlock NS_SWIFT_NAME(get(resource:options:mappingClass:completion:));
 - (void)getFromResource:(NSString *)resource options:(nullable id)options expires:(NSTimeInterval)expirationInterval mappingClass:(Class)mappingClass completion:(AWFApiEndpointCompletionBlock)completionBlock NS_SWIFT_NAME(get(resource:options:expires:mappingClass:completion:));
-- (void)getForId:(id)objectId options:(nullable id)options completion:(AWFApiEndpointCompletionBlock)completionBlock NS_SWIFT_NAME(get(objectId:options:completion:));
+- (void)getForId:(id)identifier options:(nullable id)options completion:(AWFApiEndpointCompletionBlock)completionBlock NS_SWIFT_NAME(get(forId:options:completion:));
 
 /**
  *  Cancels any active request operations that have not yet completed.

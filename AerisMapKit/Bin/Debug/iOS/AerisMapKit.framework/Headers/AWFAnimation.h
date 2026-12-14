@@ -82,6 +82,15 @@ NS_ASSUME_NONNULL_BEGIN
 @optional
 
 /**
+ Tells the delegate the animation updated its start/end time range.
+ 
+ @param animation The animation that updated its range.
+ @param startDate The start date of the animation time range.
+ @param endDate   The end date of the animation time range.
+ */
+- (void)animation:(AWFAnimation *)animation didUpdateStartDate:(NSDate *)startDate endDate:(NSDate *)endDate;
+
+/**
  Tells the delegate the animation started playback.
  
  @param animation The animation that started playing.
@@ -137,13 +146,22 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)animationDidStartLoading:(AWFAnimation *)animation total:(NSInteger)total;
 
 /**
+ Tells the delegate the animation failed to perform a request required for the animation using the provided parameters.
+ 
+ @param animation The animation that failed to perform the request
+ @param data	  The request data parameters used with the request
+ @param error	  The error that occurred
+ */
+- (void)animation:(AWFAnimation *)animation didFailToPerformRequestForData:(NSDictionary *)data error:(NSError *)error;
+
+/**
  Tells the delegate the loading progress for the animation changed.
  
  @param animation The animation whose loading progress changed.
  @param progress  The total number of requests completed.
  @param total     The total number of requests required.
  */
-- (void)animation:(AWFAnimation *)animation didUpdateLoadingProgress:(NSInteger)progress total:(NSInteger)total;
+- (void)animation:(AWFAnimation *)animation didUpdateLoadingProgress:(NSInteger)progress total:(NSInteger)total error:(nullable NSError *)error;
 
 /**
  Tells the delegate the loading progress for the animation has completed.
@@ -152,6 +170,12 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)animationDidFinishLoading:(AWFAnimation *)animation;
 
+/**
+ Tells the delegate the loading process failed.
+ 
+ @param animation The animation whose loading progress failed
+ @param error The error that occurred
+ */
 - (void)animation:(AWFAnimation *)animation didFailLoadingWithError:(NSError *)error;
 
 /**
@@ -184,11 +208,13 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  Starting date for the animation.
  */
+@property (nonatomic, strong, nullable) NSDate *startDate;
 @property (nonatomic, strong, nullable) NSDate *fromTime;
 
 /**
  Ending date for the animation.
  */
+@property (nonatomic, strong, nullable) NSDate *endDate;
 @property (nonatomic, strong, nullable) NSDate *toTime;
 
 /**
@@ -223,7 +249,7 @@ NS_ASSUME_NONNULL_BEGIN
 /**
  The parent timeline animation controlling the animation, if any.
  */
-@property (nonatomic, strong, nullable) AWFAnimationTimeline *timeline;
+@property (nonatomic, weak, nullable) AWFAnimationTimeline *timeline;
 
 /**
  The coordinate bounds for the current data being animated.

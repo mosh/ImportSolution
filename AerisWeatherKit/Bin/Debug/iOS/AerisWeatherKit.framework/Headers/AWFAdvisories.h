@@ -48,11 +48,18 @@ FOUNDATION_EXPORT AWFAdvisoryField const AWFAdvisoryFieldDateExpires;
 
 /**
  `AWFAdvisories` provides convenience methods for interacting with the
- [`advisories` endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/advisories) of the Aeris API. All requests will
+ [`alerts` endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/alerts) of the Aeris API. All requests will
  return instances of `AWFAdvisory` that will be populated by the data returned by the API unless otherwise indicated.
  */
 @interface AWFAdvisories : AWFWeatherEndpoint
+@end
 
+/**
+ `AWFAdvisoriesSummaries` provides convenience methods for interacting with the
+ [`alerts/summary` endpoint](https://www.aerisweather.com/support/docs/api/reference/endpoints/alerts_summary) of the Aeris API. All requests will
+ return instances of `AWFAdvisorySummary` that will be populated by the data returned by the API unless otherwise indicated.
+ */
+@interface AWFAdvisorySummaries : AWFWeatherEndpoint
 @end
 
 NS_ASSUME_NONNULL_END
